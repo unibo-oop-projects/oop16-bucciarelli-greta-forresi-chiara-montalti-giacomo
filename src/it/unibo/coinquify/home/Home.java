@@ -1,0 +1,36 @@
+package it.unibo.coinquify.home;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Principal home inferface.
+ */
+public interface Home {
+    /**
+     * 
+     * @return the list of all room mates
+     */
+    List<RoomMate> getRoomMates();
+    /**
+     * 
+     * @return the list of all names of room mates
+     */
+    List<String> getNames();
+    /**
+     * Delete a room mate from home.
+     * @param roomMate to delete
+     */
+    void deleteRoomMate(RoomMate roomMate);
+    /**
+     * Add a room mate from home.
+     * @param roomMate to add
+     */
+    void addRoomMate(RoomMate roomMate);
+    /**
+     * The balance for every room mate.
+     * @return the balance map for every room mate
+     */
+    Map<RoomMate, Set<Pair<RoomMate, Double>>> getBalance();
+}

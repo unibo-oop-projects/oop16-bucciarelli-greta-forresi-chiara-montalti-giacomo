@@ -1,0 +1,19 @@
+package it.unibo.coinquify.noticeboard;
+
+import java.util.List;
+
+/**
+ * Shared notice board of postit.
+ */
+public interface NoticeBoard {
+    /**
+     * 
+     * @return the list of all postIts in NoticeBoard
+     */
+    List<PostIt> getNoticeBoard();
+    /**
+     * Add a postIt to notice board.
+     * @param postIt to add
+     */
+    void addPostIt(PostIt postIt);
+}
