@@ -1,4 +1,4 @@
-package it.unibo.coinquify.calendar;
+package it.unibo.coinquify.calendar.model;
 /**
  * time interface.
  */
@@ -13,9 +13,4 @@ public interface Time {
      * @return minutes
      */
     int getMinutes();
-    /**
-     * 
-     * @return duration in minutes
-     */
-    int getMinutesDuration();
 }

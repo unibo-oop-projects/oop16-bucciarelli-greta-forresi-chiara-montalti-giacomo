@@ -1,4 +1,6 @@
-package it.unibo.coinquify.calendar;
+package it.unibo.coinquify.calendar.model;
+
+import java.util.List;
 
 /**
  * Shared calendar.
@@ -9,4 +11,9 @@ public interface Calendar {
      * @param event to add
      */
     void addEvent(Event event);
+    /**
+     * 
+     * @return all events
+     */
+    List<Event> getEvents();
 }

@@ -1,4 +1,4 @@
-package it.unibo.coinquify.calendar;
+package it.unibo.coinquify.calendar.model;
 
 import java.util.GregorianCalendar;
 
@@ -15,10 +15,14 @@ public interface Event {
     GregorianCalendar getDate();
     /**
      * 
-     * @return the time.
+     * @return the start time.
      */
-    //TODO meglio fare un time inizio e uno fine senza durata? da vedere
-    Time getTime();
+    Time getStartTime();
+    /**
+     * 
+     * @return the end time.
+     */
+    Time getEndTime();
     /**
      * 
      * @return title of event
