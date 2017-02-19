@@ -12,7 +12,7 @@ public interface Home {
      * 
      * @return the list of all room mates
      */
-    List<RoomMate> getRoomMates();
+    Set<RoomMate> getRoomMates();
     /**
      * 
      * @return the list of all names of room mates
@@ -21,8 +21,9 @@ public interface Home {
     /**
      * Delete a room mate from home.
      * @param roomMate to delete
+     * @return true if the cancellation has done
      */
-    void deleteRoomMate(RoomMate roomMate);
+    boolean deleteRoomMate(RoomMate roomMate);
     /**
      * Add a room mate from home.
      * @param roomMate to add
