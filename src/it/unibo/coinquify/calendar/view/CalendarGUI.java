@@ -1,27 +1,37 @@
 package it.unibo.coinquify.calendar.view;
 
+import java.awt.Color;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+
 import javax.swing.JPanel;
 
-import it.unibo.coinquify.home.PaneGUI;
+import org.jdesktop.swingx.JXDatePicker;
 
+import it.unibo.coinquify.home.PaneGUI;
 
 /**
  * GUI of Calendar.
  */
 public class CalendarGUI implements PaneGUI {
-    private final  JPanel panel;
+    private final JPanel panel;
+
     /**
      * Construct a new calendar GUI.
      */
     public CalendarGUI() {
         this.panel = new JPanel();
-        
+        final JXDatePicker picker = new JXDatePicker();
+        picker.setDate(Calendar.getInstance().getTime());
+        picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
+        this.panel.add(picker);
+
     }
 
     @Override
     public JPanel getPanel() {
-        //TODO no a copy?
+        // TODO no a copy?
         return this.panel;
     }
-    
+
 }
