@@ -15,6 +15,7 @@ public class CalendarGUI implements PaneGUI {
      */
     public CalendarGUI() {
         this.panel = new JPanel();
+        
     }
 
     @Override
