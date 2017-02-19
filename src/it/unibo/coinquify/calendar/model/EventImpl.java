@@ -1,6 +1,6 @@
 package it.unibo.coinquify.calendar.model;
 
-import java.util.GregorianCalendar;
+import java.util.Date;
 
 import it.unibo.coinquify.home.Person;
 
@@ -8,7 +8,7 @@ import it.unibo.coinquify.home.Person;
  * Event class.
  */
 public class EventImpl implements Event {
-    private GregorianCalendar date;
+    private Date date;
     private Time startTime;
     private Time endTime;
     private String title;
@@ -25,7 +25,7 @@ public class EventImpl implements Event {
      * @param location of event
      * @param owner of event
      */
-    public EventImpl(final GregorianCalendar date, final Time startTime, final Time endTime, 
+    public EventImpl(final Date date, final Time startTime, final Time endTime, 
             final String title,  final String description,
             final String location, final Person owner) {
         this.date = date;
@@ -38,7 +38,7 @@ public class EventImpl implements Event {
     }
 
     @Override
-    public GregorianCalendar getDate() {
+    public Date getDate() {
         return this.date;
     }
 
@@ -75,7 +75,7 @@ public class EventImpl implements Event {
      * Modify event date.
      * @param date to set
      */
-    public void setDate(final GregorianCalendar date) {
+    public void setDate(final Date date) {
         this.date = date;
     }
     /**

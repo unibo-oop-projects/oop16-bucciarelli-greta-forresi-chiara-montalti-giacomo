@@ -1,6 +1,6 @@
 package it.unibo.coinquify.calendar.model;
 
-import java.util.GregorianCalendar;
+import java.util.Date;
 
 import it.unibo.coinquify.home.Person;
 
@@ -12,7 +12,7 @@ public interface Event {
      * 
      * @return the date
      */
-    GregorianCalendar getDate();
+    Date getDate();
     /**
      * 
      * @return the start time.
