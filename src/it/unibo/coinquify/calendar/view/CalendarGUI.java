@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 
+import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import org.jdesktop.swingx.JXDatePicker;
@@ -25,6 +26,15 @@ public class CalendarGUI implements PaneGUI {
         picker.setDate(Calendar.getInstance().getTime());
         picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
         this.panel.add(picker);
+        final JButton addEvent = new JButton("Aggiungi un nuovo evento");
+        final JButton viewTodayEvent = new JButton("Visualizza gli eventi di questo giorno");
+        final JButton viewAllEvent = new JButton("Visualizza tutti gli eventi");
+        this.panel.add(addEvent);
+        this.panel.add(viewTodayEvent);
+        this.panel.add(viewAllEvent);
+        
+                
+        
 
     }
 
