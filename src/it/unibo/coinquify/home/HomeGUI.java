@@ -5,12 +5,7 @@ import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 
-import java.awt.FlowLayout;
 import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import javax.swing.GroupLayout;
-import javax.swing.GroupLayout.Alignment;
-import java.awt.GridLayout;
 /**
  * The main GUI.
  */
