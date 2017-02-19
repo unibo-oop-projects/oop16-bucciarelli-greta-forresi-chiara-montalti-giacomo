@@ -1,6 +1,6 @@
 package it.unibo.coinquify.calendar.model;
 
-import java.util.GregorianCalendar;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -22,5 +22,5 @@ public interface Calendar {
      * @param day to see events
      * @return list of events for this day
      */
-    List<Event> getEventsForADay(GregorianCalendar day);
+    List<Event> getEventsForADay(Date day);
 }

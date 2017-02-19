@@ -1,23 +1,27 @@
 package it.unibo.coinquify.calendar.view;
 
 import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
+import java.util.Optional;
 
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
 
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
+import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.home.PaneGUI;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
 
@@ -39,26 +43,24 @@ public class CalendarGUI implements PaneGUI {
         final JXDatePicker picker = new JXDatePicker();
         picker.getEditor().setText("\n");
         picker.setDate(Calendar.getInstance().getTime());
-        picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
+        // picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
         this.panel.add(picker);
         final JButton addEvent = new JButton("Aggiungi un nuovo evento");
-        addEvent.addActionListener(e -> {
-            // display a frame for add event
-            displayAddEventFrame(picker.getDate());
-        });
+        addEvent.addActionListener(e -> this.displayAddEventFrame(picker.getDate()));
         this.panel.add(addEvent);
         final JButton viewTodayEvent = new JButton("Visualizza gli eventi di questo giorno");
+        viewTodayEvent.addActionListener(e -> this.displayEvents(Optional.of(picker.getDate())));
         this.panel.add(viewTodayEvent);
         final JButton viewAllEvent = new JButton("Visualizza tutti gli eventi");
+        viewAllEvent.addActionListener(e -> this.displayEvents(Optional.empty()));
         this.panel.add(viewAllEvent);
-
     }
 
-    private JFrame displayAddEventFrame(final Date date) {
+    private void displayAddEventFrame(final Date date) {
         final JFrame addEvent = new JFrame();
         final JPanel panelEvent = new JPanel();
         panelEvent.setLayout(new GridLayout(FIELDS, 2, 0, 0));
-        addEvent.getContentPane().add(panelEvent);
+        addEvent.add(panelEvent);
         final JLabel dateLb = new JLabel("Data " + DateFormat.getDateInstance(DateFormat.LONG).format(date));
         dateLb.setBorder(new LineBorder(Color.RED));
         panelEvent.add(dateLb);
@@ -76,13 +78,13 @@ public class CalendarGUI implements PaneGUI {
         panelEvent.add(descritpionF);
 
         final JLabel startTimeLb = new JLabel("Orario d'inizio");
-        // TODO
+        // TODO change this parse ??
         final JTextField startTimeF = new JTextField("Ore:Minuti");
         panelEvent.add(startTimeLb);
         panelEvent.add(startTimeF);
 
         final JLabel endTimeLb = new JLabel("Orario di fine");
-        // TODO
+        // TODO change this parse ??
         final JTextField endTimeF = new JTextField("Ore:Minuti");
         panelEvent.add(endTimeLb);
         panelEvent.add(endTimeF);
@@ -94,20 +96,64 @@ public class CalendarGUI implements PaneGUI {
 
         final JLabel ownerLb = new JLabel("Coinquilino");
         // TODO list of all room mates
-        final JComboBox ownerCb = new JComboBox<>();
+        // final JComboBox ownerCb = new JComboBox<>();
         panelEvent.add(ownerLb);
-        panelEvent.add(ownerCb);
+        // panelEvent.add(ownerCb);
 
         addBtn.addActionListener(e -> {
-            //TODO change owner
+            // TODO change owner
             this.controller.addEvent(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
                     startTimeF.getText(), endTimeF.getText(), null);
+            addEvent.dispose();
         });
         // TODO cancel btn or change jframe with just one btn
         addEvent.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         addEvent.setVisible(true);
         addEvent.pack();
-        return addEvent;
+    }
+
+    private void displayEvents(final Optional<Date> date) {
+        final List<Event> events = this.controller.getEvents(date);
+        if (events.isEmpty()) {
+            // TODO alert no events to display
+            return;
+        }
+        final JFrame eventFrame = new JFrame();
+        final JPanel eventPanel = new JPanel(new BorderLayout());
+        eventFrame.add(eventPanel);
+        eventFrame.setTitle("Eventi");
+        final String[] col = { "Data", "Titolo", "Luogo", "Descrizione", "Ora d'inizio", "Ora di fine", "Coinquilino",
+                "Applica modifiche", "Elimina" };
+
+        final DefaultTableModel tableModel = new DefaultTableModel(col, 0);
+        final JTable table = new JTable(tableModel);
+
+        // The 0 argument is number rows.
+        for (final Event e : events) {
+            final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(e.getDate()), e.getTitle(),
+                    e.getLocation(), e.getDescription(), e.getStartTime(), e.getEndTime(), e.getOwner(), "applica",
+                    "elimina" };
+            //TODO add button culomns
+            /*@SuppressWarnings("serial")
+            Action delete = new AbstractAction() {
+                public void actionPerformed(final ActionEvent e) {
+                    JTable table = (JTable) e.getSource();
+                    int modelRow = Integer.valueOf(e.getActionCommand());
+                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
+                }
+            };
+
+            ButtonColumn buttonColumn = new ButtonColumn(table, delete, 2);
+            buttonColumn.setMnemonic(KeyEvent.VK_D);
+            */
+            tableModel.addRow(objs);
+        }
+        eventPanel.add(table, BorderLayout.CENTER);
+        // for columns name view
+        eventPanel.add(table.getTableHeader(), BorderLayout.NORTH);
+        eventFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        eventFrame.setVisible(true);
+        eventFrame.pack();
     }
 
     @Override

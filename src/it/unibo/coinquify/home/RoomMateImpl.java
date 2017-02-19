@@ -57,5 +57,9 @@ public class RoomMateImpl implements RoomMate {
     public void addMansions(final Mansion mansion) {
         this.mansions.add(mansion);
     }
-
+    @Override
+    public String toString() {
+        // TODO Auto-generated method stub
+        return super.toString();
+    }
 }

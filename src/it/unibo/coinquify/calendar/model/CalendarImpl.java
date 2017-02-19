@@ -2,7 +2,7 @@ package it.unibo.coinquify.calendar.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.GregorianCalendar;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
  * Implementation of calendar.
  */
 public class CalendarImpl implements Calendar {
+    //TODO file implementation
     private final List<Event> events;
     /**
      * Calendar constructor.
@@ -28,7 +29,7 @@ public class CalendarImpl implements Calendar {
         return Collections.unmodifiableList(this.events);
     }
     @Override
-    public List<Event> getEventsForADay(final GregorianCalendar day) {
+    public List<Event> getEventsForADay(final Date day) {
         return this.events.stream().filter(d -> d.getDate().equals(day)).collect(Collectors.toList());
     }
 
