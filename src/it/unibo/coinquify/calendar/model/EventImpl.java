@@ -1,5 +1,6 @@
 package it.unibo.coinquify.calendar.model;
 
+import java.io.Serializable;
 import java.sql.Time;
 import java.text.DateFormat;
 import java.util.Date;
@@ -9,7 +10,11 @@ import it.unibo.coinquify.home.Person;
 /**
  * Event class.
  */
-public class EventImpl implements Event {
+public class EventImpl implements Event, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 930145402358710471L;
     private Date date;
     private Time startTime;
     private Time endTime;

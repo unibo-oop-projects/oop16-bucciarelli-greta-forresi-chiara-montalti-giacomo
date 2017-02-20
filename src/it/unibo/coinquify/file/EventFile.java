@@ -12,6 +12,8 @@ import java.io.ObjectOutputStream;
 import java.util.HashSet;
 import java.util.Set;
 
+import javax.annotation.Resource;
+
 import it.unibo.coinquify.calendar.model.Event;
 
 /**
@@ -34,19 +36,14 @@ public final class EventFile {
      *             if there're problems
      */
     public static void writeEvents(final Set<Event> events) throws IOException {
-        // TODO don't work
-        /*final ObjectOutputStream oos = 
+        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/events.txt")));
 
         // " + System.getProperty("files.separator") + "
-        events.stream().forEach(e -> {
-            try {
-                oos.writeObject((Object) e);
-            } catch (IOException e1) {
-                // TODO Auto-generated catch block
-                e1.printStackTrace();
-            }
-        });
-        oos.close();*/
+        for (final Event e : events) {
+            oos.writeObject(e);
+        }
+        oos.writeObject(null);
+        oos.close();
     }
 
     /**
@@ -61,13 +58,13 @@ public final class EventFile {
      */
     public static Set<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<Event> events = new HashSet<>();
-       /* final ObjectInputStream ois = new ObjectInputStream(
-                new FileInputStream(EventFile.class.getClassLoader().getResource("/files/events.txt").getFile()));
-        Event e;
-        while ((e = (Event) ois.readObject()) != null) {
-            events.add(e);
+        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+
+        Object obj;
+        while ((obj = ois.readObject()) != null) {
+            events.add((Event) obj);
         }
-        ois.close();*/
+        ois.close();
         return events;
     }
 }

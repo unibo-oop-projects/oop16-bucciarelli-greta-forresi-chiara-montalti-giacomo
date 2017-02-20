@@ -167,7 +167,7 @@ public class CalendarGUI implements PaneGUI {
                     event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime(),
                     event.getEndTime(), event.getOwner(), "modifica", "elimina" };
 
-            // TODO add modify culomns
+            // TODO adjust
 
             final Action modify = new AbstractAction() {
                 /**
@@ -193,7 +193,6 @@ public class CalendarGUI implements PaneGUI {
                     try {
                         Date date = SimpleDateFormat.getDateInstance(SimpleDateFormat.SHORT)
                                 .parse((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 0));
-                        // System.out.print(date);
                         displayAddEventFrame(date, title, description, location,
                                 startTime, endTime, Optional.of(owner));
                         controller.remove(event);
