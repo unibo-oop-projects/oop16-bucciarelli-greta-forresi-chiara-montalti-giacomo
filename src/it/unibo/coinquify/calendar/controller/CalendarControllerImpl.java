@@ -26,7 +26,7 @@ public class CalendarControllerImpl {
      * 
      * @throws IOException if there's an io exception
      * @throws ClassNotFoundException if the class isn't found
-     * @throws FileNotFoundException if the file isn't found
+     * @throws FileNotFoundException if the files isn't found
      */
     public CalendarControllerImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         if (EventFile.readEvents().isEmpty()) {
@@ -83,9 +83,13 @@ public class CalendarControllerImpl {
     }
     /**
      * 
-     * @throws IOException if there're problem with file
+     * @throws IOException if there're problem with files
      */
     public void saveAll() throws IOException {
         EventFile.writeEvents(this.calendar.getEvents());
+    }
+
+    public void remove(final Event e) {
+        this.calendar.remove(e);
     }
 }

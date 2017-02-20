@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
  * Implementation of calendar.
  */
 public class CalendarImpl implements Calendar {
-    // TODO file implementation
+    // TODO files implementation
     private final Set<Event> events;
 
     /**
@@ -37,12 +37,19 @@ public class CalendarImpl implements Calendar {
 
     @Override
     public Set<Event> getEvents() {
+        //TODO sort
         return Collections.unmodifiableSet(this.events);
     }
 
     @Override
     public Set<Event> getEventsForADay(final Date day) {
+        //TODO sort
         return this.events.stream().filter(d -> d.getDate().equals(day)).collect(Collectors.toSet());
+    }
+
+    @Override
+    public void remove(final Event e) {
+        this.events.remove(e);
     }
 
 }

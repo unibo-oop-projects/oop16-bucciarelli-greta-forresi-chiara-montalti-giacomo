@@ -1,11 +1,15 @@
 package it.unibo.coinquify.calendar.view;
 
 import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Optional;
 import java.util.Set;
 
+import javax.swing.AbstractAction;
+import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -21,10 +25,13 @@ import org.jdesktop.swingx.JXDatePicker;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.home.PaneGUI;
+import it.unibo.coinquify.home.Person;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 
 /**
@@ -54,7 +61,8 @@ public class CalendarGUI implements PaneGUI {
         // picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
         this.panel.add(picker);
         final JButton addEvent = new JButton("Aggiungi un nuovo evento");
-        addEvent.addActionListener(e -> this.displayAddEventFrame(picker.getDate()));
+        addEvent.addActionListener(e -> this.displayAddEventFrame(picker.getDate(), Optional.empty(), Optional.empty(),
+                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
         this.panel.add(addEvent);
         final JButton viewTodayEvent = new JButton("Visualizza gli eventi di questo giorno");
         viewTodayEvent.addActionListener(e -> this.displayEvents(Optional.of(picker.getDate())));
@@ -64,48 +72,64 @@ public class CalendarGUI implements PaneGUI {
         this.panel.add(viewAllEvent);
     }
 
-    private void displayAddEventFrame(final Date date) {
+    private void displayAddEventFrame(final Date date, final Optional<String> title, final Optional<String> description,
+            final Optional<String> location, final Optional<String> startTime, final Optional<String> endTime,
+            final Optional<Person> owner) {
         final JFrame addEvent = new JFrame();
         final JPanel panelEvent = new JPanel();
         panelEvent.setLayout(new GridLayout(FIELDS, 2, 0, 0));
         addEvent.add(panelEvent);
+
         final JLabel dateLb = new JLabel("Data " + DateFormat.getDateInstance(DateFormat.LONG).format(date));
         dateLb.setBorder(new LineBorder(Color.RED));
         panelEvent.add(dateLb);
         final JButton addBtn = new JButton("Aggiungi evento");
         panelEvent.add(addBtn);
 
-        final JLabel titleLb = new JLabel("Titolo");
         final JTextField titleF = new JTextField(5);
-        panelEvent.add(titleLb);
+        if (title.isPresent()) {
+            titleF.setText(title.get());
+        }
+        panelEvent.add(new JLabel("Titolo"));
         panelEvent.add(titleF);
 
-        final JLabel descritpionLb = new JLabel("Descrizione");
         final JTextField descritpionF = new JTextField(5);
-        panelEvent.add(descritpionLb);
+        if (description.isPresent()) {
+            descritpionF.setText(description.get());
+        }
+        panelEvent.add(new JLabel("Descrizione"));
         panelEvent.add(descritpionF);
 
-        final JLabel startTimeLb = new JLabel("Orario d'inizio");
         // TODO change this parse ??
         final JTextField startTimeF = new JTextField("Ore:Minuti");
-        panelEvent.add(startTimeLb);
+        if (startTime.isPresent()) {
+            startTimeF.setText(startTime.get());
+        }
+        panelEvent.add(new JLabel("Orario d'inizio"));
         panelEvent.add(startTimeF);
 
-        final JLabel endTimeLb = new JLabel("Orario di fine");
         // TODO change this parse ??
         final JTextField endTimeF = new JTextField("Ore:Minuti");
-        panelEvent.add(endTimeLb);
+        if (endTime.isPresent()) {
+            endTimeF.setText(endTime.get());
+        }
+        panelEvent.add(new JLabel("Orario di fine"));
         panelEvent.add(endTimeF);
 
-        final JLabel locationLb = new JLabel("Luogo");
         final JTextField locationF = new JTextField(5);
-        panelEvent.add(locationLb);
+        if (location.isPresent()) {
+            locationF.setText(location.get());
+        }
+        panelEvent.add(new JLabel("Luogo"));
         panelEvent.add(locationF);
 
-        final JLabel ownerLb = new JLabel("Coinquilino");
         // TODO set of all room mates
         // final JComboBox ownerCb = new JComboBox<>();
-        panelEvent.add(ownerLb);
+        panelEvent.add(new JLabel("Coinquilino"));
+        /*
+         * if (owner.isPresent()) { select no editable
+         * ownerCb.setText(owner.get()); }
+         */
         // panelEvent.add(ownerCb);
 
         addBtn.addActionListener(e -> {
@@ -123,7 +147,7 @@ public class CalendarGUI implements PaneGUI {
     private void displayEvents(final Optional<Date> date) {
         final Set<Event> events = this.controller.getEvents(date);
         if (events.isEmpty()) {
-            // TODO alert no events to display
+            JOptionPane.showMessageDialog(this.panel, "Errore non ci sono evento da visualizzare!");
             return;
         }
         final JFrame eventFrame = new JFrame();
@@ -135,26 +159,62 @@ public class CalendarGUI implements PaneGUI {
 
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0);
         final JTable table = new JTable(tableModel);
-        // no editable
-        table.setEnabled(false);
+        // no editable table.setEnabled(false);
         // The 0 argument is number rows.
-        for (final Event e : events) {
-            final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(e.getDate()), e.getTitle(),
-                    e.getLocation(), e.getDescription(), e.getStartTime(), e.getEndTime(), e.getOwner(), "applica",
-                    "elimina" };
+        for (final Event event : events) {
+            final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
+                    event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime(),
+                    event.getEndTime(), event.getOwner(), "modifica", "elimina" };
 
-            // TODO add button culomns
+            // TODO add modify culomns
 
-            /*
-             * @SuppressWarnings("serial") Action delete = new AbstractAction()
-             * { public void actionPerformed(final ActionEvent e) { JTable table
-             * = (JTable) e.getSource(); int modelRow =
-             * Integer.valueOf(e.getActionCommand()); ((DefaultTableModel)
-             * table.getModel()).removeRow(modelRow); } };
-             * 
-             * ButtonColumn buttonColumn = new ButtonColumn(table, delete, 2);
-             * buttonColumn.setMnemonic(KeyEvent.VK_D);
-             */
+            final Action modify = new AbstractAction() {
+                /**
+                 * 
+                 */
+                private static final long serialVersionUID = 1L;
+
+                public void actionPerformed(final ActionEvent e) {
+                    JTable table = (JTable) e.getSource();
+                    int modelRow = Integer.valueOf(e.getActionCommand());
+                    final SimpleDateFormat formatter = new SimpleDateFormat(DateFormat.SHORT);
+                    
+                    final String date = (String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 0);
+                    try {
+                        displayAddEventFrame(formatter.parse(date),
+                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 1)),
+                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 3)),
+                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 2)),
+                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 4)),
+                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 5)),
+                                Optional.of((Person) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 6)));
+                    } catch (ParseException e1) {
+                        e1.printStackTrace();
+                    }
+
+                    controller.remove(event);
+                }
+            };
+
+            final ButtonColumn buttonColumnModify = new ButtonColumn(table, modify, 7);
+            buttonColumnModify.setMnemonic(KeyEvent.VK_D);
+
+            final Action delete = new AbstractAction() {
+                /**
+                 * 
+                 */
+                private static final long serialVersionUID = 1L;
+
+                public void actionPerformed(final ActionEvent e) {
+                    JTable table = (JTable) e.getSource();
+                    int modelRow = Integer.valueOf(e.getActionCommand());
+                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
+                    controller.remove(event);
+                }
+            };
+
+            final ButtonColumn buttonColumnDelete = new ButtonColumn(table, delete, 8);
+            buttonColumnDelete.setMnemonic(KeyEvent.VK_D);
             tableModel.addRow(objs);
         }
         eventPanel.add(table, BorderLayout.CENTER);
@@ -170,9 +230,11 @@ public class CalendarGUI implements PaneGUI {
         // TODO no a copy?
         return this.panel;
     }
+
     /**
      * 
-     * @throws IOException if there're problems with file
+     * @throws IOException
+     *             if there're problems with files
      */
     public void saveAll() throws IOException {
         this.controller.saveAll();

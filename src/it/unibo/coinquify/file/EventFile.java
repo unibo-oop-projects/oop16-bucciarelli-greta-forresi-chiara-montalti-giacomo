@@ -2,6 +2,7 @@ package it.unibo.coinquify.file;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -25,7 +26,7 @@ public final class EventFile {
     }
 
     /**
-     * Write the list of events in the file.
+     * Write the list of events in the files.
      * 
      * @param events
      *            list
@@ -33,10 +34,10 @@ public final class EventFile {
      *             if there're problems
      */
     public static void writeEvents(final Set<Event> events) throws IOException {
-        //TODO don't work
-        final ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(
-                new FileOutputStream("res/events.txt")));
-        //" + System.getProperty("file.separator") + "
+        // TODO don't work
+        /*final ObjectOutputStream oos = 
+
+        // " + System.getProperty("files.separator") + "
         events.stream().forEach(e -> {
             try {
                 oos.writeObject((Object) e);
@@ -45,14 +46,14 @@ public final class EventFile {
                 e1.printStackTrace();
             }
         });
-        oos.close();
+        oos.close();*/
     }
 
     /**
      * 
-     * @return list of all events in the file
+     * @return list of all events in the files
      * @throws FileNotFoundException
-     *             if don't found the file
+     *             if don't found the files
      * @throws IOException
      *             if there's an io exception
      * @throws ClassNotFoundException
@@ -60,13 +61,13 @@ public final class EventFile {
      */
     public static Set<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<Event> events = new HashSet<>();
-        final ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(
-                new FileInputStream(EventFile.class.getResource("res/events.txt").getPath())));
+       /* final ObjectInputStream ois = new ObjectInputStream(
+                new FileInputStream(EventFile.class.getClassLoader().getResource("/files/events.txt").getFile()));
         Event e;
         while ((e = (Event) ois.readObject()) != null) {
             events.add(e);
         }
-        ois.close();
+        ois.close();*/
         return events;
     }
 }

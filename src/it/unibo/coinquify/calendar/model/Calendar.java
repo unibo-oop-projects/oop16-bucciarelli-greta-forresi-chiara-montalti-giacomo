@@ -23,4 +23,9 @@ public interface Calendar {
      * @return list of events for this day
      */
     Set<Event> getEventsForADay(Date day);
+    /**
+     * Remove an event.
+     * @param e event
+     */
+    void remove(Event e);
 }
