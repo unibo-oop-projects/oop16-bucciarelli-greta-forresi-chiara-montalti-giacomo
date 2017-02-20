@@ -1,7 +1,5 @@
 package it.unibo.coinquify.file;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -11,8 +9,6 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashSet;
 import java.util.Set;
-
-import javax.annotation.Resource;
 
 import it.unibo.coinquify.calendar.model.Event;
 
