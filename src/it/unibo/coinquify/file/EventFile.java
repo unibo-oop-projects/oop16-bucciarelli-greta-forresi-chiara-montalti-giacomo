@@ -20,7 +20,6 @@ public final class EventFile {
      * 
      */
     private EventFile() {
-        // TODO Auto-generated constructor stub
     }
 
     /**
