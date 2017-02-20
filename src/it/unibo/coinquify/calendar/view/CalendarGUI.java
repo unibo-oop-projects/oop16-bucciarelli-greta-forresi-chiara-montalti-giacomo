@@ -5,6 +5,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -177,22 +178,30 @@ public class CalendarGUI implements PaneGUI {
                 public void actionPerformed(final ActionEvent e) {
                     JTable table = (JTable) e.getSource();
                     int modelRow = Integer.valueOf(e.getActionCommand());
-                    final SimpleDateFormat formatter = new SimpleDateFormat(DateFormat.SHORT);
-                    
-                    final String date = (String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 0);
+                    final Optional<String> title = Optional
+                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 1));
+                    final Optional<String> description = Optional
+                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 3));
+                    final Optional<String> location = Optional
+                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 2));
+
+                    final Optional<String> startTime = Optional
+                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 4));
+                    final Optional<String> endTime = Optional
+                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 5));
+                    final Person owner = (Person) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 6);
                     try {
-                        displayAddEventFrame(formatter.parse(date),
-                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 1)),
-                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 3)),
-                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 2)),
-                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 4)),
-                                Optional.of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 5)),
-                                Optional.of((Person) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 6)));
+                        Date date = SimpleDateFormat.getDateInstance(SimpleDateFormat.SHORT)
+                                .parse((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 0));
+                        // System.out.print(date);
+                        displayAddEventFrame(date, title, description, location,
+                                startTime, endTime, Optional.of(owner));
+                        controller.remove(event);
                     } catch (ParseException e1) {
+                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
 
-                    controller.remove(event);
                 }
             };
 
@@ -200,6 +209,7 @@ public class CalendarGUI implements PaneGUI {
             buttonColumnModify.setMnemonic(KeyEvent.VK_D);
 
             final Action delete = new AbstractAction() {
+
                 /**
                  * 
                  */
