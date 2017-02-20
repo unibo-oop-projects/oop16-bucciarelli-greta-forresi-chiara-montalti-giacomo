@@ -1,11 +1,8 @@
 package it.unibo.coinquify.calendar.view;
 
 import java.text.DateFormat;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
@@ -26,7 +23,6 @@ import org.jdesktop.swingx.JXDatePicker;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.home.PaneGUI;
-import it.unibo.coinquify.home.Person;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -39,6 +35,7 @@ import java.io.IOException;
  * GUI of Calendar.
  */
 public class CalendarGUI implements PaneGUI {
+    private static final int LAST_TIME_CHAR = 5;
     private static final int FIELDS = 7;
     private final JPanel panel;
     private CalendarControllerImpl controller;
@@ -101,7 +98,7 @@ public class CalendarGUI implements PaneGUI {
         // TODO change this parse ??
         final JTextField startTimeF = new JTextField("Ore:Minuti");
         if (event.isPresent()) {
-            startTimeF.setText(event.get().getStartTime().toString().substring(0, 5));
+            startTimeF.setText(event.get().getStartTime().toString().substring(0, LAST_TIME_CHAR));
         }
         panelEvent.add(new JLabel("Orario d'inizio"));
         panelEvent.add(startTimeF);
@@ -109,7 +106,7 @@ public class CalendarGUI implements PaneGUI {
         // TODO change this parse ??
         final JTextField endTimeF = new JTextField("Ore:Minuti");
         if (event.isPresent()) {
-            endTimeF.setText(event.get().getEndTime().toString().substring(0, 5));
+            endTimeF.setText(event.get().getEndTime().toString().substring(0, LAST_TIME_CHAR));
         }
         panelEvent.add(new JLabel("Orario di fine"));
         panelEvent.add(endTimeF);
@@ -163,8 +160,6 @@ public class CalendarGUI implements PaneGUI {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
                     event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime(),
                     event.getEndTime(), event.getOwner(), "modifica", "elimina" };
-
-            // TODO adjust
 
             final Action modify = new AbstractAction() {
                 /**

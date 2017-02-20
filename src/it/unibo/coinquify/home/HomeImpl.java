@@ -1,22 +1,35 @@
 package it.unibo.coinquify.home;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import it.unibo.coinquify.file.RoomMatesFile;
+
 /**
  * Home implementation.
  */
 public class HomeImpl implements Home {
     private final Set<RoomMate> roomMates;
+
     /**
      * create new home.
+     * @throws IOException 
+     * @throws ClassNotFoundException 
+     * @throws FileNotFoundException 
      */
-    public HomeImpl() {
+    public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         this.roomMates = new HashSet<>();
+        if (!RoomMatesFile.readRoomMates().isEmpty()) {
+            this.roomMates.addAll(RoomMatesFile.readRoomMates());
+        }
     }
+
     @Override
     public Set<RoomMate> getRoomMates() {
         return Collections.unmodifiableSet(this.roomMates);
@@ -29,7 +42,7 @@ public class HomeImpl implements Home {
 
     @Override
     public boolean deleteRoomMate(final RoomMate roomMate) {
-        //TODO cascade effect for all files
+        // TODO cascade effect for all files
         return this.roomMates.remove(roomMate);
     }
 

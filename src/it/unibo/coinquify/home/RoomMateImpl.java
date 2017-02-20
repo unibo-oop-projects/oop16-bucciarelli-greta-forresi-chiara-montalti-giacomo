@@ -1,5 +1,6 @@
 package it.unibo.coinquify.home;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -7,28 +8,37 @@ import java.util.List;
 /**
  * implementation of room mate.
  */
-public class RoomMateImpl implements RoomMate {
+public class RoomMateImpl implements RoomMate, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 2646727699299292304L;
     private final String name;
     private final String surname;
     private final String fiscalCode;
-    //TODO it could be a room class
+    // TODO it could be a room class
     private final String room;
     private final List<Mansion> mansions;
+
     /**
      * 
-     * @param name of room mate
-     * @param surname of room mate
-     * @param fiscalCode of room mate
-     * @param room of room mate
+     * @param name
+     *            of room mate
+     * @param surname
+     *            of room mate
+     * @param fiscalCode
+     *            of room mate
+     * @param room
+     *            of room mate
      */
-    public RoomMateImpl(final String name, final String surname, final String fiscalCode,
-            final String room) {
+    public RoomMateImpl(final String name, final String surname, final String fiscalCode, final String room) {
         this.name = name;
         this.surname = surname;
         this.fiscalCode = fiscalCode;
         this.mansions = new ArrayList<>();
         this.room = room;
     }
+
     @Override
     public String getName() {
         return this.name;
@@ -53,13 +63,15 @@ public class RoomMateImpl implements RoomMate {
     public String getRoom() {
         return this.room;
     }
+
     @Override
     public void addMansions(final Mansion mansion) {
         this.mansions.add(mansion);
     }
+
     @Override
     public String toString() {
-        // TODO Auto-generated method stub
-        return super.toString();
+        //TODO at all
+        return "Name = " + this.getName() + " surname = " + this.getSurname();
     }
 }

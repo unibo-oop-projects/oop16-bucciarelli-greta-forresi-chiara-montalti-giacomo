@@ -13,7 +13,7 @@ import java.util.Set;
 import it.unibo.coinquify.calendar.model.Event;
 
 /**
- * 
+ * Read and write events.
  */
 public final class EventFile {
     /**
@@ -33,7 +33,7 @@ public final class EventFile {
     public static void writeEvents(final Set<Event> events) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/events.txt")));
 
-        // " + System.getProperty("files.separator") + "
+        //TODO " + System.getProperty("files.separator") + "
         for (final Event e : events) {
             oos.writeObject(e);
         }
