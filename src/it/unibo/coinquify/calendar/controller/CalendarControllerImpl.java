@@ -1,14 +1,17 @@
 package it.unibo.coinquify.calendar.controller;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.sql.Time;
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.calendar.model.CalendarImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
+import it.unibo.coinquify.file.EventFile;
 import it.unibo.coinquify.home.Person;
 
 /**
@@ -16,13 +19,21 @@ import it.unibo.coinquify.home.Person;
  */
 // TODO extract interface
 public class CalendarControllerImpl {
-    private Calendar calendar;
+    private final Calendar calendar;
 
     /**
      * create a new calendar controller.
+     * 
+     * @throws IOException if there's an io exception
+     * @throws ClassNotFoundException if the class isn't found
+     * @throws FileNotFoundException if the file isn't found
      */
-    public CalendarControllerImpl() {
-        this.calendar = new CalendarImpl();
+    public CalendarControllerImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
+        if (EventFile.readEvents().isEmpty()) {
+            this.calendar = new CalendarImpl();
+        } else {
+            this.calendar = new CalendarImpl(EventFile.readEvents());
+        }
     }
 
     /**
@@ -64,10 +75,17 @@ public class CalendarControllerImpl {
      *            if there is a date display only the events for this date
      * @return list of events
      */
-    public List<Event> getEvents(final Optional<Date> date) {
+    public Set<Event> getEvents(final Optional<Date> date) {
         if (date.isPresent()) {
             return this.calendar.getEventsForADay(date.get());
         }
         return this.calendar.getEvents();
+    }
+    /**
+     * 
+     * @throws IOException if there're problem with file
+     */
+    public void saveAll() throws IOException {
+        EventFile.writeEvents(this.calendar.getEvents());
     }
 }

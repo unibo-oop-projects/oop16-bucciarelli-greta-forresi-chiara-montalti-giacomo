@@ -1,6 +1,7 @@
 package it.unibo.coinquify.home;
 
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
@@ -24,8 +25,23 @@ public class HomeGUI extends JFrame {
         this.getContentPane().setLayout(new BorderLayout());
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         /* now i add a tabbed pane to home gui, with the calendar panel */
-        this.addPanel("Calendar", new CalendarGUI().getPanel());
+        final CalendarGUI calendar = new CalendarGUI();
+        this.addPanel("Calendar", calendar.getPanel());
         /* end */
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(final java.awt.event.WindowEvent windowEvent) {
+                if (JOptionPane.showConfirmDialog(null, "Vuoi davvero uscire?", "Esci?",
+                        JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
+                    try {
+                        calendar.saveAll();
+                    } catch (final Exception e) {
+                        JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio calendario!");
+                    }
+                    System.exit(0);
+                }
+            }
+        });
         this.setVisible(true);
         this.pack();
     }

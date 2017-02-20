@@ -3,12 +3,13 @@ package it.unibo.coinquify.calendar.view;
 import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -24,6 +25,7 @@ import it.unibo.coinquify.home.PaneGUI;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.io.IOException;
 
 /**
  * GUI of Calendar.
@@ -31,14 +33,20 @@ import java.awt.GridLayout;
 public class CalendarGUI implements PaneGUI {
     private static final int FIELDS = 7;
     private final JPanel panel;
-    private final CalendarControllerImpl controller;
+    private CalendarControllerImpl controller;
 
     /**
      * Construct a new calendar GUI.
      */
     public CalendarGUI() {
-        this.controller = new CalendarControllerImpl();
+        this.controller = null;
         this.panel = new JPanel();
+        try {
+            this.controller = new CalendarControllerImpl();
+        } catch (ClassNotFoundException | IOException e1) {
+            JOptionPane.showMessageDialog(this.panel, "Errore nell'apertura del calendario!");
+            e1.printStackTrace();
+        }
         panel.setLayout(new GridLayout(4, 0, 0, 0));
         final JXDatePicker picker = new JXDatePicker();
         picker.getEditor().setText("\n");
@@ -95,7 +103,7 @@ public class CalendarGUI implements PaneGUI {
         panelEvent.add(locationF);
 
         final JLabel ownerLb = new JLabel("Coinquilino");
-        // TODO list of all room mates
+        // TODO set of all room mates
         // final JComboBox ownerCb = new JComboBox<>();
         panelEvent.add(ownerLb);
         // panelEvent.add(ownerCb);
@@ -113,7 +121,7 @@ public class CalendarGUI implements PaneGUI {
     }
 
     private void displayEvents(final Optional<Date> date) {
-        final List<Event> events = this.controller.getEvents(date);
+        final Set<Event> events = this.controller.getEvents(date);
         if (events.isEmpty()) {
             // TODO alert no events to display
             return;
@@ -127,25 +135,26 @@ public class CalendarGUI implements PaneGUI {
 
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0);
         final JTable table = new JTable(tableModel);
-
+        // no editable
+        table.setEnabled(false);
         // The 0 argument is number rows.
         for (final Event e : events) {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(e.getDate()), e.getTitle(),
                     e.getLocation(), e.getDescription(), e.getStartTime(), e.getEndTime(), e.getOwner(), "applica",
                     "elimina" };
-            //TODO add button culomns
-            /*@SuppressWarnings("serial")
-            Action delete = new AbstractAction() {
-                public void actionPerformed(final ActionEvent e) {
-                    JTable table = (JTable) e.getSource();
-                    int modelRow = Integer.valueOf(e.getActionCommand());
-                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
-                }
-            };
 
-            ButtonColumn buttonColumn = new ButtonColumn(table, delete, 2);
-            buttonColumn.setMnemonic(KeyEvent.VK_D);
-            */
+            // TODO add button culomns
+
+            /*
+             * @SuppressWarnings("serial") Action delete = new AbstractAction()
+             * { public void actionPerformed(final ActionEvent e) { JTable table
+             * = (JTable) e.getSource(); int modelRow =
+             * Integer.valueOf(e.getActionCommand()); ((DefaultTableModel)
+             * table.getModel()).removeRow(modelRow); } };
+             * 
+             * ButtonColumn buttonColumn = new ButtonColumn(table, delete, 2);
+             * buttonColumn.setMnemonic(KeyEvent.VK_D);
+             */
             tableModel.addRow(objs);
         }
         eventPanel.add(table, BorderLayout.CENTER);
@@ -160,6 +169,13 @@ public class CalendarGUI implements PaneGUI {
     public JPanel getPanel() {
         // TODO no a copy?
         return this.panel;
+    }
+    /**
+     * 
+     * @throws IOException if there're problems with file
+     */
+    public void saveAll() throws IOException {
+        this.controller.saveAll();
     }
 
 }

@@ -1,7 +1,7 @@
 package it.unibo.coinquify.calendar.model;
 
 import java.util.Date;
-import java.util.List;
+import java.util.Set;
 
 /**
  * Shared calendar.
@@ -16,11 +16,11 @@ public interface Calendar {
      * 
      * @return all events
      */
-    List<Event> getEvents();
+    Set<Event> getEvents();
     /**
      * 
      * @param day to see events
      * @return list of events for this day
      */
-    List<Event> getEventsForADay(Date day);
+    Set<Event> getEventsForADay(Date day);
 }
