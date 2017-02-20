@@ -62,8 +62,7 @@ public class CalendarGUI implements PaneGUI {
         // picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
         this.panel.add(picker);
         final JButton addEvent = new JButton("Aggiungi un nuovo evento");
-        addEvent.addActionListener(e -> this.displayAddEventFrame(picker.getDate(), Optional.empty(), Optional.empty(),
-                Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
+        addEvent.addActionListener(e -> this.displayAddEventFrame(picker.getDate(), Optional.empty()));
         this.panel.add(addEvent);
         final JButton viewTodayEvent = new JButton("Visualizza gli eventi di questo giorno");
         viewTodayEvent.addActionListener(e -> this.displayEvents(Optional.of(picker.getDate())));
@@ -73,9 +72,7 @@ public class CalendarGUI implements PaneGUI {
         this.panel.add(viewAllEvent);
     }
 
-    private void displayAddEventFrame(final Date date, final Optional<String> title, final Optional<String> description,
-            final Optional<String> location, final Optional<String> startTime, final Optional<String> endTime,
-            final Optional<Person> owner) {
+    private void displayAddEventFrame(final Date date, final Optional<Event> event) {
         final JFrame addEvent = new JFrame();
         final JPanel panelEvent = new JPanel();
         panelEvent.setLayout(new GridLayout(FIELDS, 2, 0, 0));
@@ -88,38 +85,38 @@ public class CalendarGUI implements PaneGUI {
         panelEvent.add(addBtn);
 
         final JTextField titleF = new JTextField(5);
-        if (title.isPresent()) {
-            titleF.setText(title.get());
+        if (event.isPresent()) {
+            titleF.setText(event.get().getTitle());
         }
         panelEvent.add(new JLabel("Titolo"));
         panelEvent.add(titleF);
 
         final JTextField descritpionF = new JTextField(5);
-        if (description.isPresent()) {
-            descritpionF.setText(description.get());
+        if (event.isPresent()) {
+            descritpionF.setText(event.get().getDescription());
         }
         panelEvent.add(new JLabel("Descrizione"));
         panelEvent.add(descritpionF);
 
         // TODO change this parse ??
         final JTextField startTimeF = new JTextField("Ore:Minuti");
-        if (startTime.isPresent()) {
-            startTimeF.setText(startTime.get());
+        if (event.isPresent()) {
+            startTimeF.setText(event.get().getStartTime().toString().substring(0, 5));
         }
         panelEvent.add(new JLabel("Orario d'inizio"));
         panelEvent.add(startTimeF);
 
         // TODO change this parse ??
         final JTextField endTimeF = new JTextField("Ore:Minuti");
-        if (endTime.isPresent()) {
-            endTimeF.setText(endTime.get());
+        if (event.isPresent()) {
+            endTimeF.setText(event.get().getEndTime().toString().substring(0, 5));
         }
         panelEvent.add(new JLabel("Orario di fine"));
         panelEvent.add(endTimeF);
 
         final JTextField locationF = new JTextField(5);
-        if (location.isPresent()) {
-            locationF.setText(location.get());
+        if (event.isPresent()) {
+            locationF.setText(event.get().getLocation());
         }
         panelEvent.add(new JLabel("Luogo"));
         panelEvent.add(locationF);
@@ -128,8 +125,8 @@ public class CalendarGUI implements PaneGUI {
         // final JComboBox ownerCb = new JComboBox<>();
         panelEvent.add(new JLabel("Coinquilino"));
         /*
-         * if (owner.isPresent()) { select no editable
-         * ownerCb.setText(owner.get()); }
+         * if (event.isPresent()) { select no editable
+         * ownerCb.setText(event.get().getOwner()); }
          */
         // panelEvent.add(ownerCb);
 
@@ -176,31 +173,8 @@ public class CalendarGUI implements PaneGUI {
                 private static final long serialVersionUID = 1L;
 
                 public void actionPerformed(final ActionEvent e) {
-                    JTable table = (JTable) e.getSource();
-                    int modelRow = Integer.valueOf(e.getActionCommand());
-                    final Optional<String> title = Optional
-                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 1));
-                    final Optional<String> description = Optional
-                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 3));
-                    final Optional<String> location = Optional
-                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 2));
-
-                    final Optional<String> startTime = Optional
-                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 4));
-                    final Optional<String> endTime = Optional
-                            .of((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 5));
-                    final Person owner = (Person) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 6);
-                    try {
-                        Date date = SimpleDateFormat.getDateInstance(SimpleDateFormat.SHORT)
-                                .parse((String) ((DefaultTableModel) table.getModel()).getValueAt(modelRow, 0));
-                        displayAddEventFrame(date, title, description, location,
-                                startTime, endTime, Optional.of(owner));
-                        controller.remove(event);
-                    } catch (ParseException e1) {
-                        // TODO Auto-generated catch block
-                        e1.printStackTrace();
-                    }
-
+                    displayAddEventFrame(event.getDate(), Optional.of(event));
+                    controller.remove(event);
                 }
             };
 
