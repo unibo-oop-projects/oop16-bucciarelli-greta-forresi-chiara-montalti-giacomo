@@ -72,6 +72,6 @@ public class RoomMateImpl implements RoomMate, Serializable {
     @Override
     public String toString() {
         //TODO at all
-        return "Name = " + this.getName() + " surname = " + this.getSurname();
+        return this.getName() + " " + this.getSurname();
     }
 }

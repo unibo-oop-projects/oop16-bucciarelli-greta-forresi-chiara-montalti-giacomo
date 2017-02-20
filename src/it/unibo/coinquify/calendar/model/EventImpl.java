@@ -87,72 +87,37 @@ public class EventImpl implements Event, Serializable {
         return this.description;
     }
 
-    /**
-     * Modify event date.
-     * 
-     * @param date
-     *            to set
-     */
+    @Override
     public void setDate(final Date date) {
         this.date = date;
     }
 
-    /**
-     * Modify event start time.
-     * 
-     * @param startTime
-     *            to set
-     */
+    @Override
     public void setStartTime(final Time startTime) {
         this.startTime = startTime;
     }
 
-    /**
-     * Modify event end time.
-     * 
-     * @param endTime
-     *            to set
-     */
+    @Override
     public void setEndTime(final Time endTime) {
         this.endTime = endTime;
     }
 
-    /**
-     * Modify event title.
-     * 
-     * @param title
-     *            to set
-     */
+    @Override
     public void setTitle(final String title) {
         this.title = title;
     }
 
-    /**
-     * Modify event description.
-     * 
-     * @param description
-     *            to set
-     */
+    @Override
     public void setDescription(final String description) {
         this.description = description;
     }
 
-    /**
-     * Modify event location.
-     * 
-     * @param location
-     *            to set
-     */
+    @Override
     public void setLocation(final String location) {
         this.location = location;
     }
 
-    /**
-     * Modify event owner.
-     * 
-     * @param owner
-     *            to set
-     */
+    @Override
     public void setOwner(final Person owner) {
         this.owner = owner;
     }

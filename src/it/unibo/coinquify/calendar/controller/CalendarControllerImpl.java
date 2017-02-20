@@ -3,6 +3,7 @@ package it.unibo.coinquify.calendar.controller;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.sql.Time;
+import java.text.ParseException;
 import java.util.Date;
 import java.util.Optional;
 import java.util.Set;
@@ -24,9 +25,12 @@ public class CalendarControllerImpl {
     /**
      * create a new calendar controller.
      * 
-     * @throws IOException if there's an io exception
-     * @throws ClassNotFoundException if the class isn't found
-     * @throws FileNotFoundException if the files isn't found
+     * @throws IOException
+     *             if there's an io exception
+     * @throws ClassNotFoundException
+     *             if the class isn't found
+     * @throws FileNotFoundException
+     *             if the files isn't found
      */
     public CalendarControllerImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         if (EventFile.readEvents().isEmpty()) {
@@ -55,16 +59,21 @@ public class CalendarControllerImpl {
      *            of event
      * @throws IllegalArgumentException
      *             if the arguments are incorrects.
+     * @throws ParseException 
      */
     public void addEvent(final Date date, final String title, final String description, final String location,
-            final String startTime, final String endTime, final Person owner) throws IllegalArgumentException {
-        // TODO other control to time and
-        // date.before(java.util.Calendar.getInstance().getTime()) ||
+            final String startTime, final String endTime, final Person owner) throws IllegalArgumentException, ParseException {
+        // TODO other control to time 
         if (title == null || startTime == null || endTime == null || startTime.equals("Ore:Minuti")
                 || endTime.equals("Ore:Minuti")
                 || !Time.valueOf(startTime + ":0").before(Time.valueOf(endTime + ":0"))) {
             throw new IllegalArgumentException();
         }
+        //TODO CANNOT INSERT BEFORE TODAY but can today
+        /*final String todayS = DateFormat.getDateInstance(DateFormat.LONG).format(java.util.Calendar.getInstance().getTime());
+        if (DateFormat.getDateInstance().parse(todayS).compareTo(date) < 0) {
+            throw new IllegalArgumentException();
+        }*/
         this.calendar.addEvent(new EventImpl(date, Time.valueOf(startTime + ":0"), Time.valueOf(endTime + ":0"), title,
                 description, location, owner));
     }
@@ -81,14 +90,22 @@ public class CalendarControllerImpl {
         }
         return this.calendar.getEvents();
     }
+
     /**
      * 
-     * @throws IOException if there're problem with files
+     * @throws IOException
+     *             if there're problem with files
      */
     public void saveAll() throws IOException {
         EventFile.writeEvents(this.calendar.getEvents());
     }
 
+    /**
+     * Remove an event.
+     * 
+     * @param e
+     *            event
+     */
     public void remove(final Event e) {
         this.calendar.remove(e);
     }

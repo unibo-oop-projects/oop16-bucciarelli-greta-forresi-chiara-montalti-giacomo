@@ -8,12 +8,9 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
-import it.unibo.coinquify.home.Mansion;
 import it.unibo.coinquify.home.RoomMate;
-import it.unibo.coinquify.home.RoomMateImpl;
 
 /**
  * Read and write room mates.
