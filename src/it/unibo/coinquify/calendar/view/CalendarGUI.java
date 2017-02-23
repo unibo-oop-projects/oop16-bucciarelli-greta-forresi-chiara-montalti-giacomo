@@ -90,10 +90,16 @@ public class CalendarGUI implements PaneGUI {
         panelEvent.setLayout(new GridLayout(FIELDS, 2, 0, 0));
         addEvent.add(panelEvent);
 
-        // TODO if there is a modify you can modify date
-        final JLabel dateLb = new JLabel("Data " + DateFormat.getDateInstance(DateFormat.LONG).format(date));
-        dateLb.setBorder(new LineBorder(Color.RED));
-        panelEvent.add(dateLb);
+        final JXDatePicker picker = new JXDatePicker();
+        if (event.isPresent()) {
+            picker.getEditor().setText("\n");
+            picker.setDate(Calendar.getInstance().getTime());
+            panelEvent.add(picker);
+        } else {
+            final JLabel dateLb = new JLabel("Data " + DateFormat.getDateInstance(DateFormat.LONG).format(date));
+            dateLb.setBorder(new LineBorder(Color.RED));
+            panelEvent.add(dateLb);
+        }
         final JButton addBtn = new JButton("Aggiungi evento");
         panelEvent.add(addBtn);
 
@@ -144,8 +150,9 @@ public class CalendarGUI implements PaneGUI {
         addBtn.addActionListener(e -> {
             try {
                 if (event.isPresent()) {
-                    this.controller.update(event.get(), date, titleF.getText(), descritpionF.getText(), locationF.getText(),
-                            startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
+                    this.controller.update(event.get(), picker.getDate(), titleF.getText(), descritpionF.getText(),
+                            locationF.getText(), startTimeF.getText(), endTimeF.getText(),
+                            (Person) ownerCb.getSelectedItem());
                 } else {
                     this.controller.addEvent(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
                             startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
