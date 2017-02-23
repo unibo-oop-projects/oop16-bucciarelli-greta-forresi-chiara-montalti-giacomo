@@ -83,10 +83,8 @@ public class CalendarControllerImpl implements CalendarController {
 
         if ((!dateFormat.format(date).equals(dateFormat.format(d)) && date.before(d)) || title == null
                 || startTime == null || endTime == null
-                // TODO non va controllo su orario passato creare una classe
-                // time tutta mia
-                || startTime.before(new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),
-                        calendar.get(java.util.Calendar.MINUTE)))
+                || (dateFormat.format(date).equals(dateFormat.format(d)) && startTime.before(new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),
+                        calendar.get(java.util.Calendar.MINUTE))))
                 || !startTime.before(endTime)) {
             throw new IllegalArgumentException();
         }

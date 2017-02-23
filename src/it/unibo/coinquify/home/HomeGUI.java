@@ -38,7 +38,7 @@ public class HomeGUI extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         /* now i add a tabbed pane to home gui, with the calendar panel */
         final CalendarGUI calendar = new CalendarGUI();
-        this.addPanel("Calendar", calendar.getPanel());
+        this.addPanel("Calendario", calendar.getPanel());
         /* end */
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

@@ -8,15 +8,9 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 import it.unibo.coinquify.calendar.model.Event;
-import it.unibo.coinquify.calendar.model.EventImpl;
-import it.unibo.coinquify.calendar.model.TimeImpl;
-import it.unibo.coinquify.home.Person;
-import it.unibo.coinquify.calendar.model.Time;
 
 /**
  * Read and write events.
