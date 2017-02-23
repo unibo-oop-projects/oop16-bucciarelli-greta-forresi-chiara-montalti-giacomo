@@ -71,8 +71,7 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public int hashCode() {
-        //TODO hashCode of time
-        return super.hashCode();
+        return this.getHour() * this.getMinutes() + 1;
     }
     @Override
     public String toString() {
