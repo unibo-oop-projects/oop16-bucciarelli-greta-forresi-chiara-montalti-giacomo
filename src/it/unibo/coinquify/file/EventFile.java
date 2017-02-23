@@ -33,7 +33,7 @@ public final class EventFile {
     public static void writeEvents(final Set<Event> events) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/events.txt")));
 
-        //TODO " + System.getProperty("files.separator") + "
+        // TODO " + System.getProperty("files.separator") + "
         for (final Event e : events) {
             oos.writeObject(e);
         }
@@ -54,6 +54,7 @@ public final class EventFile {
     public static Set<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<Event> events = new HashSet<>();
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+        // TODO " + System.getProperty("files.separator") + "
 
         Object obj;
         while ((obj = ois.readObject()) != null) {

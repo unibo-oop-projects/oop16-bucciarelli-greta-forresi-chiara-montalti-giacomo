@@ -27,6 +27,7 @@ import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.utils.ButtonColumn;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -142,15 +143,17 @@ public class CalendarGUI implements PaneGUI {
 
         addBtn.addActionListener(e -> {
             try {
-                this.controller.addEvent(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
-                        startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
-            } catch (IllegalArgumentException | ParseException e1) {
+                if (event.isPresent()) {
+                    this.controller.update(event.get(), date, titleF.getText(), descritpionF.getText(), locationF.getText(),
+                            startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
+                } else {
+                    this.controller.addEvent(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
+                            startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
+                }
+            } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti dell'evento!");
             }
             addEvent.dispose();
-            if (event.isPresent()) {
-                this.controller.remove(event.get());
-            }
         });
         // TODO cancel btn or change jframe with just one btn
         addEvent.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);

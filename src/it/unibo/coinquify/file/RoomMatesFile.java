@@ -21,15 +21,18 @@ public final class RoomMatesFile {
      */
     private RoomMatesFile() {
     }
+
     /**
      * 
-     * @param roomMates of house
-     * @throws IOException if there're problems with the file
+     * @param roomMates
+     *            of house
+     * @throws IOException
+     *             if there're problems with the file
      */
     public static void writeRoomMates(final Set<RoomMate> roomMates) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/roomMates.txt")));
 
-        //TODO " + System.getProperty("files.separator") + "
+        // TODO " + System.getProperty("files.separator") + "
         for (final RoomMate rm : roomMates) {
             oos.writeObject(rm);
         }
@@ -40,19 +43,24 @@ public final class RoomMatesFile {
     /**
      * 
      * @return set of all room mates
-     * @throws FileNotFoundException if the file isn't found
-     * @throws IOException if there're problems with the file
-     * @throws ClassNotFoundException if the class isn't found
+     * @throws FileNotFoundException
+     *             if the file isn't found
+     * @throws IOException
+     *             if there're problems with the file
+     * @throws ClassNotFoundException
+     *             if the class isn't found
      */
     public static Set<RoomMate> readRoomMates() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<RoomMate> roomMates = new HashSet<>();
-        /*init populate
-        roomMates.add(new RoomMateImpl("Chiara", "Forresi", "MRRRAASS", "Stanza 3"));
-        roomMates.add(new RoomMateImpl("Greta", "Bucciarelli", "GJJDJD", "Stanza 1"));
-        roomMates.add(new RoomMateImpl("Giacomo", "Montalti", "DAJDJDAB", "Stanza 2"));
-        writeRoomMates(roomMates);
-        roomMates.clear();*/
+        /*
+         * init populate roomMates.add(new RoomMateImpl("Chiara", "Forresi",
+         * "MRRRAASS", "Stanza 3")); roomMates.add(new RoomMateImpl("Greta",
+         * "Bucciarelli", "GJJDJD", "Stanza 1")); roomMates.add(new
+         * RoomMateImpl("Giacomo", "Montalti", "DAJDJDAB", "Stanza 2"));
+         * writeRoomMates(roomMates); roomMates.clear();
+         */
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
+        // TODO " + System.getProperty("files.separator") + "
 
         Object obj;
         while ((obj = ois.readObject()) != null) {

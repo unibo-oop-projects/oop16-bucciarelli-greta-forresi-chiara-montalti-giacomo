@@ -28,4 +28,10 @@ public interface Calendar {
      * @param e event
      */
     void remove(Event e);
+    /**
+     * 
+     * @param event to update
+     * @param eventImpl new event
+     */
+    void updateEvent(Event event, EventImpl eventImpl);
 }

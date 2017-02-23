@@ -52,4 +52,10 @@ public class CalendarImpl implements Calendar {
         this.events.remove(e);
     }
 
+    @Override
+    public void updateEvent(final Event event, final EventImpl eventImpl) {
+        this.events.remove(event);
+        this.events.add(eventImpl);
+    }
+
 }

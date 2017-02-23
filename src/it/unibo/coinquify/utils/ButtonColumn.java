@@ -1,4 +1,4 @@
-package it.unibo.coinquify.calendar.view;
+package it.unibo.coinquify.utils;
 
 import java.awt.Color;
 import java.awt.Component;
