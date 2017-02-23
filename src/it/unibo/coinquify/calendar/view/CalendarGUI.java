@@ -141,18 +141,16 @@ public class CalendarGUI implements PaneGUI {
         final JComboBox<Object> ownerCb = new JComboBox<>(RoomMatesFile.readRoomMates().toArray());
         panelEvent.add(new JLabel("Coinquilino"));
         if (event.isPresent()) {
-            // cannot modify event owner
-            ownerCb.setSelectedItem(event.get().getOwner());
-            ownerCb.setEnabled(false);
+            panelEvent.add(new JLabel(event.get().getOwner().toString()));
+        } else {
+            panelEvent.add(ownerCb);
         }
-        panelEvent.add(ownerCb);
 
         addBtn.addActionListener(e -> {
             try {
                 if (event.isPresent()) {
                     this.controller.update(event.get(), picker.getDate(), titleF.getText(), descritpionF.getText(),
-                            locationF.getText(), startTimeF.getText(), endTimeF.getText(),
-                            (Person) ownerCb.getSelectedItem());
+                            locationF.getText(), startTimeF.getText(), endTimeF.getText());
                 } else {
                     this.controller.addEvent(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
                             startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
@@ -171,7 +169,7 @@ public class CalendarGUI implements PaneGUI {
     private void displayEvents(final Optional<Date> date) {
         final Set<Event> events = this.controller.getEvents(date);
         if (events.isEmpty()) {
-            JOptionPane.showMessageDialog(this.panel, "Errore non ci sono evento da visualizzare!");
+            JOptionPane.showMessageDialog(this.panel, "Errore non ci sono eventi da visualizzare!");
             return;
         }
         final JFrame eventFrame = new JFrame();
@@ -179,7 +177,7 @@ public class CalendarGUI implements PaneGUI {
         eventFrame.add(eventPanel);
         eventFrame.setTitle("Eventi");
         final String[] col = { "Data", "Titolo", "Luogo", "Descrizione", "Ora d'inizio", "Ora di fine", "Coinquilino",
-                "Applica modifiche", "Elimina" };
+                "Modifica", "Elimina" };
 
         // The 0 argument is number rows.
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0) {
@@ -200,7 +198,7 @@ public class CalendarGUI implements PaneGUI {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
                     event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime(),
                     event.getEndTime(), event.getOwner(), "modifica", "elimina" };
-            // TODO VERIFY NAME OF COINQUI
+
             final Action modify = new AbstractAction() {
                 /**
                  * 

@@ -139,17 +139,15 @@ public class CalendarControllerImpl {
      *            of event.
      * @param endTime
      *            of event.
-     * @param owner
-     *            of event.
      * @throws IllegalArgumentException
      *             if the argument aren't ok.
      */
     public void update(final Event event, final Date date, final String title, final String description,
-            final String location, final String startTime, final String endTime, final Person owner)
+            final String location, final String startTime, final String endTime)
             throws IllegalArgumentException {
         // TODO i may update only some args.
         controlFields(title, startTime, endTime, date);
         this.calendar.updateEvent(event, new EventImpl(date, Time.valueOf(startTime + ":0"),
-                Time.valueOf(endTime + ":0"), title, description, location, owner));
+                Time.valueOf(endTime + ":0"), title, description, location, event.getOwner()));
     }
 }
