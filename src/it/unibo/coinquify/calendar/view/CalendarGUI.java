@@ -1,11 +1,10 @@
 package it.unibo.coinquify.calendar.view;
 
 import java.text.DateFormat;
-import java.text.ParseException;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Optional;
-import java.util.Set;
+import java.util.List;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
@@ -167,7 +166,7 @@ public class CalendarGUI implements PaneGUI {
     }
 
     private void displayEvents(final Optional<Date> date) {
-        final Set<Event> events = this.controller.getEvents(date);
+        final List<Event> events = this.controller.getEvents(date);
         if (events.isEmpty()) {
             JOptionPane.showMessageDialog(this.panel, "Errore non ci sono eventi da visualizzare!");
             return;
@@ -207,7 +206,8 @@ public class CalendarGUI implements PaneGUI {
 
                 public void actionPerformed(final ActionEvent e) {
                     try {
-                        displayAddEventFrame(event.getDate(), Optional.of(event));
+                        int modelRow = Integer.valueOf(e.getActionCommand());
+                        displayAddEventFrame(event.getDate(), Optional.of(events.get(modelRow)));
                     } catch (ClassNotFoundException | IOException e1) {
                         e1.printStackTrace();
                     }
@@ -230,7 +230,7 @@ public class CalendarGUI implements PaneGUI {
                     JTable table = (JTable) e.getSource();
                     int modelRow = Integer.valueOf(e.getActionCommand());
                     ((DefaultTableModel) table.getModel()).removeRow(modelRow);
-                    controller.remove(event);
+                    controller.remove(events.get(modelRow));
                 }
             };
 

@@ -1,23 +1,22 @@
 package it.unibo.coinquify.calendar.model;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
  * Implementation of calendar.
  */
 public class CalendarImpl implements Calendar {
-    // TODO files implementation
-    private final Set<Event> events;
+    private final List<Event> events;
 
     /**
      * empty calendar constructor.
      */
     public CalendarImpl() {
-        this.events = new HashSet<>();
+        this.events = new ArrayList<>();
     }
 
     /**
@@ -26,7 +25,7 @@ public class CalendarImpl implements Calendar {
      * @param events
      *            to add
      */
-    public CalendarImpl(final Set<Event> events) {
+    public CalendarImpl(final List<Event> events) {
         this.events = events;
     }
 
@@ -36,15 +35,15 @@ public class CalendarImpl implements Calendar {
     }
 
     @Override
-    public Set<Event> getEvents() {
+    public List<Event> getEvents() {
         //TODO sort
-        return Collections.unmodifiableSet(this.events);
+        return Collections.unmodifiableList(this.events);
     }
 
     @Override
-    public Set<Event> getEventsForADay(final Date day) {
+    public List<Event> getEventsForADay(final Date day) {
         //TODO sort
-        return this.events.stream().filter(d -> d.getDate().equals(day)).collect(Collectors.toSet());
+        return this.events.stream().filter(d -> d.getDate().equals(day)).collect(Collectors.toList());
     }
 
     @Override

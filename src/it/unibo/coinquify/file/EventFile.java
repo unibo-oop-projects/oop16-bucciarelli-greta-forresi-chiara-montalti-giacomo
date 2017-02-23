@@ -8,10 +8,12 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.sql.Time;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import it.unibo.coinquify.calendar.model.Event;
@@ -37,7 +39,7 @@ public final class EventFile {
      * @throws IOException
      *             if there're problems
      */
-    public static void writeEvents(final Set<Event> events) throws IOException {
+    public static void writeEvents(final List<Event> events) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/events.txt")));
 
         // TODO " + System.getProperty("files.separator") + "
@@ -58,8 +60,8 @@ public final class EventFile {
      * @throws ClassNotFoundException
      *             if the Event class isn't found
      */
-    public static Set<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
-        final Set<Event> events = new HashSet<>();
+    public static List<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
+        final List<Event> events = new ArrayList<>();
         //TODO problemi con file vuoto
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
         // TODO " + System.getProperty("files.separator") + "

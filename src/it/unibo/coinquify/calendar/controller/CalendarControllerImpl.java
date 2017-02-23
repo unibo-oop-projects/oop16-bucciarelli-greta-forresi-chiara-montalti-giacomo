@@ -6,11 +6,9 @@ import java.sql.Time;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.calendar.model.CalendarImpl;
@@ -96,7 +94,7 @@ public class CalendarControllerImpl {
      *            if there is a date display only the events for this date
      * @return list of events
      */
-    public Set<Event> getEvents(final Optional<Date> date) {
+    public List<Event> getEvents(final Optional<Date> date) {
         if (date.isPresent()) {
             return this.calendar.getEventsForADay(date.get());
         }
