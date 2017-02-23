@@ -7,19 +7,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.sql.Time;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import it.unibo.coinquify.calendar.model.Event;
-import it.unibo.coinquify.calendar.model.EventImpl;
-import it.unibo.coinquify.home.Person;
-import it.unibo.coinquify.home.RoomMateImpl;
 
 /**
  * Read and write events.

@@ -36,14 +36,12 @@ public class CalendarImpl implements Calendar {
 
     @Override
     public List<Event> getEvents() {
-        //TODO sort
-        return Collections.unmodifiableList(this.events);
+        return Collections.unmodifiableList(this.events.stream().sorted(new EventComparator()).collect(Collectors.toList()));
     }
 
     @Override
     public List<Event> getEventsForADay(final Date day) {
-        //TODO sort
-        return this.events.stream().filter(d -> d.getDate().equals(day)).collect(Collectors.toList());
+        return this.events.stream().filter(d -> d.getDate().equals(day)).sorted(new EventComparator()).collect(Collectors.toList());
     }
 
     @Override

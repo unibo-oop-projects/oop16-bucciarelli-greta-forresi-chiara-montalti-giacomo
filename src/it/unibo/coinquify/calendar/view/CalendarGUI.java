@@ -21,6 +21,7 @@ import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
 
+import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.file.RoomMatesFile;
@@ -45,7 +46,7 @@ public class CalendarGUI implements PaneGUI {
     private static final int LAST_TIME_CHAR = 5;
     private static final int FIELDS = 7;
     private final JPanel panel;
-    private CalendarControllerImpl controller;
+    private CalendarController controller;
 
     /**
      * Construct a new calendar GUI.
@@ -159,7 +160,6 @@ public class CalendarGUI implements PaneGUI {
             }
             addEvent.dispose();
         });
-        // TODO cancel btn or change jframe with just one btn
         addEvent.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         addEvent.setVisible(true);
         addEvent.pack();
@@ -195,8 +195,10 @@ public class CalendarGUI implements PaneGUI {
 
         for (final Event event : events) {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
-                    event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime(),
-                    event.getEndTime(), event.getOwner(), "modifica", "elimina" };
+                    event.getTitle(), event.getLocation(), event.getDescription(),
+                    event.getStartTime().toString().substring(0, LAST_TIME_CHAR),
+                    event.getEndTime().toString().substring(0, LAST_TIME_CHAR), event.getOwner(), "modifica",
+                    "elimina" };
 
             final Action modify = new AbstractAction() {
                 /**
