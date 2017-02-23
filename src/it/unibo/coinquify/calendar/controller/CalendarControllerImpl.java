@@ -41,8 +41,13 @@ public class CalendarControllerImpl implements CalendarController {
         }
     }
 
-    /* (non-Javadoc)
-     * @see it.unibo.coinquify.calendar.controller.CalendarController#addEvent(java.util.Date, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, it.unibo.coinquify.home.Person)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * it.unibo.coinquify.calendar.controller.CalendarController#addEvent(java.
+     * util.Date, java.lang.String, java.lang.String, java.lang.String,
+     * java.lang.String, java.lang.String, it.unibo.coinquify.home.Person)
      */
     @Override
     public void addEvent(final Date date, final String title, final String description, final String location,
@@ -61,16 +66,21 @@ public class CalendarControllerImpl implements CalendarController {
     private void controlFields(final String title, final String startTime, final String endTime, final Date date) {
         final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
         final Date d = new Date();
-        //TODO controllo su orario passato 
-        if ((!dateFormat.format(date).equals(dateFormat.format(d)) && date.before(d)) || title == null || startTime == null || endTime == null || startTime.equals("Ore:Minuti")
-                || endTime.equals("Ore:Minuti")
+        if ((!dateFormat.format(date).equals(dateFormat.format(d)) && date.before(d)) || title == null
+                || startTime == null || endTime == null
+                // TODO non va controllo su orario passato creare una classe time tutta mia
+                || startTime.equals("Ore:Minuti") || endTime.equals("Ore:Minuti")
                 || !Time.valueOf(startTime + ":0").before(Time.valueOf(endTime + ":0"))) {
             throw new IllegalArgumentException();
         }
     }
 
-    /* (non-Javadoc)
-     * @see it.unibo.coinquify.calendar.controller.CalendarController#getEvents(java.util.Optional)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * it.unibo.coinquify.calendar.controller.CalendarController#getEvents(java.
+     * util.Optional)
      */
     @Override
     public List<Event> getEvents(final Optional<Date> date) {
@@ -80,7 +90,9 @@ public class CalendarControllerImpl implements CalendarController {
         return this.calendar.getEvents();
     }
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see it.unibo.coinquify.calendar.controller.CalendarController#saveAll()
      */
     @Override
@@ -88,21 +100,29 @@ public class CalendarControllerImpl implements CalendarController {
         EventFile.writeEvents(this.calendar.getEvents());
     }
 
-    /* (non-Javadoc)
-     * @see it.unibo.coinquify.calendar.controller.CalendarController#remove(it.unibo.coinquify.calendar.model.Event)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * it.unibo.coinquify.calendar.controller.CalendarController#remove(it.unibo
+     * .coinquify.calendar.model.Event)
      */
     @Override
     public void remove(final Event e) {
         this.calendar.remove(e);
     }
 
-    /* (non-Javadoc)
-     * @see it.unibo.coinquify.calendar.controller.CalendarController#update(it.unibo.coinquify.calendar.model.Event, java.util.Date, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * it.unibo.coinquify.calendar.controller.CalendarController#update(it.unibo
+     * .coinquify.calendar.model.Event, java.util.Date, java.lang.String,
+     * java.lang.String, java.lang.String, java.lang.String, java.lang.String)
      */
     @Override
     public void update(final Event event, final Date date, final String title, final String description,
-            final String location, final String startTime, final String endTime)
-            throws IllegalArgumentException {
+            final String location, final String startTime, final String endTime) throws IllegalArgumentException {
         // TODO i may update only some args.
         controlFields(title, startTime, endTime, date);
         this.calendar.updateEvent(event, new EventImpl(date, Time.valueOf(startTime + ":0"),
