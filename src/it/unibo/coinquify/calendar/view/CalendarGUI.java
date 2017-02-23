@@ -43,7 +43,10 @@ import java.io.IOException;
 public class CalendarGUI implements PaneGUI {
     private static final int DELETE_POSITION = 8;
     private static final int MODIFY_POSITION = 7;
-    private static final int LAST_TIME_CHAR = 5;
+    /**
+     * Last character of time.
+     */
+    public static final int LAST_TIME_CHAR = 5;
     private static final int FIELDS = 7;
     private final JPanel panel;
     private CalendarController controller;

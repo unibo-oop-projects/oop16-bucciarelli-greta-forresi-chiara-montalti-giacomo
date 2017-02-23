@@ -8,9 +8,15 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 
 import it.unibo.coinquify.calendar.model.Event;
+import it.unibo.coinquify.calendar.model.EventImpl;
+import it.unibo.coinquify.calendar.model.TimeImpl;
+import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.calendar.model.Time;
 
 /**
  * Read and write events.
@@ -53,7 +59,13 @@ public final class EventFile {
      */
     public static List<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
         final List<Event> events = new ArrayList<>();
-        //TODO problemi con file vuoto
+        // TODO problemi con file vuoto
+        /*
+         * populate EventFile.writeEvents(new ArrayList<Event>(
+         * Arrays.asList(new EventImpl(new Date(), (Time) new TimeImpl(18, 22),
+         * (Time) new TimeImpl(22, 23), "title", "description", "location",
+         * (Person) RoomMatesFile.readRoomMates().toArray()[0]))));
+         */
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
         // TODO " + System.getProperty("files.separator") + "
         Object obj;

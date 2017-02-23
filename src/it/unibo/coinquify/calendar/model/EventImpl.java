@@ -1,7 +1,6 @@
 package it.unibo.coinquify.calendar.model;
 
 import java.io.Serializable;
-import java.sql.Time;
 import java.text.DateFormat;
 import java.util.Date;
 

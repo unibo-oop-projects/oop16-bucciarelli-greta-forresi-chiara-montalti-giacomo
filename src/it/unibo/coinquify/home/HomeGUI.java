@@ -25,9 +25,12 @@ public class HomeGUI extends JFrame {
     /**
      * public constructor.
      * 
-     * @throws IOException ex
-     * @throws ClassNotFoundException ex
-     * @throws FileNotFoundException ex
+     * @throws IOException
+     *             ex
+     * @throws ClassNotFoundException
+     *             ex
+     * @throws FileNotFoundException
+     *             ex
      */
     public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
         this.home = new HomeImpl();
@@ -40,24 +43,20 @@ public class HomeGUI extends JFrame {
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(final java.awt.event.WindowEvent windowEvent) {
-                if (JOptionPane.showConfirmDialog(null, "Vuoi davvero uscire?", "Esci?", JOptionPane.YES_NO_OPTION,
-                        JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
-
-                    try {
-                        // save all room mates
-                        RoomMatesFile.writeRoomMates(home.getRoomMates());
-                    } catch (IOException e) {
-                        JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio dei coinquilini!");
-                    }
-
-                    try {
-                        // save all events
-                        calendar.saveAll();
-                    } catch (final Exception e) {
-                        JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio calendario!");
-                    }
-                    System.exit(0);
+                try {
+                    // save all room mates
+                    RoomMatesFile.writeRoomMates(home.getRoomMates());
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio dei coinquilini!");
                 }
+
+                try {
+                    // save all events
+                    calendar.saveAll();
+                } catch (final Exception e) {
+                    JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio calendario!");
+                }
+                System.exit(0);
             }
         });
         this.setVisible(true);

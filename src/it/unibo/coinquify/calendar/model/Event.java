@@ -1,6 +1,5 @@
 package it.unibo.coinquify.calendar.model;
 
-import java.sql.Time;
 import java.util.Date;
 
 import it.unibo.coinquify.home.Person;
