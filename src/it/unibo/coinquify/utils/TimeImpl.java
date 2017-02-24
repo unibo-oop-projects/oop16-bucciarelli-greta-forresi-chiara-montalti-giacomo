@@ -1,4 +1,4 @@
-package it.unibo.coinquify.calendar.model;
+package it.unibo.coinquify.utils;
 
 import java.io.Serializable;
 

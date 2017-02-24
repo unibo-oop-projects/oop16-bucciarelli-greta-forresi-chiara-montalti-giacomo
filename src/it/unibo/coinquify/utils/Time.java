@@ -1,4 +1,4 @@
-package it.unibo.coinquify.calendar.model;
+package it.unibo.coinquify.utils;
 
 /**
  * Time interface.

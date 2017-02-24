@@ -5,6 +5,7 @@ import java.text.DateFormat;
 import java.util.Date;
 
 import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.utils.Time;
 
 /**
  * Event class.

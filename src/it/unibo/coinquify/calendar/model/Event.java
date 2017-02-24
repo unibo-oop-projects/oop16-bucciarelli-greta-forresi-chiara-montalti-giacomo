@@ -3,6 +3,7 @@ package it.unibo.coinquify.calendar.model;
 import java.util.Date;
 
 import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.utils.Time;
 
 /**
  * Event interface.

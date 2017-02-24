@@ -59,11 +59,12 @@ public class CalendarGUI implements PaneGUI {
         this.panel = new JPanel();
         try {
             this.controller = new CalendarControllerImpl();
-        } catch (ClassNotFoundException | IOException e1) {
+        } catch (ClassNotFoundException | IOException e2) {
             JOptionPane.showMessageDialog(this.panel, "Errore nell'apertura del calendario!");
-            e1.printStackTrace();
+            return;
         }
-        panel.setLayout(new GridLayout(4, 0, 0, 0));
+
+        this.panel.setLayout(new GridLayout(4, 0, 0, 0));
         final JXDatePicker picker = new JXDatePicker();
         picker.getEditor().setText("\n");
         picker.setDate(Calendar.getInstance().getTime());
@@ -140,7 +141,7 @@ public class CalendarGUI implements PaneGUI {
         }
         panelEvent.add(new JLabel("Luogo"));
         panelEvent.add(locationF);
-
+        //TODO no read File..
         final JComboBox<Object> ownerCb = new JComboBox<>(RoomMatesFile.readRoomMates().toArray());
         panelEvent.add(new JLabel("Coinquilino"));
         if (event.isPresent()) {

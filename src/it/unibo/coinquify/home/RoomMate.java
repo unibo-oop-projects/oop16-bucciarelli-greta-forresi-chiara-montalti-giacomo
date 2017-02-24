@@ -2,7 +2,7 @@ package it.unibo.coinquify.home;
 
 import java.util.List;
 
-import it.unibo.coinquify.mansionsmng.Mansion;
+import it.unibo.coinquify.mansionsmng.model.Mansion;
 
 /**
  * Room mate inferface.

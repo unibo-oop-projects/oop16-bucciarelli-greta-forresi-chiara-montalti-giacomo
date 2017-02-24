@@ -2,13 +2,14 @@ package it.unibo.coinquify.home;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.RoomMatesFile;
+import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 
 import java.awt.BorderLayout;
+import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
@@ -34,12 +35,20 @@ public class HomeGUI extends JFrame {
      */
     public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
         this.home = new HomeImpl();
-        this.getContentPane().setLayout(new BorderLayout());
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        final JTabbedPane tabbedPane = new JTabbedPane();
+        tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
+
         /* now i add a tabbed pane to home gui, with the calendar panel */
         final CalendarGUI calendar = new CalendarGUI();
-        this.addPanel("Calendario", calendar.getPanel());
+        tabbedPane.addTab("Calendario", calendar.getPanel());
+        tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
         /* end */
+
+        final MansionManagerGUI mansionManager = new MansionManagerGUI();
+        tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
+        tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
+
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(final java.awt.event.WindowEvent windowEvent) {
@@ -59,15 +68,12 @@ public class HomeGUI extends JFrame {
                 System.exit(0);
             }
         });
+        this.setTitle("Coinquify");
+        this.getContentPane().setLayout(new BorderLayout());
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.add(tabbedPane, BorderLayout.CENTER);
         this.setVisible(true);
         this.pack();
-    }
-
-    private void addPanel(final String name, final JPanel panel) {
-        final JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-        tabbedPane.add(panel);
-        tabbedPane.setTitleAt(0, name);
-        this.getContentPane().add(tabbedPane);
     }
 
     /**
