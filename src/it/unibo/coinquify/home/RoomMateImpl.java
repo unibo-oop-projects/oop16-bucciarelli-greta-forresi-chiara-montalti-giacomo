@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import it.unibo.coinquify.mansionsmng.Mansion;
+
 /**
  * implementation of room mate.
  */
