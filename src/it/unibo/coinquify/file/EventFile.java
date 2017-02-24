@@ -44,29 +44,20 @@ public final class EventFile {
     /**
      * 
      * @return list of all events in the files
-     * @throws FileNotFoundException
-     *             if don't found the files
-     * @throws IOException
-     *             if there's an io exception
-     * @throws ClassNotFoundException
-     *             if the Event class isn't found
      */
-    public static List<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
+    public static List<Event> readEvents() {
         final List<Event> events = new ArrayList<>();
-        // TODO problemi con file vuoto
-        /*
-         * populate EventFile.writeEvents(new ArrayList<Event>(
-         * Arrays.asList(new EventImpl(new Date(), (Time) new TimeImpl(18, 22),
-         * (Time) new TimeImpl(22, 23), "title", "description", "location",
-         * (Person) RoomMatesFile.readRoomMates().toArray()[0]))));
-         */
-        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
-        // TODO " + System.getProperty("files.separator") + "
-        Object obj;
-        while ((obj = ois.readObject()) != null) {
-            events.add((Event) obj);
+        try {
+            final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+            Object obj;
+            while ((obj = ois.readObject()) != null) {
+                events.add((Event) obj);
+            }
+            ois.close();
+        } catch (final Exception e) {
+            //nothing
         }
-        ois.close();
+        // TODO " + System.getProperty("files.separator") + "
         return events;
     }
 }
