@@ -144,6 +144,7 @@ public class MansionManagerGUI implements PaneGUI {
      * @param mansion
      */
     private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
+        //TODO resize!!
         final JButton mansionBtn = new JButton(
                 "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
         mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm));
