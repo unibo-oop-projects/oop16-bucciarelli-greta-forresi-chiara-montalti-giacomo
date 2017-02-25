@@ -1,7 +1,7 @@
 package it.unibo.coinquify.mansionsmng.view;
 
 import java.awt.GridLayout;
-import java.time.DayOfWeek;
+import java.time.DayOfWeek; //TODO italian translation
 import java.util.Set;
 
 import javax.swing.JPanel;

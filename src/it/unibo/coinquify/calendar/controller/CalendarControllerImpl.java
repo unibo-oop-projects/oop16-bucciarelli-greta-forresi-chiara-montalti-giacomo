@@ -13,9 +13,7 @@ import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.calendar.model.CalendarImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
-import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.EventFile;
-import it.unibo.coinquify.home.HomeGUI;
 import it.unibo.coinquify.home.Person;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
@@ -45,14 +43,6 @@ public class CalendarControllerImpl implements CalendarController {
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * it.unibo.coinquify.calendar.controller.CalendarController#addEvent(java.
-     * util.Date, java.lang.String, java.lang.String, java.lang.String,
-     * java.lang.String, java.lang.String, it.unibo.coinquify.home.Person)
-     */
     @Override
     public void addEvent(final Date date, final String title, final String description, final String location,
             final String startTime, final String endTime, final Person owner) throws IllegalArgumentException {
