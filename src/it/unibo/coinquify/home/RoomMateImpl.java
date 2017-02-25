@@ -67,7 +67,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     }
 
     @Override
-    public void addMansions(final Mansion mansion) {
+    public void addMansion(final Mansion mansion) {
         this.mansions.add(mansion);
     }
 

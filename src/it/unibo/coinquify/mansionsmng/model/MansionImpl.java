@@ -70,7 +70,7 @@ public class MansionImpl implements Mansion, Serializable {
 
     @Override
     public String toString() {
-        // TODO Auto-generated method stub
-        return super.toString();
+        return "Attività : " + this.getName() + " " + this.getDayOfWeek() + " dalle " + this.getStartTime() + " alle "
+                + this.getEndTime();
     }
 }

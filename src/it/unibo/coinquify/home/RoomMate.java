@@ -17,7 +17,7 @@ public interface RoomMate extends Person {
      * Add new mansion.
      * @param mansion to add
      */
-    void addMansions(Mansion mansion);
+    void addMansion(Mansion mansion);
     /**
      * 
      * @return the RoomMate's room
