@@ -15,9 +15,11 @@ import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.EventFile;
+import it.unibo.coinquify.home.HomeGUI;
 import it.unibo.coinquify.home.Person;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
+import it.unibo.coinquify.utils.TimeUtil;
 
 /**
  * calendar controller.
@@ -54,19 +56,10 @@ public class CalendarControllerImpl implements CalendarController {
     @Override
     public void addEvent(final Date date, final String title, final String description, final String location,
             final String startTime, final String endTime, final Person owner) throws IllegalArgumentException {
-        final Time startTimeT = createTime(startTime);
-        final Time endTimeT = createTime(endTime);
+        final Time startTimeT = TimeUtil.createTime(startTime);
+        final Time endTimeT = TimeUtil.createTime(endTime);
         controlFields(title, startTimeT, endTimeT, date);
         this.calendar.addEvent(new EventImpl(date, startTimeT, endTimeT, title, description, location, owner));
-    }
-
-    /**
-     * @param startTime
-     * @return
-     */
-    private TimeImpl createTime(final String startTime) {
-        return new TimeImpl(Integer.parseInt(startTime.substring(0, 2)),
-                Integer.parseInt(startTime.substring(3, CalendarGUI.LAST_TIME_CHAR)));
     }
 
     /**
@@ -139,8 +132,8 @@ public class CalendarControllerImpl implements CalendarController {
     public void update(final Event event, final Date date, final String title, final String description,
             final String location, final String startTime, final String endTime) throws IllegalArgumentException {
         // TODO i may update only some args.
-        final Time startTimeT = createTime(startTime);
-        final Time endTimeT = createTime(endTime);
+        final Time startTimeT = TimeUtil.createTime(startTime);
+        final Time endTimeT = TimeUtil.createTime(endTime);
         controlFields(title, startTimeT, endTimeT, date);
         this.calendar.updateEvent(event,
                 new EventImpl(date, startTimeT, endTimeT, title, description, location, event.getOwner()));

@@ -24,7 +24,7 @@ public interface Mansion {
      * 
      * @return mansion name
      */
-    String getName();
+    MansionType getName();
 
     /**
      * 

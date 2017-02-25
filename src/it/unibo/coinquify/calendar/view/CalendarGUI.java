@@ -25,6 +25,7 @@ import org.jdesktop.swingx.JXDatePicker;
 import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
+import it.unibo.coinquify.home.HomeGUI;
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.home.Person;
 import it.unibo.coinquify.home.RoomMate;
@@ -44,10 +45,6 @@ import java.io.IOException;
 public class CalendarGUI implements PaneGUI {
     private static final int DELETE_POSITION = 8;
     private static final int MODIFY_POSITION = 7;
-    /**
-     * Last character of time.
-     */
-    public static final int LAST_TIME_CHAR = 5;
     private static final int FIELDS = 7;
     private final JPanel panel;
     private CalendarController controller;
@@ -55,7 +52,8 @@ public class CalendarGUI implements PaneGUI {
 
     /**
      * Construct a new calendar GUI.
-     * @param roomMates 
+     * 
+     * @param roomMates of home
      */
     public CalendarGUI(final Set<RoomMate> roomMates) {
         this.roomMates = roomMates;
@@ -68,6 +66,13 @@ public class CalendarGUI implements PaneGUI {
         }
 
         this.panel.setLayout(new GridLayout(4, 0, 0, 0));
+        mainDisplay();
+    }
+
+    /**
+     * main display.
+     */
+    private void mainDisplay() {
         final JXDatePicker picker = new JXDatePicker();
         picker.getEditor().setText("\n");
         picker.setDate(Calendar.getInstance().getTime());
@@ -126,14 +131,14 @@ public class CalendarGUI implements PaneGUI {
 
         final JTextField startTimeF = new JTextField("Ore:Minuti");
         if (event.isPresent()) {
-            startTimeF.setText(event.get().getStartTime().toString().substring(0, LAST_TIME_CHAR));
+            startTimeF.setText(event.get().getStartTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR));
         }
         panelEvent.add(new JLabel("Orario d'inizio"));
         panelEvent.add(startTimeF);
 
         final JTextField endTimeF = new JTextField("Ore:Minuti");
         if (event.isPresent()) {
-            endTimeF.setText(event.get().getEndTime().toString().substring(0, LAST_TIME_CHAR));
+            endTimeF.setText(event.get().getEndTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR));
         }
         panelEvent.add(new JLabel("Orario di fine"));
         panelEvent.add(endTimeF);
@@ -202,8 +207,8 @@ public class CalendarGUI implements PaneGUI {
         for (final Event event : events) {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
                     event.getTitle(), event.getLocation(), event.getDescription(),
-                    event.getStartTime().toString().substring(0, LAST_TIME_CHAR),
-                    event.getEndTime().toString().substring(0, LAST_TIME_CHAR), event.getOwner(), "modifica",
+                    event.getStartTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR),
+                    event.getEndTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR), event.getOwner(), "modifica",
                     "elimina" };
 
             final Action modify = new AbstractAction() {

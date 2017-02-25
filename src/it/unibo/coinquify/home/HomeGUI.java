@@ -21,6 +21,10 @@ public class HomeGUI extends JFrame {
      * 
      */
     private static final long serialVersionUID = 7223242357308163399L;
+    /**
+     * Last character of time.
+     */
+    public static final int LAST_TIME_CHAR = 5;
     private final Home home;
 
     /**

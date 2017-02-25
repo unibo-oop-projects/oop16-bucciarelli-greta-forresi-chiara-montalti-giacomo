@@ -17,14 +17,9 @@ public class MansionImpl implements Mansion, Serializable {
 
     private Time startTime;
     private Time endTime;
-    private final String name;
+    private final MansionType name;
     private final DayOfWeek dayOfWeek;
 
-    // POSSIBILI MANSIONI:
-    // Pulizia di “tutto”, rifacimento di letti, approvvigionamento di
-    // provviste, di abiti e medicine, cucina, riordino, assistenza di ogni di
-    // ogni tipo, abbellimenti (fiori, arredamento…), lavaggi vari, stiratura,
-    // aiuto a compiti, commissioni, pagamento bollette
     /**
      * 
      * @param name
@@ -36,7 +31,7 @@ public class MansionImpl implements Mansion, Serializable {
      * @param dayOfWeek
      *            of mansion
      */
-    public MansionImpl(final String name, final Time startTime, final Time endTime, final DayOfWeek dayOfWeek) {
+    public MansionImpl(final MansionType name, final Time startTime, final Time endTime, final DayOfWeek dayOfWeek) {
         this.name = name;
         this.startTime = startTime;
         this.endTime = endTime;
@@ -54,7 +49,7 @@ public class MansionImpl implements Mansion, Serializable {
     }
 
     @Override
-    public String getName() {
+    public MansionType getName() {
         return name;
     }
 
@@ -71,5 +66,11 @@ public class MansionImpl implements Mansion, Serializable {
     @Override
     public DayOfWeek getDayOfWeek() {
         return dayOfWeek;
+    }
+
+    @Override
+    public String toString() {
+        // TODO Auto-generated method stub
+        return super.toString();
     }
 }
