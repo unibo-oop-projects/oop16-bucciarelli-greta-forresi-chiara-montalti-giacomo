@@ -39,16 +39,19 @@ public class MansionManagerControllerImpl {
      *            of mansion
      * @param roomMate
      *            to do that
+     * @return mansion
      * 
      * @throws IllegalArgumentException
      *             if the args are incorrected
      */
-    public void addMansion(final DayOfWeek day, final String startTime, final String endTime, final MansionType name,
+    public Mansion addMansion(final DayOfWeek day, final String startTime, final String endTime, final MansionType name,
             final RoomMate roomMate) throws IllegalArgumentException {
         final Time startTimeT = TimeUtil.createTime(startTime);
         final Time endTimeT = TimeUtil.createTime(endTime);
         this.controlFields(startTimeT, endTimeT, day, name, roomMate);
-        roomMate.addMansions(new MansionImpl(name, startTimeT, endTimeT, day));
+        final Mansion mansion = new MansionImpl(name, startTimeT, endTimeT, day);
+        roomMate.addMansion(mansion);
+        return mansion;
     }
 
     private void controlFields(final Time startTime, final Time endTime, final DayOfWeek day, final MansionType name,

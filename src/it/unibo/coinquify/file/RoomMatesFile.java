@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import it.unibo.coinquify.home.RoomMate;
+import it.unibo.coinquify.home.RoomMateImpl;
 
 /**
  * Read and write room mates.
@@ -59,6 +60,7 @@ public final class RoomMatesFile {
          * RoomMateImpl("Giacomo", "Montalti", "DAJDJDAB", "Stanza 2"));
          * writeRoomMates(roomMates); roomMates.clear();
          */
+
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
         // TODO " + System.getProperty("files.separator") + "
 
