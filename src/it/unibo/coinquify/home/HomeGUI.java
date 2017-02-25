@@ -40,12 +40,12 @@ public class HomeGUI extends JFrame {
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
         /* now i add a tabbed pane to home gui, with the calendar panel */
-        final CalendarGUI calendar = new CalendarGUI();
+        final CalendarGUI calendar = new CalendarGUI(this.home.getRoomMates());
         tabbedPane.addTab("Calendario", calendar.getPanel());
         tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
         /* end */
 
-        final MansionManagerGUI mansionManager = new MansionManagerGUI();
+        final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates());
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
         tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
 

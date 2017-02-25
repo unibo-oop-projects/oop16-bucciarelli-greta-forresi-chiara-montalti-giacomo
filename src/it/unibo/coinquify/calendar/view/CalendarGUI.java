@@ -4,6 +4,7 @@ import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Optional;
+import java.util.Set;
 import java.util.List;
 
 import javax.swing.AbstractAction;
@@ -24,9 +25,9 @@ import org.jdesktop.swingx.JXDatePicker;
 import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
-import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.home.RoomMate;
 import it.unibo.coinquify.utils.ButtonColumn;
 
 import java.awt.BorderLayout;
@@ -50,12 +51,14 @@ public class CalendarGUI implements PaneGUI {
     private static final int FIELDS = 7;
     private final JPanel panel;
     private CalendarController controller;
+    private final Set<RoomMate> roomMates;
 
     /**
      * Construct a new calendar GUI.
+     * @param roomMates 
      */
-    public CalendarGUI() {
-        this.controller = null;
+    public CalendarGUI(final Set<RoomMate> roomMates) {
+        this.roomMates = roomMates;
         this.panel = new JPanel();
         try {
             this.controller = new CalendarControllerImpl();
@@ -141,8 +144,7 @@ public class CalendarGUI implements PaneGUI {
         }
         panelEvent.add(new JLabel("Luogo"));
         panelEvent.add(locationF);
-        //TODO no read File..
-        final JComboBox<Object> ownerCb = new JComboBox<>(RoomMatesFile.readRoomMates().toArray());
+        final JComboBox<Object> ownerCb = new JComboBox<>(roomMates.toArray());
         panelEvent.add(new JLabel("Coinquilino"));
         if (event.isPresent()) {
             panelEvent.add(new JLabel(event.get().getOwner().toString()));
