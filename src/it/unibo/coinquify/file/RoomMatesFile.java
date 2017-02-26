@@ -11,15 +11,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 import it.unibo.coinquify.home.RoomMate;
-import it.unibo.coinquify.home.RoomMateImpl;
 
 /**
  * Read and write room mates.
  */
 public final class RoomMatesFile {
-    /**
-     * 
-     */
     private RoomMatesFile() {
     }
 
@@ -64,8 +60,7 @@ public final class RoomMatesFile {
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
         // TODO " + System.getProperty("files.separator") + "
 
-        Object obj;
-        while ((obj = ois.readObject()) != null) {
+        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
             roomMates.add((RoomMate) obj);
         }
         ois.close();

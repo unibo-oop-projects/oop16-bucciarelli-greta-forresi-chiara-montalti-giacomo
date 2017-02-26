@@ -15,9 +15,6 @@ import it.unibo.coinquify.calendar.model.Event;
  * Read and write events.
  */
 public final class EventFile {
-    /**
-     * 
-     */
     private EventFile() {
     }
 
@@ -43,19 +40,27 @@ public final class EventFile {
     /**
      * 
      * @return list of all events in the files
+     * @throws IOException
+     *             in reading
+     * @throws ClassNotFoundException
+     *             if class don't found
      */
-    public static List<Event> readEvents() {
+    public static List<Event> readEvents() throws ClassNotFoundException, IOException {
         final List<Event> events = new ArrayList<>();
+
+        ObjectInputStream ois;
         try {
-            final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
-            Object obj;
-            while ((obj = ois.readObject()) != null) {
-                events.add((Event) obj);
-            }
-            ois.close();
-        } catch (final Exception e) {
-            //nothing
+            ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            return events;
         }
+
+        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
+            events.add((Event) obj);
+        }
+        ois.close();
         // TODO " + System.getProperty("files.separator") + "
         return events;
     }
