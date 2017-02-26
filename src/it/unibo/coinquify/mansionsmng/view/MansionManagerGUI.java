@@ -68,7 +68,7 @@ public class MansionManagerGUI implements PaneGUI {
         final JFrame addMansionFrame = new JFrame();
         final JPanel addMansionPanel = new JPanel();
         addMansionFrame.add(addMansionPanel);
-        addMansionPanel.setLayout(new GridLayout(FIELDS - 1, 2, 0, 0));
+        addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
         addMansionPanel.add(new JLabel("Giorno"));
         // TODO italian
