@@ -80,7 +80,14 @@ public class MansionManagerControllerImpl {
         }
     }
 
+    /**
+     * 
+     * @param mansion
+     *            to delete
+     * @param rm
+     *            room mate of mansion
+     */
     public void deleteMansion(final Mansion mansion, final RoomMate rm) {
-        // TODO Auto-generated method stub
+        rm.deleteMansion(mansion);
     }
 }

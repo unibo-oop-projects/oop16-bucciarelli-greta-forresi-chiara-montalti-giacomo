@@ -62,7 +62,7 @@ public class MansionManagerGUI implements PaneGUI {
         addMansion.setSize(addMansion.getPreferredSize());
         addMansion.addActionListener(e -> this.addMansion());
         this.mainPanel.add(addMansion, BorderLayout.SOUTH);
-        displayTable();
+        this.displayTable();
     }
 
     private void addMansion() {
@@ -148,21 +148,21 @@ public class MansionManagerGUI implements PaneGUI {
      * @param mansion
      */
     private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
-        // TODO resize!!
         final JButton mansionBtn = new JButton(
                 "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
-        mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm));
+        mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm, mansionBtn));
         mansionBtn.setSize(mansionBtn.getPreferredSize());
         this.panelDay.get(mansion.getDayOfWeek()).add(mansionBtn);
     }
 
-    private void displayMansion(final Mansion mansion, final RoomMate rm) {
+    private void displayMansion(final Mansion mansion, final RoomMate rm, final JButton sourceBtn) {
         final JFrame displayMansionFrame = new JFrame();
         final JPanel displayMansionPanel = new JPanel();
         displayMansionFrame.add(displayMansionPanel);
         displayMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
-        displayMansionPanel.add(new JLabel("Giorno = " + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase()));
+        displayMansionPanel.add(new JLabel("Giorno = "
+                + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase()));
 
         displayMansionPanel.add(new JLabel("Ora inizio = " + mansion.getStartTime()));
 
@@ -175,6 +175,7 @@ public class MansionManagerGUI implements PaneGUI {
         final JButton deleteBtn = new JButton("Elimina");
         deleteBtn.addActionListener(e -> {
             controller.deleteMansion(mansion, rm);
+            this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
             displayMansionFrame.dispose();
         });
 

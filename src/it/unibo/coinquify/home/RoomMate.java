@@ -13,11 +13,23 @@ public interface RoomMate extends Person {
      * @return the list of a room mate mansions
      */
     List<Mansion> getMansions();
+
     /**
      * Add new mansion.
-     * @param mansion to add
+     * 
+     * @param mansion
+     *            to add
      */
     void addMansion(Mansion mansion);
+
+    /**
+     * Delete mansion.
+     * 
+     * @param mansion
+     *            to delete
+     */
+    void deleteMansion(Mansion mansion);
+
     /**
      * 
      * @return the RoomMate's room

@@ -76,4 +76,9 @@ public class RoomMateImpl implements RoomMate, Serializable {
         //TODO at all
         return this.getName() + " " + this.getSurname();
     }
+
+    @Override
+    public void deleteMansion(final Mansion mansion) {
+        this.mansions.remove(mansion);
+    }
 }
