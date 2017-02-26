@@ -79,4 +79,8 @@ public class MansionManagerControllerImpl {
             }
         }
     }
+
+    public void deleteMansion(final Mansion mansion, final RoomMate rm) {
+        // TODO Auto-generated method stub
+    }
 }

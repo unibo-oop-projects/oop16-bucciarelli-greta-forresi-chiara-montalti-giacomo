@@ -25,6 +25,7 @@ import it.unibo.coinquify.mansionsmng.model.Mansion;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
 
 import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -58,8 +59,9 @@ public class MansionManagerGUI implements PaneGUI {
         this.centralPanel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
         mainPanel.add(this.centralPanel, BorderLayout.CENTER);
         final JButton addMansion = new JButton("Aggiungi attività");
+        addMansion.setSize(addMansion.getPreferredSize());
         addMansion.addActionListener(e -> this.addMansion());
-        this.mainPanel.add(addMansion, BorderLayout.NORTH);
+        this.mainPanel.add(addMansion, BorderLayout.SOUTH);
         displayTable();
     }
 
@@ -97,7 +99,7 @@ public class MansionManagerGUI implements PaneGUI {
                         this.controller.addMansion((DayOfWeek) dayCb.getSelectedItem(), startTimeF.getText(),
                                 endTimeF.getText(), (MansionType) activityCb.getSelectedItem(),
                                 (RoomMate) roomMateCb.getSelectedItem()));
-                //TODO check update
+                // TODO check update
                 this.centralPanel.repaint();
                 this.centralPanel.revalidate();
                 this.centralPanel.doLayout();
@@ -121,13 +123,15 @@ public class MansionManagerGUI implements PaneGUI {
             // translate day of week in italian
             final JLabel label = new JLabel(d.getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase(),
                     SwingConstants.CENTER);
+            label.setSize(label.getPreferredSize());
             this.centralPanel.add(label);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         }
 
         // map day panel, every day has a panel in central panel
         for (int i = 0; i < DayOfWeek.values().length; i++) {
-            final JPanel dayPanel = new JPanel(new FlowLayout());
+            final JPanel dayPanel = new JPanel();
+            dayPanel.setLayout(new BoxLayout(dayPanel, BoxLayout.PAGE_AXIS));
             panelDay.put(DayOfWeek.values()[i], dayPanel);
             this.centralPanel.add(dayPanel, i + DayOfWeek.values().length);
         }
@@ -144,15 +148,41 @@ public class MansionManagerGUI implements PaneGUI {
      * @param mansion
      */
     private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
-        //TODO resize!!
+        // TODO resize!!
         final JButton mansionBtn = new JButton(
                 "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
         mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm));
+        mansionBtn.setSize(mansionBtn.getPreferredSize());
         this.panelDay.get(mansion.getDayOfWeek()).add(mansionBtn);
     }
 
     private void displayMansion(final Mansion mansion, final RoomMate rm) {
-        // TODO Auto-generated method stub
+        final JFrame displayMansionFrame = new JFrame();
+        final JPanel displayMansionPanel = new JPanel();
+        displayMansionFrame.add(displayMansionPanel);
+        displayMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
+
+        displayMansionPanel.add(new JLabel("Giorno = " + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase()));
+
+        displayMansionPanel.add(new JLabel("Ora inizio = " + mansion.getStartTime()));
+
+        displayMansionPanel.add(new JLabel("Ora fine = " + mansion.getEndTime()));
+
+        displayMansionPanel.add(new JLabel("Attività = " + mansion.getName()));
+
+        displayMansionPanel.add(new JLabel("Coinquilino = " + rm.toString()));
+
+        final JButton deleteBtn = new JButton("Elimina");
+        deleteBtn.addActionListener(e -> {
+            controller.deleteMansion(mansion, rm);
+            displayMansionFrame.dispose();
+        });
+
+        displayMansionPanel.add(deleteBtn);
+
+        displayMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        displayMansionFrame.setVisible(true);
+        displayMansionFrame.pack();
     }
 
     @Override
