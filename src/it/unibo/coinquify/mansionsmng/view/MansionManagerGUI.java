@@ -54,8 +54,6 @@ public class MansionManagerGUI implements PaneGUI {
         this.mainPanel = new JPanel(new BorderLayout());
         this.centralPanel = new JPanel();
         centralPanel.setLayout(new GridLayout(0, DayOfWeek.values().length, 0, 0));
-        // this.centralPanel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2,
-        // 2));
         mainPanel.add(this.centralPanel, BorderLayout.CENTER);
         final JButton addMansion = new JButton("Aggiungi attività");
         addMansion.setSize(addMansion.getPreferredSize());
@@ -71,8 +69,12 @@ public class MansionManagerGUI implements PaneGUI {
         addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
         addMansionPanel.add(new JLabel("Giorno"));
-        // TODO italian
-        final JComboBox<Object> dayCb = new JComboBox<>(DayOfWeek.values());
+        final JComboBox<Object> dayCb = new JComboBox<>();
+        for (int i = 0; i < DayOfWeek.values().length; i++) {
+            // italian translation for each value
+            dayCb.addItem(DayOfWeek.values()[i].getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase());
+        }
+        dayCb.setLocale(Locale.getDefault());
         addMansionPanel.add(dayCb);
 
         addMansionPanel.add(new JLabel("Ora inizio"));
@@ -95,8 +97,8 @@ public class MansionManagerGUI implements PaneGUI {
         saveBtn.addActionListener(e -> {
             try {
                 this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
-                        this.controller.addMansion((DayOfWeek) dayCb.getSelectedItem(), startTimeF.getText(),
-                                endTimeF.getText(), (MansionType) activityCb.getSelectedItem(),
+                        this.controller.addMansion((DayOfWeek) DayOfWeek.values()[dayCb.getSelectedIndex()],
+                                startTimeF.getText(), endTimeF.getText(), (MansionType) activityCb.getSelectedItem(),
                                 (RoomMate) roomMateCb.getSelectedItem()));
                 // TODO check update
                 this.centralPanel.repaint();
