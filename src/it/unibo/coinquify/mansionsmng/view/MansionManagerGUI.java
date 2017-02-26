@@ -2,13 +2,11 @@ package it.unibo.coinquify.mansionsmng.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Component;
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.List;
-import java.time.DayOfWeek; //TODO italian translation
+import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -56,7 +54,8 @@ public class MansionManagerGUI implements PaneGUI {
         this.mainPanel = new JPanel(new BorderLayout());
         this.centralPanel = new JPanel();
         centralPanel.setLayout(new GridLayout(0, DayOfWeek.values().length, 0, 0));
-        this.centralPanel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
+        // this.centralPanel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2,
+        // 2));
         mainPanel.add(this.centralPanel, BorderLayout.CENTER);
         final JButton addMansion = new JButton("Aggiungi attività");
         addMansion.setSize(addMansion.getPreferredSize());
@@ -69,7 +68,7 @@ public class MansionManagerGUI implements PaneGUI {
         final JFrame addMansionFrame = new JFrame();
         final JPanel addMansionPanel = new JPanel();
         addMansionFrame.add(addMansionPanel);
-        addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
+        addMansionPanel.setLayout(new GridLayout(FIELDS - 1, 2, 0, 0));
 
         addMansionPanel.add(new JLabel("Giorno"));
         // TODO italian
@@ -115,15 +114,11 @@ public class MansionManagerGUI implements PaneGUI {
         addMansionFrame.pack();
     }
 
-    /**
-     * 
-     */
     private void displayTable() {
         for (final DayOfWeek d : DayOfWeek.values()) {
             // translate day of week in italian
             final JLabel label = new JLabel(d.getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase(),
                     SwingConstants.CENTER);
-            label.setSize(label.getPreferredSize());
             this.centralPanel.add(label);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
         }
