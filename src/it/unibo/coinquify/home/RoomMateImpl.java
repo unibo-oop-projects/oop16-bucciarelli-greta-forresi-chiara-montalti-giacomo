@@ -18,6 +18,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private final String name;
     private final String surname;
     private final String fiscalCode;
+    //optional nome coinquilini
     // TODO it could be a room class
     private final String room;
     private final List<Mansion> mansions;
