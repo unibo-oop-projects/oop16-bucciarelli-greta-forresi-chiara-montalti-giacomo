@@ -2,11 +2,13 @@ package it.unibo.coinquify.home;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
+import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 
 import java.awt.BorderLayout;
 import java.awt.event.KeyEvent;
@@ -52,7 +54,15 @@ public class HomeGUI extends JFrame {
         final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates());
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
         tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
-
+        
+        final ShoppingListGUI shoppingList = new ShoppingListGUI();
+        tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
+        tabbedPane.setMnemonicAt(0, KeyEvent.VK_3);
+        
+       // final Balance
+        tabbedPane.addTab("Balance", new JPanel());
+        tabbedPane.setMnemonicAt(0, KeyEvent.VK_4);
+        
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override
             public void windowClosing(final java.awt.event.WindowEvent windowEvent) {

@@ -31,7 +31,7 @@ public class ShoppingListGUI implements PaneGUI {
 
     /* private final Set<RoomMate> roomMates; */
 
-    public ShoppingListGUI(/* final Set<RoomMate> roomMates */) {
+    public ShoppingListGUI() {
 
         this.panel = new JPanel();
         this.panelSouth = new JPanel();
@@ -72,6 +72,7 @@ public class ShoppingListGUI implements PaneGUI {
                     // scrivi nel file ListaSpesaRimossa.txt -----> vedere che fare
                     this.listaCheck.remove(c);
                     this.panel.add(BorderLayout.CENTER, c);
+                    
                 }
 
             }
