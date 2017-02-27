@@ -16,9 +16,6 @@ import it.unibo.coinquify.home.RoomMate;
  * Read and write room mates.
  */
 public final class RoomMatesFile {
-    /**
-     * 
-     */
     private RoomMatesFile() {
     }
 
@@ -32,7 +29,6 @@ public final class RoomMatesFile {
     public static void writeRoomMates(final Set<RoomMate> roomMates) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/roomMates.txt")));
 
-        // TODO " + System.getProperty("files.separator") + "
         for (final RoomMate rm : roomMates) {
             oos.writeObject(rm);
         }
@@ -59,11 +55,10 @@ public final class RoomMatesFile {
          * RoomMateImpl("Giacomo", "Montalti", "DAJDJDAB", "Stanza 2"));
          * writeRoomMates(roomMates); roomMates.clear();
          */
-        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
-        // TODO " + System.getProperty("files.separator") + "
 
-        Object obj;
-        while ((obj = ois.readObject()) != null) {
+        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
+        
+        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
             roomMates.add((RoomMate) obj);
         }
         ois.close();

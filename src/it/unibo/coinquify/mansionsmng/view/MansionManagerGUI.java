@@ -1,0 +1,189 @@
+package it.unibo.coinquify.mansionsmng.view;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.time.DayOfWeek;
+import java.time.format.TextStyle;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+
+import it.unibo.coinquify.home.PaneGUI;
+import it.unibo.coinquify.home.RoomMate;
+import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
+import it.unibo.coinquify.mansionsmng.model.Mansion;
+import it.unibo.coinquify.mansionsmng.model.MansionType;
+
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+/**
+ * GUI of mansion manager.
+ */
+public class MansionManagerGUI implements PaneGUI {
+    private static final int FIELDS = 6;
+    private final JPanel centralPanel;
+    private final JPanel mainPanel;
+    private final Set<RoomMate> roomMates;
+    private final MansionManagerControllerImpl controller;
+    private final Map<DayOfWeek, JPanel> panelDay;
+
+    /**
+     * Construct a new mansion manager GUI.
+     * 
+     * @param roomMates
+     *            set
+     */
+    public MansionManagerGUI(final Set<RoomMate> roomMates) {
+        this.panelDay = new HashMap<>();
+        this.roomMates = roomMates;
+        this.controller = new MansionManagerControllerImpl(roomMates);
+        this.mainPanel = new JPanel(new BorderLayout());
+        this.centralPanel = new JPanel();
+        centralPanel.setLayout(new GridLayout(0, DayOfWeek.values().length, 0, 0));
+        mainPanel.add(this.centralPanel, BorderLayout.CENTER);
+        final JButton addMansion = new JButton("Aggiungi attività");
+        addMansion.setSize(addMansion.getPreferredSize());
+        addMansion.addActionListener(e -> this.addMansion());
+        this.mainPanel.add(addMansion, BorderLayout.SOUTH);
+        this.displayTable();
+    }
+
+    private void addMansion() {
+        final JFrame addMansionFrame = new JFrame();
+        final JPanel addMansionPanel = new JPanel();
+        addMansionFrame.add(addMansionPanel);
+        addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
+
+        addMansionPanel.add(new JLabel("Giorno"));
+        final JComboBox<Object> dayCb = new JComboBox<>();
+        for (int i = 0; i < DayOfWeek.values().length; i++) {
+            // italian translation for each value
+            dayCb.addItem(DayOfWeek.values()[i].getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase());
+        }
+        dayCb.setLocale(Locale.getDefault());
+        addMansionPanel.add(dayCb);
+
+        addMansionPanel.add(new JLabel("Ora inizio"));
+        final JTextField startTimeF = new JTextField("Ore:Minuti");
+        addMansionPanel.add(startTimeF);
+
+        addMansionPanel.add(new JLabel("Ora fine"));
+        final JTextField endTimeF = new JTextField("Ore:Minuti");
+        addMansionPanel.add(endTimeF);
+
+        addMansionPanel.add(new JLabel("Attività"));
+        final JComboBox<Object> activityCb = new JComboBox<>(MansionType.values());
+        addMansionPanel.add(activityCb);
+
+        addMansionPanel.add(new JLabel("Coinquilino"));
+        final JComboBox<Object> roomMateCb = new JComboBox<>(roomMates.toArray());
+        addMansionPanel.add(roomMateCb);
+
+        final JButton saveBtn = new JButton("Salva");
+        saveBtn.addActionListener(e -> {
+            try {
+                this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
+                        this.controller.addMansion((DayOfWeek) DayOfWeek.values()[dayCb.getSelectedIndex()],
+                                startTimeF.getText(), endTimeF.getText(), (MansionType) activityCb.getSelectedItem(),
+                                (RoomMate) roomMateCb.getSelectedItem()));
+                // TODO check update
+                this.centralPanel.repaint();
+                this.centralPanel.revalidate();
+                this.centralPanel.doLayout();
+            } catch (final IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
+            }
+            addMansionFrame.dispose();
+        });
+        addMansionPanel.add(saveBtn);
+
+        addMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        addMansionFrame.setVisible(true);
+        addMansionFrame.pack();
+    }
+
+    private void displayTable() {
+        for (final DayOfWeek d : DayOfWeek.values()) {
+            // translate day of week in italian
+            final JLabel label = new JLabel(d.getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase(),
+                    SwingConstants.CENTER);
+            this.centralPanel.add(label);
+            label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        }
+
+        // map day panel, every day has a panel in central panel
+        for (int i = 0; i < DayOfWeek.values().length; i++) {
+            final JPanel dayPanel = new JPanel();
+            dayPanel.setLayout(new BoxLayout(dayPanel, BoxLayout.PAGE_AXIS));
+            panelDay.put(DayOfWeek.values()[i], dayPanel);
+            this.centralPanel.add(dayPanel, i + DayOfWeek.values().length);
+        }
+
+        for (final RoomMate rm : this.roomMates) {
+            for (final Mansion mansion : rm.getMansions()) {
+                addMansionBtn(rm, mansion);
+            }
+        }
+    }
+
+    /**
+     * @param rm
+     * @param mansion
+     */
+    private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
+        final JButton mansionBtn = new JButton(
+                "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
+        mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm, mansionBtn));
+        mansionBtn.setSize(mansionBtn.getPreferredSize());
+        this.panelDay.get(mansion.getDayOfWeek()).add(mansionBtn);
+    }
+
+    private void displayMansion(final Mansion mansion, final RoomMate rm, final JButton sourceBtn) {
+        final JFrame displayMansionFrame = new JFrame();
+        final JPanel displayMansionPanel = new JPanel();
+        displayMansionFrame.add(displayMansionPanel);
+        displayMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
+
+        displayMansionPanel.add(new JLabel("Giorno = "
+                + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase()));
+
+        displayMansionPanel.add(new JLabel("Ora inizio = " + mansion.getStartTime()));
+
+        displayMansionPanel.add(new JLabel("Ora fine = " + mansion.getEndTime()));
+
+        displayMansionPanel.add(new JLabel("Attività = " + mansion.getName()));
+
+        displayMansionPanel.add(new JLabel("Coinquilino = " + rm.toString()));
+
+        final JButton deleteBtn = new JButton("Elimina");
+        deleteBtn.addActionListener(e -> {
+            controller.deleteMansion(mansion, rm);
+            this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
+            displayMansionFrame.dispose();
+        });
+
+        displayMansionPanel.add(deleteBtn);
+
+        displayMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        displayMansionFrame.setVisible(true);
+        displayMansionFrame.pack();
+    }
+
+    @Override
+    public JPanel getPanel() {
+        return this.mainPanel;
+    }
+
+}

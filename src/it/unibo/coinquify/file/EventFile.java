@@ -2,13 +2,12 @@ package it.unibo.coinquify.file;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 import it.unibo.coinquify.calendar.model.Event;
 
@@ -16,9 +15,6 @@ import it.unibo.coinquify.calendar.model.Event;
  * Read and write events.
  */
 public final class EventFile {
-    /**
-     * 
-     */
     private EventFile() {
     }
 
@@ -30,10 +26,9 @@ public final class EventFile {
      * @throws IOException
      *             if there're problems
      */
-    public static void writeEvents(final Set<Event> events) throws IOException {
+    public static void writeEvents(final List<Event> events) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/events.txt")));
 
-        // TODO " + System.getProperty("files.separator") + "
         for (final Event e : events) {
             oos.writeObject(e);
         }
@@ -44,20 +39,24 @@ public final class EventFile {
     /**
      * 
      * @return list of all events in the files
-     * @throws FileNotFoundException
-     *             if don't found the files
      * @throws IOException
-     *             if there's an io exception
+     *             in reading
      * @throws ClassNotFoundException
-     *             if the Event class isn't found
+     *             if class don't found
      */
-    public static Set<Event> readEvents() throws FileNotFoundException, IOException, ClassNotFoundException {
-        final Set<Event> events = new HashSet<>();
-        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
-        // TODO " + System.getProperty("files.separator") + "
+    public static List<Event> readEvents() throws ClassNotFoundException, IOException {
+        final List<Event> events = new ArrayList<>();
 
-        Object obj;
-        while ((obj = ois.readObject()) != null) {
+        ObjectInputStream ois;
+        try {
+            ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            return events;
+        }
+
+        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
             events.add((Event) obj);
         }
         ois.close();

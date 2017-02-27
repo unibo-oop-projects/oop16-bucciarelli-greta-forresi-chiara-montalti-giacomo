@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import it.unibo.coinquify.mansionsmng.model.Mansion;
+
 /**
  * implementation of room mate.
  */
@@ -65,7 +67,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     }
 
     @Override
-    public void addMansions(final Mansion mansion) {
+    public void addMansion(final Mansion mansion) {
         this.mansions.add(mansion);
     }
 
@@ -73,5 +75,10 @@ public class RoomMateImpl implements RoomMate, Serializable {
     public String toString() {
         //TODO at all
         return this.getName() + " " + this.getSurname();
+    }
+
+    @Override
+    public void deleteMansion(final Mansion mansion) {
+        this.mansions.remove(mansion);
     }
 }
