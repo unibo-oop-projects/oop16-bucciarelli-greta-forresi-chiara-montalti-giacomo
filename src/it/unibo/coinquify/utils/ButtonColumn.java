@@ -196,8 +196,8 @@ public class ButtonColumn extends AbstractCellEditor
         fireEditingStopped();
 
         // Invoke the Action
-
-        final ActionEvent event = new ActionEvent(table, ActionEvent.ACTION_PERFORMED, " " + row);
+        //TODO
+        final ActionEvent event = new ActionEvent(table, ActionEvent.ACTION_PERFORMED, "" + row);
         action.actionPerformed(event);
     }
 

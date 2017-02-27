@@ -29,7 +29,6 @@ public final class RoomMatesFile {
     public static void writeRoomMates(final Set<RoomMate> roomMates) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/roomMates.txt")));
 
-        // TODO " + System.getProperty("files.separator") + "
         for (final RoomMate rm : roomMates) {
             oos.writeObject(rm);
         }
@@ -58,8 +57,7 @@ public final class RoomMatesFile {
          */
 
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
-        // TODO " + System.getProperty("files.separator") + "
-
+        
         for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
             roomMates.add((RoomMate) obj);
         }

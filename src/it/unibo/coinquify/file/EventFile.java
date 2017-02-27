@@ -29,7 +29,6 @@ public final class EventFile {
     public static void writeEvents(final List<Event> events) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/events.txt")));
 
-        // TODO " + System.getProperty("files.separator") + "
         for (final Event e : events) {
             oos.writeObject(e);
         }
@@ -61,7 +60,6 @@ public final class EventFile {
             events.add((Event) obj);
         }
         ois.close();
-        // TODO " + System.getProperty("files.separator") + "
         return events;
     }
 }
