@@ -1,4 +1,4 @@
-package it.unibo.coinquify.shoppinglist;
+package it.unibo.coinquify.shoppinglist.model;
 
 import java.util.List;
 

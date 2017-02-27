@@ -1,0 +1,29 @@
+package it.unibo.coinquify.shoppinglist.model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ShoppingListImpl implements ShoppingList {
+
+    private final List<Item> listItem;
+    public ShoppingListImpl() {
+       this.listItem= new ArrayList<>();
+    }
+    
+    public ShoppingListImpl(final List<Item> lItem){
+        this.listItem= new ArrayList<>(lItem);
+    }
+    
+    @Override
+    public List<Item> getItems() {
+        
+        return this.listItem;
+    }
+
+    @Override
+    public void addItem(Item item) {
+        
+
+    }
+
+}

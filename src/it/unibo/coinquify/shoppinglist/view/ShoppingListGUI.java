@@ -119,11 +119,9 @@ public class ShoppingListGUI implements PaneGUI {
 
         return this.panel;
     }
-
-    public static void main(final String[] args) {
-
-        new ShoppingListGUI();
-
+    
+    public void saveAll() throws IOException {
+        this.controller.saveAll();
     }
 
 }
