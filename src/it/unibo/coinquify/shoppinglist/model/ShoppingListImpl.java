@@ -23,6 +23,7 @@ public class ShoppingListImpl implements ShoppingList {
     @Override
     public void addItem(Item item) {
         
+        this.listItem.add(item);
 
     }
 

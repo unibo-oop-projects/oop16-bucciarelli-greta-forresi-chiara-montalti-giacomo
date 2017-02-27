@@ -3,9 +3,9 @@ package it.unibo.coinquify.shoppinglist.controller;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
  
 import it.unibo.coinquify.file.EventFile;
+import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
@@ -17,30 +17,32 @@ public class ShoppingListControllerImpl implements ShoppingListController{
         if (EventFile.readEvents().isEmpty()) {
             this.shoppingList = new ShoppingListImpl();
         } else {
-            this.shoppingList = new ShoppingListImpl(/*ItemsFile.readItems()*/);
+            this.shoppingList = new ShoppingListImpl(ItemFile.readItems());
         }
     }
     
     @Override
     public void saveAll() throws IOException {
-      /*  ItemsFile.writeItems(this.shoppingList.getItems());*/
+      ItemFile.writeItems(this.shoppingList.getItems());
     }
 
     @Override
-    public void addEvent(String items, String quantity) throws IllegalArgumentException {
+    public void addItem(String items, String quantity) throws IllegalArgumentException {
         
-        
+        //TODO: finire qui - addItem
     }
 
+    
+    //TODO: finire qui - Che controlli posso fare???????
     @Override
-    public List<Item> getEvents(Optional<Item> item) {
-        // TODO Auto-generated method stub
-        return null;
+    public List<Item> getItems() {
+       
+        return this.shoppingList.getItems();
     }
 
     @Override
     public void update(Item item) throws IllegalArgumentException {
-        // TODO Auto-generated method stub
+        //TODO: finire qui - update
         
     }
 }
