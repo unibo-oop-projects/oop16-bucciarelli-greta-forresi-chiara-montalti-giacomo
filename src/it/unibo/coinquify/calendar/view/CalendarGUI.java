@@ -105,7 +105,7 @@ public class CalendarGUI implements PaneGUI {
         final JXDatePicker picker = new JXDatePicker();
         if (event.isPresent()) {
             picker.getEditor().setText("\n");
-            picker.setDate(Calendar.getInstance().getTime());
+            picker.setDate(date);
             panelEvent.add(picker);
         } else {
             final JLabel dateLb = new JLabel("Data " + DateFormat.getDateInstance(DateFormat.LONG).format(date));

@@ -1,7 +1,5 @@
 package it.unibo.coinquify.roommates.controller;
 
-import java.util.Set;
-
 import javax.naming.OperationNotSupportedException;
 
 import it.unibo.coinquify.home.Home;
@@ -17,8 +15,10 @@ public class RoomMatesControllerImpl {
 
     /**
      * 
-     * @param rm to delete
-     * @throws OperationNotSupportedException can't delete last room mate
+     * @param rm
+     *            to delete
+     * @throws OperationNotSupportedException
+     *             can't delete last room mate
      */
     public void remove(final RoomMate rm) throws OperationNotSupportedException {
         if (this.home.getRoomMates().size() < 1) {
