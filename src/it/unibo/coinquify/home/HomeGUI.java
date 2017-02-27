@@ -7,6 +7,7 @@ import javax.swing.JTabbedPane;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
+import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 
 import java.awt.BorderLayout;
 import java.awt.event.KeyEvent;
@@ -43,15 +44,19 @@ public class HomeGUI extends JFrame {
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
+        final RoomMatesGUI roomMates = new RoomMatesGUI(this.home.getRoomMates(), this.home);
+        tabbedPane.addTab("Coinquilini", roomMates.getPanel());
+        tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
+
         /* now i add a tabbed pane to home gui, with the calendar panel */
         final CalendarGUI calendar = new CalendarGUI(this.home.getRoomMates());
         tabbedPane.addTab("Calendario", calendar.getPanel());
-        tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
+        tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
         /* end */
 
         final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates());
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
-        tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
+        tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

@@ -1,6 +1,6 @@
 package it.unibo.coinquify.telephoneboook;
 
-import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.roommates.model.Person;
 
 /**
  * contatct interface.

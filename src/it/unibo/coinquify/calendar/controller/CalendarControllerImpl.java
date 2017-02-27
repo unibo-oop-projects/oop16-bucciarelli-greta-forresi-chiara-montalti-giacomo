@@ -14,7 +14,7 @@ import it.unibo.coinquify.calendar.model.CalendarImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.file.EventFile;
-import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.roommates.model.Person;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
 import it.unibo.coinquify.utils.TimeUtil;

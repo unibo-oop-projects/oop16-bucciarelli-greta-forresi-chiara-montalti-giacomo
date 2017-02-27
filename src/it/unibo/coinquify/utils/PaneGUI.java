@@ -1,4 +1,4 @@
-package it.unibo.coinquify.home;
+package it.unibo.coinquify.utils;
 
 import javax.swing.JPanel;
 

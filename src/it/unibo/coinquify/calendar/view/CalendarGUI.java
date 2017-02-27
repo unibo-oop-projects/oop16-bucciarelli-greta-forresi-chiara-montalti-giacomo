@@ -26,10 +26,10 @@ import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.home.HomeGUI;
-import it.unibo.coinquify.home.PaneGUI;
-import it.unibo.coinquify.home.Person;
-import it.unibo.coinquify.home.RoomMate;
+import it.unibo.coinquify.roommates.model.Person;
+import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.ButtonColumn;
+import it.unibo.coinquify.utils.PaneGUI;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

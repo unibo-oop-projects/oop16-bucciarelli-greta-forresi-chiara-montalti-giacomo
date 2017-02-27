@@ -1,4 +1,4 @@
-package it.unibo.coinquify.home;
+package it.unibo.coinquify.utils;
 
 /*
  * A standard generic Pair<X,Y>, with getters, hashCode, equals, and toString well implemented. 

@@ -1,8 +1,9 @@
-package it.unibo.coinquify.home;
+package it.unibo.coinquify.roommates.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 import it.unibo.coinquify.mansionsmng.model.Mansion;
@@ -18,10 +19,11 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private final String name;
     private final String surname;
     private final String fiscalCode;
-    //optional nome coinquilini
     // TODO it could be a room class
     private final String room;
+    private final Date birthDay;
     private final List<Mansion> mansions;
+    private final String phoneNumber;
 
     /**
      * 
@@ -33,13 +35,20 @@ public class RoomMateImpl implements RoomMate, Serializable {
      *            of room mate
      * @param room
      *            of room mate
+     * @param phoneNumber
+     *            of room mate
+     * @param birthDay
+     *            of room mate
      */
-    public RoomMateImpl(final String name, final String surname, final String fiscalCode, final String room) {
+    public RoomMateImpl(final String name, final String surname, final String fiscalCode, final String room,
+            final String phoneNumber, final Date birthDay) {
         this.name = name;
         this.surname = surname;
         this.fiscalCode = fiscalCode;
         this.mansions = new ArrayList<>();
         this.room = room;
+        this.phoneNumber = phoneNumber;
+        this.birthDay = birthDay;
     }
 
     @Override
@@ -74,12 +83,22 @@ public class RoomMateImpl implements RoomMate, Serializable {
 
     @Override
     public String toString() {
-        //TODO at all
+        // TODO at all
         return this.getName() + " " + this.getSurname();
     }
 
     @Override
     public void deleteMansion(final Mansion mansion) {
         this.mansions.remove(mansion);
+    }
+
+    @Override
+    public String getPhoneNumber() {
+        return this.phoneNumber;
+    }
+
+    @Override
+    public Date getBirthDay() {
+        return birthDay;
     }
 }

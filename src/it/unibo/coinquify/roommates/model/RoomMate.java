@@ -1,4 +1,4 @@
-package it.unibo.coinquify.home;
+package it.unibo.coinquify.roommates.model;
 
 import java.util.List;
 

@@ -3,10 +3,10 @@ package it.unibo.coinquify.mansionsmng.controller;
 import java.time.DayOfWeek;
 import java.util.Set;
 
-import it.unibo.coinquify.home.RoomMate;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 import it.unibo.coinquify.mansionsmng.model.MansionImpl;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
+import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeUtil;
 

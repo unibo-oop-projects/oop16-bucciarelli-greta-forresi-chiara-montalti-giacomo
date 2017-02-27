@@ -10,6 +10,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import it.unibo.coinquify.file.RoomMatesFile;
+import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.utils.Pair;
 
 /**
  * Home implementation.

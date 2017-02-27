@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 import it.unibo.coinquify.calendar.model.Event;
-import it.unibo.coinquify.home.Person;
+import it.unibo.coinquify.roommates.model.Person;
 
 /**
  * Calendar controller interface.

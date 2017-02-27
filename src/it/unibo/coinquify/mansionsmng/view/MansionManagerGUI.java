@@ -14,11 +14,11 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-import it.unibo.coinquify.home.PaneGUI;
-import it.unibo.coinquify.home.RoomMate;
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
+import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.utils.PaneGUI;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
