@@ -53,7 +53,8 @@ public class CalendarGUI implements PaneGUI {
     /**
      * Construct a new calendar GUI.
      * 
-     * @param roomMates of home
+     * @param roomMates
+     *            of home
      */
     public CalendarGUI(final Set<RoomMate> roomMates) {
         this.roomMates = roomMates;
@@ -206,10 +207,8 @@ public class CalendarGUI implements PaneGUI {
 
         for (final Event event : events) {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
-                    event.getTitle(), event.getLocation(), event.getDescription(),
-                    event.getStartTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR),
-                    event.getEndTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR), event.getOwner(), "modifica",
-                    "elimina" };
+                    event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime().toString(),
+                    event.getEndTime().toString(), event.getOwner(), "modifica", "elimina" };
 
             final Action modify = new AbstractAction() {
                 /**
@@ -271,6 +270,14 @@ public class CalendarGUI implements PaneGUI {
      */
     public void saveAll() throws IOException {
         this.controller.saveAll();
+    }
+
+    /**
+     * 
+     * @return the calendar controller
+     */
+    public CalendarController getController() {
+        return this.controller;
     }
 
 }

@@ -1,44 +1,38 @@
 package it.unibo.coinquify.roommates.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.io.IOException;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 
 import javax.naming.OperationNotSupportedException;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
 
 import it.unibo.coinquify.home.Home;
-import it.unibo.coinquify.home.HomeGUI;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
-import it.unibo.coinquify.roommates.model.Person;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.roommates.model.RoomMateImpl;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.PaneGUI;
 
+/**
+ * Room mates gui implementation.
+ */
 public class RoomMatesGUI implements PaneGUI {
     private static final int FIELDS = 6;
     private static final int MODIFY_POSITION = FIELDS;
@@ -48,9 +42,14 @@ public class RoomMatesGUI implements PaneGUI {
     private final List<RoomMate> roomMates;
     private final RoomMatesControllerImpl controller;
 
-    public RoomMatesGUI(final Set<RoomMate> roomMates, final Home home) {
+    /**
+     * 
+     * @param home
+     *            instance
+     */
+    public RoomMatesGUI(final Home home) {
         this.panel = new JPanel(new BorderLayout());
-        this.roomMates = new ArrayList<>(roomMates);
+        this.roomMates = new ArrayList<>(home.getRoomMates());
         this.controller = new RoomMatesControllerImpl(home);
         this.displayTable();
         final JButton addBtn = new JButton("Aggiungi un nuovo coinquilino");
@@ -103,24 +102,21 @@ public class RoomMatesGUI implements PaneGUI {
         final JXDatePicker picker = new JXDatePicker();
         picker.getEditor().setText("\n");
         if (!roomMate.isPresent()) {
-            picker.setDate(Calendar.getInstance().getTime()); 
+            picker.setDate(Calendar.getInstance().getTime());
         } else {
-            picker.setDate(roomMate.get().getBirthDay()); 
+            picker.setDate(roomMate.get().getBirthDay());
         }
         addRoomMatePanel.add(picker);
         final JButton addBtn = new JButton("Salva");
         addRoomMatePanel.add(addBtn);
 
         addBtn.addActionListener(e -> {
-           /* try {
-                if (roomMate.isPresent()) {
-                    // TODO update
-                } else {
-                    // TODO add
-                }
-            } catch (final IllegalArgumentException e1) {
-                JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti dell'evento!");
-            }*/
+            /*
+             * try { if (roomMate.isPresent()) { // TODO update } else { // TODO
+             * add } } catch (final IllegalArgumentException e1) {
+             * JOptionPane.showMessageDialog(this.panel,
+             * "Errore negli argomenti dell'evento!"); }
+             */
             addRoomMateFrame.dispose();
         });
         addRoomMateFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
@@ -181,7 +177,10 @@ public class RoomMatesGUI implements PaneGUI {
                     try {
                         controller.remove(roomMates.get(modelRow));
                     } catch (OperationNotSupportedException e1) {
-                        // TODO JDialog operation non supportata
+                        JOptionPane.showMessageDialog(panel, "Errore, operazione non supportata!");
+                        return;
+                    } catch (IllegalArgumentException e2) {
+                        JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
                         return;
                     }
                     JTable table = (JTable) e.getSource();

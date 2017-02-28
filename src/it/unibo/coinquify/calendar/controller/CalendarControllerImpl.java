@@ -129,4 +129,9 @@ public class CalendarControllerImpl implements CalendarController {
         this.calendar.updateEvent(event,
                 new EventImpl(date, startTimeT, endTimeT, title, description, location, event.getOwner()));
     }
+
+    @Override
+    public Calendar getModel() {
+        return this.calendar;
+    }
 }

@@ -6,6 +6,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
+import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.roommates.model.Person;
 
@@ -83,5 +84,11 @@ public interface CalendarController {
      */
     void update(Event event, Date date, String title, String description, String location, String startTime,
             String endTime) throws IllegalArgumentException;
+
+    /**
+     * 
+     * @return calendar model
+     */
+    Calendar getModel();
 
 }

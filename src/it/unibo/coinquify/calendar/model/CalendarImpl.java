@@ -6,6 +6,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import it.unibo.coinquify.roommates.model.RoomMate;
+
 /**
  * Implementation of calendar.
  */
@@ -36,12 +38,14 @@ public class CalendarImpl implements Calendar {
 
     @Override
     public List<Event> getEvents() {
-        return Collections.unmodifiableList(this.events.stream().sorted(new EventComparator()).collect(Collectors.toList()));
+        return Collections
+                .unmodifiableList(this.events.stream().sorted(new EventComparator()).collect(Collectors.toList()));
     }
 
     @Override
     public List<Event> getEventsForADay(final Date day) {
-        return this.events.stream().filter(d -> d.getDate().equals(day)).sorted(new EventComparator()).collect(Collectors.toList());
+        return this.events.stream().filter(d -> d.getDate().equals(day)).sorted(new EventComparator())
+                .collect(Collectors.toList());
     }
 
     @Override
@@ -53,6 +57,15 @@ public class CalendarImpl implements Calendar {
     public void updateEvent(final Event event, final EventImpl eventImpl) {
         this.events.remove(event);
         this.events.add(eventImpl);
+    }
+
+    @Override
+    public void removeAllRoomMateEvents(final RoomMate roomMate) {
+        for (final Event event : this.events) {
+            if (event.getOwner().equals(roomMate)) {
+                this.events.remove(event);
+            }
+        }
     }
 
 }
