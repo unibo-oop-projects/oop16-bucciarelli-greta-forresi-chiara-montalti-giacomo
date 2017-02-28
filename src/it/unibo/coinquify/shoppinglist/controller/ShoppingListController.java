@@ -14,7 +14,7 @@ public interface ShoppingListController {
     
     List<Item> getItems();
     
-    void update(Item item) throws IllegalArgumentException;
+    void update(Item item, String itemString, String quantity) throws IllegalArgumentException;
     
 
 }

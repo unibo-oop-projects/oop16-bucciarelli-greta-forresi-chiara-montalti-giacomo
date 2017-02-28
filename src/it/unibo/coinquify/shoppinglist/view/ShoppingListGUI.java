@@ -6,20 +6,17 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 
-import java.awt.Window;
+//import java.awt.Window;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import it.unibo.coinquify.home.HomeGUI;
 import it.unibo.coinquify.home.PaneGUI;
-import it.unibo.coinquify.home.RoomMate;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 
 public class ShoppingListGUI implements PaneGUI {

@@ -16,4 +16,6 @@ public interface ShoppingList {
      * @param item to add
      */
     void addItem(Item item);
+    
+    void updateItem(final Item item, final ItemImpl itemImpl);
 }

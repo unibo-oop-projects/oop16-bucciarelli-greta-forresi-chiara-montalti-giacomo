@@ -7,6 +7,7 @@ import java.util.List;
 import it.unibo.coinquify.file.EventFile;
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
 
@@ -27,13 +28,20 @@ public class ShoppingListControllerImpl implements ShoppingListController{
     }
 
     @Override
-    public void addItem(String items, String quantity) throws IllegalArgumentException {
+    public void addItem(String item, String quantity) throws IllegalArgumentException {
         
         //TODO: finire qui - addItem
+        controlFields( item, quantity);
+        this.shoppingList.addItem(new ItemImpl(item, quantity));
     }
 
     
-    //TODO: finire qui - Che controlli posso fare???????
+    
+    private void controlFields(String item, String quantity){
+        
+       //TODO: finire qui - Che controlli posso fare???????  
+    }
+    
     @Override
     public List<Item> getItems() {
        
@@ -41,8 +49,8 @@ public class ShoppingListControllerImpl implements ShoppingListController{
     }
 
     @Override
-    public void update(Item item) throws IllegalArgumentException {
+    public void update(Item item, String itemString, String quantity) throws IllegalArgumentException {
         //TODO: finire qui - update
-        
+        this.shoppingList.updateItem(item, new ItemImpl(itemString, quantity));
     }
 }

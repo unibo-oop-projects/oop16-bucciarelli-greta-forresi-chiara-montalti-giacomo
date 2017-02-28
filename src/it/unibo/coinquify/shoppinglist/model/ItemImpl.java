@@ -1,6 +1,5 @@
 package it.unibo.coinquify.shoppinglist.model;
 
-import java.text.DateFormat;
 
 public class ItemImpl implements Item {
     private String item;
