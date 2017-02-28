@@ -16,4 +16,6 @@ public interface TelephoneBook {
      * @return list of all Contacts
      */
     List<Contact> getContacts();
+
+    //TODO metodo per esportare in CSV
 }

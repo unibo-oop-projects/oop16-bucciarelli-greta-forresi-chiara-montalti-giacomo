@@ -3,7 +3,6 @@ package it.unibo.coinquify.telephoneboook;
 import java.util.Date;
 
 public class ContactImpl implements Contact{
-    //
     private String name;
     private String surname;
     private String fiscalCode;
@@ -14,6 +13,20 @@ public class ContactImpl implements Contact{
     private String homePhoneNumber;
     private String workPhoneNumber;
 
+    public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
+            String address, String email, String homePhoneNumber, String workPhoneNumber) {
+        super();
+        this.name = name;
+        this.surname = surname;
+        this.fiscalCode = fiscalCode;
+        this.phoneNumber = phoneNumber;
+        this.birthday = birthday;
+        this.address = address;
+        this.email = email;
+        this.homePhoneNumber = homePhoneNumber;
+        this.workPhoneNumber = workPhoneNumber;
+    }
+    
     @Override
     public String getName() {
         // TODO Auto-generated method stub
