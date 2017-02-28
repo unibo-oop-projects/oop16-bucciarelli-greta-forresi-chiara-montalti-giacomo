@@ -177,15 +177,15 @@ public class RoomMatesGUI implements PaneGUI {
                 private static final long serialVersionUID = 1L;
 
                 public void actionPerformed(final ActionEvent e) {
-                    JTable table = (JTable) e.getSource();
                     int modelRow = Integer.valueOf(e.getActionCommand());
-                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
                     try {
-                        controller.remove(rm);
+                        controller.remove(roomMates.get(modelRow));
                     } catch (OperationNotSupportedException e1) {
                         // TODO JDialog operation non supportata
-                        e1.printStackTrace();
+                        return;
                     }
+                    JTable table = (JTable) e.getSource();
+                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
                 }
             };
 

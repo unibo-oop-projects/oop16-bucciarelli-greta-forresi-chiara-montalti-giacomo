@@ -52,11 +52,11 @@ public final class RoomMatesFile {
         final Set<RoomMate> roomMates = new HashSet<>();
 
         // init populate
-        roomMates.add(new RoomMateImpl("Chiara", "Forresi", "MRRRAASS", "Stanza 3", "3296450649", new Date()));
+        /*roomMates.add(new RoomMateImpl("Chiara", "Forresi", "MRRRAASS", "Stanza 3", "3296450649", new Date()));
         roomMates.add(new RoomMateImpl("Greta", "Bucciarelli", "GJJDJD", "Stanza 1", "3333333333", new Date()));
         roomMates.add(new RoomMateImpl("Giacomo", "Montalti", "DAJDJDAB", "Stanza 2", "333333333", new Date()));
         writeRoomMates(roomMates);
-        roomMates.clear();
+        roomMates.clear();*/
 
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
 
