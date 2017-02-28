@@ -13,6 +13,7 @@ import java.awt.BorderLayout;
 import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.text.ParseException;
 
 /**
  * The main GUI.
@@ -37,8 +38,10 @@ public class HomeGUI extends JFrame {
      *             ex
      * @throws FileNotFoundException
      *             ex
+     * @throws ParseException
+     *             ex
      */
-    public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
+    public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException, ParseException {
         this.home = new HomeImpl();
 
         final JTabbedPane tabbedPane = new JTabbedPane();
@@ -96,7 +99,7 @@ public class HomeGUI extends JFrame {
     public static void main(final String[] args) {
         try {
             new HomeGUI();
-        } catch (ClassNotFoundException | IOException e) {
+        } catch (ParseException | ClassNotFoundException | IOException e) {
             e.printStackTrace();
         }
     }

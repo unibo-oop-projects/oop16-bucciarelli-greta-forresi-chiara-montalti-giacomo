@@ -109,8 +109,9 @@ public class RoomMateImpl implements RoomMate, Serializable {
                 && this.getFiscalCode().equals(((RoomMate) obj).getFiscalCode())
                 && this.getPhoneNumber().equals(((RoomMate) obj).getPhoneNumber())
                 && this.getRoom().equals(((RoomMate) obj).getRoom())
-                && this.getMansions().equals(((RoomMate) obj).getMansions());
-                //TODO rivedi && this.getBirthDay().equals(((RoomMate) obj).getBirthDay());
+                && this.getMansions().equals(((RoomMate) obj).getMansions())
+                //TODO rivedi 
+                && this.getBirthDay().equals(((RoomMate) obj).getBirthDay());
     }
 
     @Override

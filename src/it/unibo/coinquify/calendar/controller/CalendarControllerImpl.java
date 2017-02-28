@@ -7,6 +7,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import it.unibo.coinquify.calendar.model.Calendar;
@@ -59,7 +60,7 @@ public class CalendarControllerImpl implements CalendarController {
      * @param date
      */
     private void controlFields(final String title, final Time startTime, final Time endTime, final Date date) {
-        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd");
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();
         calendar.setTime(d); // assigns calendar to given date

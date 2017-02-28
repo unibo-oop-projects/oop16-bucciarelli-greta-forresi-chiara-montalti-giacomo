@@ -2,6 +2,7 @@ package it.unibo.coinquify.mansionsmng.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.GridLayout;
 import java.time.DayOfWeek;
 import java.time.format.TextStyle;
@@ -14,6 +15,7 @@ import java.util.Set;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.text.JTextComponent;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
@@ -39,7 +41,6 @@ public class MansionManagerGUI implements PaneGUI {
     private final Set<RoomMate> roomMates;
     private final MansionManagerControllerImpl controller;
     private final Map<DayOfWeek, JPanel> panelDay;
-    private final Map<RoomMate, Set<JButton>> mansionsOfRoomMates;
 
     /**
      * Construct a new mansion manager GUI.
@@ -48,7 +49,6 @@ public class MansionManagerGUI implements PaneGUI {
      *            set
      */
     public MansionManagerGUI(final Set<RoomMate> roomMates) {
-        this.mansionsOfRoomMates = new HashMap<>();
         this.panelDay = new HashMap<>();
         this.roomMates = roomMates;
         this.controller = new MansionManagerControllerImpl(roomMates);
@@ -148,11 +148,6 @@ public class MansionManagerGUI implements PaneGUI {
     private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
         final JButton mansionBtn = new JButton(
                 "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
-        // update mansion of room mates map
-        if (!this.mansionsOfRoomMates.containsKey(rm)) {
-            this.mansionsOfRoomMates.put(rm, new HashSet<>());
-        }
-        this.mansionsOfRoomMates.get(rm).add(mansionBtn);
 
         mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm, mansionBtn));
         mansionBtn.setSize(mansionBtn.getPreferredSize());
@@ -196,7 +191,14 @@ public class MansionManagerGUI implements PaneGUI {
      *            to delete mansions
      */
     public void deleteMansionOfRoomMates(final RoomMate rm) {
-        this.mansionsOfRoomMates.remove(rm);
+        for (final Mansion mansion : rm.getMansions()) {
+            for (final Component component : this.panelDay.get(mansion.getDayOfWeek()).getComponents()) {
+                if (((JButton) component).getText().equals(
+                        "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>")) {
+                    this.panelDay.get(mansion.getDayOfWeek()).remove(component);
+                }
+            }
+        }
     }
 
     @Override

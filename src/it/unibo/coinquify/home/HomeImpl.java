@@ -2,6 +2,7 @@ package it.unibo.coinquify.home;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.text.ParseException;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -32,8 +33,9 @@ public class HomeImpl implements Home {
      *             if the class isn't found
      * @throws FileNotFoundException
      *             if the file isn't found
+     * @throws  ParseException if can't parse a date
      */
-    public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
+    public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException, ParseException {
         this.roomMates = new HashSet<>();
         this.calendar = null;
         if (!RoomMatesFile.readRoomMates().isEmpty()) {
