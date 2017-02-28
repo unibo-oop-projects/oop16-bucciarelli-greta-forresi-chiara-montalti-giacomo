@@ -34,6 +34,11 @@ import it.unibo.coinquify.utils.PaneGUI;
  * Room mates gui implementation.
  */
 public class RoomMatesGUI implements PaneGUI {
+
+    /**
+     * Chars of fiscal code.
+     */
+    public static final int FISCALCODE_LENGTH = 16;
     private static final int FIELDS = 6;
     private static final int MODIFY_POSITION = FIELDS;
     private static final int DELETE_POSITION = FIELDS + 1;
@@ -41,6 +46,8 @@ public class RoomMatesGUI implements PaneGUI {
     private final JPanel panel;
     private final List<RoomMate> roomMates;
     private final RoomMatesControllerImpl controller;
+    private final JTable table;
+    private final DefaultTableModel tableModel;
 
     /**
      * 
@@ -48,20 +55,37 @@ public class RoomMatesGUI implements PaneGUI {
      *            instance
      */
     public RoomMatesGUI(final Home home) {
+
+        final String[] col = { "Nome", "Cognome", "Codice Fiscale", "Stanza", "Compleanno", "Numero di telefono",
+                "Modifica", "Elimina" };
+        // The 0 argument is number rows.
+        this.tableModel = new DefaultTableModel(col, 0) {
+            /**
+             * 
+             */
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(final int row, final int column) {
+                return column == MODIFY_POSITION || column == DELETE_POSITION;
+            }
+        };
+
+        this.table = new JTable(tableModel);
         this.panel = new JPanel(new BorderLayout());
         this.roomMates = new ArrayList<>(home.getRoomMates());
         this.controller = new RoomMatesControllerImpl(home);
         this.displayTable();
         final JButton addBtn = new JButton("Aggiungi un nuovo coinquilino");
         this.panel.add(addBtn, BorderLayout.SOUTH);
-        addBtn.addActionListener(e -> this.addRoomMateFrame(Optional.empty()));
+        addBtn.addActionListener(e -> this.addRoomMateFrame(Optional.empty(), Optional.empty()));
     }
 
-    private void addRoomMateFrame(final Optional<RoomMate> roomMate) {
+    private void addRoomMateFrame(final Optional<RoomMate> roomMate, final Optional<Integer> modelRow) {
         // TODO Auto-generated method stub
         final JFrame addRoomMateFrame = new JFrame();
         final JPanel addRoomMatePanel = new JPanel();
-        addRoomMatePanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
+        addRoomMatePanel.setLayout(new GridLayout(FIELDS + 1, 2, 0, 0));
         addRoomMateFrame.add(addRoomMatePanel);
 
         final JTextField nameF = new JTextField(5);
@@ -78,7 +102,7 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel("Cognome"));
         addRoomMatePanel.add(surnameF);
 
-        final JTextField fiscalCodeF = new JTextField(5);
+        final JTextField fiscalCodeF = new JTextField(RoomMatesGUI.FISCALCODE_LENGTH);
         if (roomMate.isPresent()) {
             fiscalCodeF.setText(roomMate.get().getFiscalCode());
         }
@@ -106,95 +130,89 @@ public class RoomMatesGUI implements PaneGUI {
         } else {
             picker.setDate(roomMate.get().getBirthDay());
         }
+        addRoomMatePanel.add(new JLabel("Compleanno"));
         addRoomMatePanel.add(picker);
         final JButton addBtn = new JButton("Salva");
         addRoomMatePanel.add(addBtn);
 
         addBtn.addActionListener(e -> {
-            /*
-             * try { if (roomMate.isPresent()) { // TODO update } else { // TODO
-             * add } } catch (final IllegalArgumentException e1) {
-             * JOptionPane.showMessageDialog(this.panel,
-             * "Errore negli argomenti dell'evento!"); }
-             */
+            try {
+                if (roomMate.isPresent()) {
+                    this.addRoomMateRow(this.controller.update(roomMate.get(), nameF.getText(), surnameF.getText(), fiscalCodeF.getText(),
+                            roomF.getText(), phoneNumberF.getText(), picker.getDate()));
+                    this.table.remove(modelRow.get());
+                } else { 
+                    this.addRoomMateRow(this.controller.add(nameF.getText(), surnameF.getText(), fiscalCodeF.getText(),
+                            roomF.getText(), phoneNumberF.getText(), picker.getDate()));
+                }
+            } catch (final IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
+            }
+
             addRoomMateFrame.dispose();
         });
         addRoomMateFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         addRoomMateFrame.setVisible(true);
         addRoomMateFrame.pack();
+
     }
 
     private void displayTable() {
-        // TODO Auto-generated method stub
-        // TODO it could be a room class
-        final String[] col = { "Nome", "Cognome", "Codice Fiscale", "Stanza", "Compleanno", "Numero di telefono",
-                "Modifica", "Elimina" };
+        for (final RoomMate rm : this.roomMates) {
+            addRoomMateRow(rm);
+        }
+        this.panel.add(table, BorderLayout.CENTER);
+        // for columns name view
+        this.panel.add(table.getTableHeader(), BorderLayout.NORTH);
+    }
 
-        // The 0 argument is number rows.
-        final DefaultTableModel tableModel = new DefaultTableModel(col, 0) {
+    /**
+     * @param rm
+     *            room mate to add
+     */
+    private void addRoomMateRow(final RoomMate rm) {
+        final Object[] objs = { rm.getName(), rm.getSurname(), rm.getFiscalCode(), rm.getRoom(),
+                DateFormat.getDateInstance(DateFormat.SHORT).format(rm.getBirthDay()), rm.getPhoneNumber(), "modifica",
+                "elimina" };
+
+        final Action modify = new AbstractAction() {
             /**
              * 
              */
             private static final long serialVersionUID = 1L;
 
-            @Override
-            public boolean isCellEditable(final int row, final int column) {
-                return column == MODIFY_POSITION || column == DELETE_POSITION;
+            public void actionPerformed(final ActionEvent e) {
+                addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))), Optional.of(Integer.valueOf(e.getActionCommand())));
             }
         };
 
-        final JTable table = new JTable(tableModel);
+        final ButtonColumn buttonColumnModify = new ButtonColumn(this.table, modify, MODIFY_POSITION);
+        buttonColumnModify.setMnemonic(KeyEvent.VK_D);
 
-        for (final RoomMate rm : this.roomMates) {
-            final Object[] objs = { rm.getName(), rm.getSurname(), rm.getFiscalCode(), rm.getRoom(),
-                    DateFormat.getDateInstance(DateFormat.SHORT).format(rm.getBirthDay()), rm.getPhoneNumber(),
-                    "modifica", "elimina" };
+        final Action delete = new AbstractAction() {
 
-            final Action modify = new AbstractAction() {
-                /**
-                 * 
-                 */
-                private static final long serialVersionUID = 1L;
+            /**
+             * 
+             */
+            private static final long serialVersionUID = 1L;
 
-                public void actionPerformed(final ActionEvent e) {
-                    addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))));
-                    // TODO refresh table
+            public void actionPerformed(final ActionEvent e) {
+                int modelRow = Integer.valueOf(e.getActionCommand());
+                try {
+                    controller.remove(roomMates.get(modelRow));
+                } catch (OperationNotSupportedException e1) {
+                    JOptionPane.showMessageDialog(panel, "Errore, operazione non supportata!");
+                } catch (IllegalArgumentException e2) {
+                    JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
                 }
-            };
+                JTable table = (JTable) e.getSource();
+                ((DefaultTableModel) table.getModel()).removeRow(modelRow);
+            }
+        };
 
-            final ButtonColumn buttonColumnModify = new ButtonColumn(table, modify, MODIFY_POSITION);
-            buttonColumnModify.setMnemonic(KeyEvent.VK_D);
-
-            final Action delete = new AbstractAction() {
-
-                /**
-                 * 
-                 */
-                private static final long serialVersionUID = 1L;
-
-                public void actionPerformed(final ActionEvent e) {
-                    int modelRow = Integer.valueOf(e.getActionCommand());
-                    try {
-                        controller.remove(roomMates.get(modelRow));
-                    } catch (OperationNotSupportedException e1) {
-                        JOptionPane.showMessageDialog(panel, "Errore, operazione non supportata!");
-                        return;
-                    } catch (IllegalArgumentException e2) {
-                        JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
-                        return;
-                    }
-                    JTable table = (JTable) e.getSource();
-                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
-                }
-            };
-
-            final ButtonColumn buttonColumnDelete = new ButtonColumn(table, delete, DELETE_POSITION);
-            buttonColumnDelete.setMnemonic(KeyEvent.VK_D);
-            tableModel.addRow(objs);
-        }
-        this.panel.add(table, BorderLayout.CENTER);
-        // for columns name view
-        this.panel.add(table.getTableHeader(), BorderLayout.NORTH);
+        final ButtonColumn buttonColumnDelete = new ButtonColumn(this.table, delete, DELETE_POSITION);
+        buttonColumnDelete.setMnemonic(KeyEvent.VK_D);
+        this.tableModel.addRow(objs);
     }
 
     @Override

@@ -64,4 +64,13 @@ public interface Home {
      *            to set.
      */
     void setMansionManagerGUI(MansionManagerGUI mansionManager);
+
+    /**
+     * 
+     * @param roomMate
+     *            to update
+     * @param newRoomMate
+     *            new room mate
+     */
+    void updateRoomMate(RoomMate roomMate, RoomMate newRoomMate);
 }

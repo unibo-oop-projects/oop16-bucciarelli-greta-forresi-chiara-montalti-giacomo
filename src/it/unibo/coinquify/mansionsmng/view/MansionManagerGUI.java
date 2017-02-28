@@ -7,7 +7,6 @@ import java.awt.GridLayout;
 import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -15,7 +14,6 @@ import java.util.Set;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.text.JTextComponent;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.model.Mansion;

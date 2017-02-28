@@ -84,4 +84,9 @@ public class HomeImpl implements Home {
     public void setMansionManagerGUI(final MansionManagerGUI mansionManager) {
         this.mansionManagerGUI = mansionManager;
     }
+
+    @Override
+    public void updateRoomMate(final RoomMate roomMate, final RoomMate newRoomMate) {
+        //TODO change with setters roomMate fields
+    }
 }
