@@ -17,22 +17,18 @@ public class ShoppingListImpl implements ShoppingList {
 
     @Override
     public List<Item> getItems() {
-
         return this.listItem;
     }
 
     @Override
     public void addItem(Item item) {
-
         this.listItem.add(item);
-
     }
 
     @Override
     public void updateItem(final Item item, final ItemImpl itemImpl) {
         this.listItem.add(item);
         this.listItem.remove(itemImpl);
-
     }
 
 }

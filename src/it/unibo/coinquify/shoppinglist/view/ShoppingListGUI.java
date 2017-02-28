@@ -34,8 +34,6 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth = new JPanel();
         this.listaCheck = new ArrayList<>();
         this.listaCheckRemove = new ArrayList<>();
-        // this.cBox= new Checkbox(this., false);
-        /* this.roomMates=roomMates; */
 
         this.panel.setLayout(new BorderLayout());
         this.panelSouth.setLayout(new FlowLayout());
