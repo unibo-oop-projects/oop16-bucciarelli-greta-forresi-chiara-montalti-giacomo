@@ -11,6 +11,7 @@ import java.util.stream.Collectors;
 
 import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.file.RoomMatesFile;
+import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Pair;
 
@@ -20,6 +21,7 @@ import it.unibo.coinquify.utils.Pair;
 public class HomeImpl implements Home {
     private final Set<RoomMate> roomMates;
     private Calendar calendar;
+    private MansionManagerGUI mansionManagerGUI;
 
     /**
      * create new home.
@@ -55,6 +57,8 @@ public class HomeImpl implements Home {
             throw new IllegalArgumentException();
         }
         this.calendar.removeAllRoomMateEvents(roomMate);
+        //TODO non va molto
+        this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
         return this.roomMates.remove(roomMate);
     }
 
@@ -70,13 +74,12 @@ public class HomeImpl implements Home {
     }
 
     @Override
-    public Calendar getCalendar() {
-        return calendar;
-    }
-
-    @Override
     public void setCalendar(final Calendar calendar) {
         this.calendar = calendar;
     }
 
+    @Override
+    public void setMansionManagerGUI(final MansionManagerGUI mansionManager) {
+        this.mansionManagerGUI = mansionManager;
+    }
 }

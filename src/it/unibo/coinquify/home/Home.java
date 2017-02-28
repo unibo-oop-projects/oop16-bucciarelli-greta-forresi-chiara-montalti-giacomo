@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Set;
 
 import it.unibo.coinquify.calendar.model.Calendar;
+import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Pair;
 
@@ -49,16 +50,18 @@ public interface Home {
     Map<RoomMate, Set<Pair<RoomMate, Double>>> getBalance();
 
     /**
-     * 
-     * @return home calendar
-     */
-    Calendar getCalendar();
-
-    /**
      * Set home calendar.
      * 
      * @param calendar
      *            to set
      */
     void setCalendar(Calendar calendar);
+
+    /**
+     * Set home mansion manager gui.
+     * 
+     * @param mansionManager
+     *            to set.
+     */
+    void setMansionManagerGUI(MansionManagerGUI mansionManager);
 }

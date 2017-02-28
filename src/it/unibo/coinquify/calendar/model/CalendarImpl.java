@@ -67,7 +67,7 @@ public class CalendarImpl implements Calendar {
         while (iter.hasNext()) {
             final Event event = iter.next();
             if (event.getOwner().equals(roomMate)) {
-                iter.remove(); // Removes the 'current' item
+                iter.remove(); // Removes the 'current' event
             }
         }
     }

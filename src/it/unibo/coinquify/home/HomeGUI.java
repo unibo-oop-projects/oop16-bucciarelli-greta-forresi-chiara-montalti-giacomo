@@ -56,6 +56,7 @@ public class HomeGUI extends JFrame {
         /* end */
 
         final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates());
+        this.home.setMansionManagerGUI(mansionManager);
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
         tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
 
