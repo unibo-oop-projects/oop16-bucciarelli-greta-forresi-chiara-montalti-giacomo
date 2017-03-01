@@ -11,11 +11,10 @@ import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 /**
  * Room mate controller implementation.
  */
-public class RoomMatesControllerImpl {
+public class RoomMatesControllerImpl implements RoomMatesController {
 
     private final Home home;
 
-    // TODO extract interface
     /**
      * 
      * @param home
@@ -25,15 +24,7 @@ public class RoomMatesControllerImpl {
         this.home = home;
     }
 
-    /**
-     * 
-     * @param rm
-     *            to delete
-     * @throws OperationNotSupportedException
-     *             can't delete last room mate
-     * @throws IllegalArgumentException
-     *             if can't remove all
-     */
+    @Override
     public void remove(final RoomMate rm) throws OperationNotSupportedException, IllegalArgumentException {
         if (this.home.getRoomMates().size() <= 1) {
             throw new OperationNotSupportedException();
@@ -41,14 +32,7 @@ public class RoomMatesControllerImpl {
         this.home.deleteRoomMate(rm);
     }
 
-    /**
-     * Try to add new room mate.
-     * 
-     * @param newRoomMate
-     *            new room mate
-     * @throws IllegalArgumentException
-     *             if args aren't ok
-     */
+    @Override
     public void add(final RoomMate newRoomMate) throws IllegalArgumentException {
         this.controlFields(newRoomMate);
         this.home.addRoomMate(newRoomMate);
@@ -70,15 +54,7 @@ public class RoomMatesControllerImpl {
         }
     }
 
-    /**
-     * 
-     * @param roomMate
-     *            to update
-     * @param newRoomMate
-     *            with new fields uptated
-     * @throws IllegalArgumentException
-     *             if args aren't ok
-     */
+    @Override
     public void update(final RoomMate roomMate, final RoomMate newRoomMate) throws IllegalArgumentException {
         this.controlFields(newRoomMate);
         this.home.updateRoomMate(roomMate, newRoomMate);

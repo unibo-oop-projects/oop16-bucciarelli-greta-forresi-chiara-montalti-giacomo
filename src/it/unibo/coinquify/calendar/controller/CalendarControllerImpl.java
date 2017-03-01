@@ -92,7 +92,7 @@ public class CalendarControllerImpl implements CalendarController {
 
     @Override
     public void update(final Event event, final Event eventToControl) throws IllegalArgumentException {
-        // TODO i may update only some args.
+        // may update only some args.
         controlFields(eventToControl.getTitle(), eventToControl.getStartTime(), eventToControl.getEndTime(),
                 eventToControl.getDate());
         this.calendar.updateEvent(event,

@@ -18,13 +18,14 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
+import org.jdesktop.swingx.JXTable;
 
 import it.unibo.coinquify.home.Home;
+import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
@@ -46,8 +47,8 @@ public class RoomMatesGUI implements PaneGUI {
 
     private final JPanel panel;
     private final List<RoomMate> roomMates;
-    private final RoomMatesControllerImpl controller;
-    private final JTable table;
+    private final RoomMatesController controller;
+    private final JXTable table;
     private final DefaultTableModel tableModel;
 
     /**
@@ -72,7 +73,7 @@ public class RoomMatesGUI implements PaneGUI {
             }
         };
 
-        this.table = new JTable(tableModel);
+        this.table = new JXTable(tableModel);
         this.panel = new JPanel(new BorderLayout());
         this.roomMates = new ArrayList<>(home.getRoomMates());
         this.controller = new RoomMatesControllerImpl(home);
@@ -101,21 +102,21 @@ public class RoomMatesGUI implements PaneGUI {
         }
         addRoomMatePanel.add(new JLabel("Cognome"));
         addRoomMatePanel.add(surnameF);
-
+        //TODO guided input
         final JTextField fiscalCodeF = new JTextField(RoomMatesGUI.FISCALCODE_LENGTH);
         if (roomMate.isPresent()) {
             fiscalCodeF.setText(roomMate.get().getFiscalCode());
         }
         addRoomMatePanel.add(new JLabel("Codice Fiscale"));
         addRoomMatePanel.add(fiscalCodeF);
-
+        //TODO jcomobo box of rooms enum
         final JTextField roomF = new JTextField(5);
         if (roomMate.isPresent()) {
             roomF.setText(roomMate.get().getRoom());
         }
         addRoomMatePanel.add(new JLabel("Stanza"));
         addRoomMatePanel.add(roomF);
-
+        //TODO guided input
         final JTextField phoneNumberF = new JTextField(5);
         if (roomMate.isPresent()) {
             phoneNumberF.setText(roomMate.get().getPhoneNumber());
@@ -225,7 +226,7 @@ public class RoomMatesGUI implements PaneGUI {
                 } catch (IllegalArgumentException e2) {
                     JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
                 }
-                JTable table = (JTable) e.getSource();
+                JXTable table = (JXTable) e.getSource();
                 roomMates.remove(modelRow);
                 ((DefaultTableModel) table.getModel()).removeRow(modelRow);
             }

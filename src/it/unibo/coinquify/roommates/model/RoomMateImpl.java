@@ -19,7 +19,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private String name;
     private String surname;
     private String fiscalCode;
-    // TODO it could be a room class
+    // TODO it could be a room class or enum
     private String room;
     private Date birthDay;
     private final List<Mansion> mansions;
@@ -83,7 +83,6 @@ public class RoomMateImpl implements RoomMate, Serializable {
 
     @Override
     public String toString() {
-        // TODO at all
         return this.getName() + " " + this.getSurname();
     }
 
@@ -116,8 +115,6 @@ public class RoomMateImpl implements RoomMate, Serializable {
 
     @Override
     public int hashCode() {
-        // return this.getHour() * this.getMinutes() + 1;
-        // TODO Auto-generated method stub
         return this.getName().hashCode() + this.getSurname().hashCode() + this.getFiscalCode().hashCode()
                 + this.getPhoneNumber().hashCode() + this.getRoom().hashCode() + this.getBirthDay().hashCode()
                 + this.getMansions().hashCode() + 1;
