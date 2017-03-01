@@ -9,7 +9,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.file.RoomMatesFile;
+import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Pair;
 
@@ -18,15 +20,22 @@ import it.unibo.coinquify.utils.Pair;
  */
 public class HomeImpl implements Home {
     private final Set<RoomMate> roomMates;
+    private Calendar calendar;
+    private MansionManagerGUI mansionManagerGUI;
 
     /**
      * create new home.
-     * @throws IOException 
-     * @throws ClassNotFoundException 
-     * @throws FileNotFoundException 
+     * 
+     * @throws IOException
+     *             if there are errors in reading
+     * @throws ClassNotFoundException
+     *             if the class isn't found
+     * @throws FileNotFoundException
+     *             if the file isn't found
      */
     public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         this.roomMates = new HashSet<>();
+        this.calendar = null;
         if (!RoomMatesFile.readRoomMates().isEmpty()) {
             this.roomMates.addAll(RoomMatesFile.readRoomMates());
         }
@@ -43,8 +52,11 @@ public class HomeImpl implements Home {
     }
 
     @Override
-    public boolean deleteRoomMate(final RoomMate roomMate) {
-        // TODO cascade effect for all files
+    public boolean deleteRoomMate(final RoomMate roomMate) throws IllegalArgumentException {
+        if (this.calendar == null) {
+            throw new IllegalArgumentException();
+        }
+        this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
         return this.roomMates.remove(roomMate);
     }
 
@@ -59,4 +71,29 @@ public class HomeImpl implements Home {
         return null;
     }
 
+    @Override
+    public void setCalendar(final Calendar calendar) {
+        this.calendar = calendar;
+    }
+
+    @Override
+    public void setMansionManagerGUI(final MansionManagerGUI mansionManager) {
+        this.mansionManagerGUI = mansionManager;
+    }
+
+    @Override
+    public void updateRoomMate(final RoomMate roomMate, final RoomMate newRoomMate) {
+        // change with setters roomMate fields
+        roomMate.setName(newRoomMate.getName());
+        roomMate.setSurname(newRoomMate.getSurname());
+        roomMate.setBirthDay(newRoomMate.getBirthDay());
+        roomMate.setFiscalCode(newRoomMate.getFiscalCode());
+        roomMate.setRoom(newRoomMate.getRoom());
+        roomMate.setPhoneNumber(newRoomMate.getPhoneNumber());
+    }
+
+    @Override
+    public void refreshMansionsBtn(final RoomMate roomMate, final RoomMate newRoomMate) {
+        this.mansionManagerGUI.refreshMansionsBtn(roomMate, newRoomMate);
+    }
 }

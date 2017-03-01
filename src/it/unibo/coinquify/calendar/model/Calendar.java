@@ -9,29 +9,40 @@ import java.util.List;
 public interface Calendar {
     /**
      * add event to calendar.
-     * @param event to add
+     * 
+     * @param event
+     *            to add
      */
     void addEvent(Event event);
+
     /**
      * 
      * @return all events
      */
     List<Event> getEvents();
+
     /**
      * 
-     * @param day to see events
+     * @param day
+     *            to see events
      * @return list of events for this day
      */
     List<Event> getEventsForADay(Date day);
+
     /**
      * Remove an event.
-     * @param e event
+     * 
+     * @param e
+     *            event
      */
     void remove(Event e);
+
     /**
      * 
-     * @param event to update
-     * @param eventImpl new event
+     * @param event
+     *            to update
+     * @param eventImpl
+     *            new event
      */
     void updateEvent(Event event, EventImpl eventImpl);
 }

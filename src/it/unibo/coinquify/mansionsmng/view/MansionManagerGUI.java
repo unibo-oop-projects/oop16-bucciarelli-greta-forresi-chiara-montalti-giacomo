@@ -2,6 +2,7 @@ package it.unibo.coinquify.mansionsmng.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.GridLayout;
 import java.time.DayOfWeek;
 import java.time.format.TextStyle;
@@ -11,14 +12,17 @@ import java.util.Map;
 import java.util.Set;
 
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
+import it.unibo.coinquify.mansionsmng.controller.MansionMangerController;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
+import it.unibo.coinquify.mansionsmng.model.MansionImpl;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.TimeImpl;
+import lu.tudor.santec.jtimechooser.JTimeChooser;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -36,7 +40,7 @@ public class MansionManagerGUI implements PaneGUI {
     private final JPanel centralPanel;
     private final JPanel mainPanel;
     private final Set<RoomMate> roomMates;
-    private final MansionManagerControllerImpl controller;
+    private final MansionMangerController controller;
     private final Map<DayOfWeek, JPanel> panelDay;
 
     /**
@@ -76,12 +80,14 @@ public class MansionManagerGUI implements PaneGUI {
         addMansionPanel.add(dayCb);
 
         addMansionPanel.add(new JLabel("Ora inizio"));
-        final JTextField startTimeF = new JTextField("Ore:Minuti");
-        addMansionPanel.add(startTimeF);
+        final JTimeChooser startTimeC = new JTimeChooser();
+        startTimeC.setShowSeconds(false);
+        addMansionPanel.add(startTimeC);
 
         addMansionPanel.add(new JLabel("Ora fine"));
-        final JTextField endTimeF = new JTextField("Ore:Minuti");
-        addMansionPanel.add(endTimeF);
+        final JTimeChooser endTimeC = new JTimeChooser();
+        endTimeC.setShowSeconds(false);
+        addMansionPanel.add(endTimeC);
 
         addMansionPanel.add(new JLabel("Attività"));
         final JComboBox<Object> activityCb = new JComboBox<>(MansionType.values());
@@ -95,13 +101,14 @@ public class MansionManagerGUI implements PaneGUI {
         saveBtn.addActionListener(e -> {
             try {
                 this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
-                        this.controller.addMansion((DayOfWeek) DayOfWeek.values()[dayCb.getSelectedIndex()],
-                                startTimeF.getText(), endTimeF.getText(), (MansionType) activityCb.getSelectedItem(),
+
+                        this.controller.addMansion(
+                                new MansionImpl((MansionType) activityCb.getSelectedItem(),
+                                        new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
+                                        new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()),
+                                        DayOfWeek.values()[dayCb.getSelectedIndex()]),
                                 (RoomMate) roomMateCb.getSelectedItem()));
-                // TODO check update
-                this.centralPanel.repaint();
-                this.centralPanel.revalidate();
-                this.centralPanel.doLayout();
+                // TODO resize panel
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
             }
@@ -143,8 +150,8 @@ public class MansionManagerGUI implements PaneGUI {
      * @param mansion
      */
     private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
-        final JButton mansionBtn = new JButton(
-                "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
+        final JButton mansionBtn = new JButton(mansion.getButtonText(rm));
+
         mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm, mansionBtn));
         mansionBtn.setSize(mansionBtn.getPreferredSize());
         this.panelDay.get(mansion.getDayOfWeek()).add(mansionBtn);
@@ -181,9 +188,42 @@ public class MansionManagerGUI implements PaneGUI {
         displayMansionFrame.pack();
     }
 
+    /**
+     * 
+     * @param rm
+     *            to delete mansions
+     */
+    public void deleteMansionOfRoomMates(final RoomMate rm) {
+        for (final Mansion mansion : rm.getMansions()) {
+            for (final Component component : this.panelDay.get(mansion.getDayOfWeek()).getComponents()) {
+                if (((JButton) component).getText().equals(mansion.getButtonText(rm))) {
+                    this.panelDay.get(mansion.getDayOfWeek()).remove(component);
+                }
+            }
+        }
+    }
+
     @Override
     public JPanel getPanel() {
         return this.mainPanel;
+    }
+
+    /**
+     * Refresh roomMate old informations, with new informatons.
+     * 
+     * @param roomMate
+     *            old informations
+     * @param newRoomMate
+     *            new informations
+     */
+    public void refreshMansionsBtn(final RoomMate roomMate, final RoomMate newRoomMate) {
+        for (final Mansion mansion : roomMate.getMansions()) {
+            for (final Component component : this.panelDay.get(mansion.getDayOfWeek()).getComponents()) {
+                if (((JButton) component).getText().equals(mansion.getButtonText(roomMate))) {
+                    ((JButton) component).setText(mansion.getButtonText(newRoomMate));
+                }
+            }
+        }
     }
 
 }

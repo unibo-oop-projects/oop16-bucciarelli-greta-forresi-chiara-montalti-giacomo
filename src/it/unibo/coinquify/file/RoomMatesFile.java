@@ -7,13 +7,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.roommates.model.RoomMateImpl;
-
 /**
  * Read and write room mates.
  */
@@ -50,13 +47,6 @@ public final class RoomMatesFile {
      */
     public static Set<RoomMate> readRoomMates() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<RoomMate> roomMates = new HashSet<>();
-
-        // init populate
-        roomMates.add(new RoomMateImpl("Chiara", "Forresi", "MRRRAASS", "Stanza 3", "3296450649", new Date()));
-        roomMates.add(new RoomMateImpl("Greta", "Bucciarelli", "GJJDJD", "Stanza 1", "3333333333", new Date()));
-        roomMates.add(new RoomMateImpl("Giacomo", "Montalti", "DAJDJDAB", "Stanza 2", "333333333", new Date()));
-        writeRoomMates(roomMates);
-        roomMates.clear();
 
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
 

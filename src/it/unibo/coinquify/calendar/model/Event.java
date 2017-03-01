@@ -2,7 +2,6 @@ package it.unibo.coinquify.calendar.model;
 
 import java.util.Date;
 
-import it.unibo.coinquify.roommates.model.Person;
 import it.unibo.coinquify.utils.Time;
 
 /**
@@ -32,12 +31,6 @@ public interface Event {
      * @return title of event
      */
     String getTitle();
-
-    /**
-     * 
-     * @return the owner of event
-     */
-    Person getOwner();
 
     /**
      * 
@@ -98,12 +91,4 @@ public interface Event {
      *            to set
      */
     void setLocation(String location);
-
-    /**
-     * Modify event owner.
-     * 
-     * @param owner
-     *            to set
-     */
-    void setOwner(Person owner);
 }

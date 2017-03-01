@@ -1,5 +1,6 @@
 package it.unibo.coinquify.roommates.model;
 
+import java.util.Date;
 import java.util.List;
 
 import it.unibo.coinquify.mansionsmng.model.Mansion;
@@ -35,4 +36,52 @@ public interface RoomMate extends Person {
      * @return the RoomMate's room
      */
     String getRoom();
+
+    /**
+     * Set RoomMate name.
+     * 
+     * @param name
+     *            to set
+     */
+    void setName(String name);
+
+    /**
+     * Set RoomMate fiscal code.
+     * 
+     * @param fiscalCode
+     *            to set
+     */
+    void setFiscalCode(String fiscalCode);
+
+    /**
+     * Set RoomMate surname.
+     * 
+     * @param surname
+     *            to set
+     */
+    void setSurname(String surname);
+
+    /**
+     * Set RoomMate phoneNumber.
+     * 
+     * @param phoneNumber
+     *            to set
+     */
+    void setPhoneNumber(String phoneNumber);
+
+    /**
+     * Set RoomMate room.
+     * 
+     * @param room
+     *            to set
+     */
+    void setRoom(String room);
+
+    /**
+     * Set RoomMate birthDay.
+     * 
+     * @param birthDay
+     *            to set
+     */
+    void setBirthDay(Date birthDay);
 }

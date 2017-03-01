@@ -141,17 +141,8 @@ public class ButtonColumn extends AbstractCellEditor
         return editorValue;
     }
 
-    /**
-     * Implement TableCellRenderer interface.
-     * 
-     * @param table jtable
-     * @param value value
-     * @param isSelected if it's selected
-     * @param hasFocus if there's focus
-     * @param row value
-     * @param column value
-     * @return component
-     */
+    // Implement TableCellRenderer interface.
+    @Override
     public Component getTableCellRendererComponent(final JTable table, final Object value, final boolean isSelected,
             final boolean hasFocus, final int row, final int column) {
         if (isSelected) {
@@ -183,43 +174,34 @@ public class ButtonColumn extends AbstractCellEditor
         return renderButton;
     }
 
-    //
-    // Implement ActionListener interface
-    //
-    /**
-     * The button has been pressed. Stop editing and invoke the custom Action
-     * 
-     * @param e event
+    /*
+     * Implement ActionListener interface. The button has been pressed. Stop
+     * editing and invoke the custom Action
      */
+    @Override
     public void actionPerformed(final ActionEvent e) {
         final int row = table.convertRowIndexToModel(table.getEditingRow());
         fireEditingStopped();
 
         // Invoke the Action
-        //TODO
-        final ActionEvent event = new ActionEvent(table, ActionEvent.ACTION_PERFORMED, "" + row);
+        final ActionEvent event = new ActionEvent(table, ActionEvent.ACTION_PERFORMED, String.valueOf(row));
         action.actionPerformed(event);
     }
 
-    //
-    // Implement MouseListener interface
-    //
-    /**
-     * When the mouse is pressed the editor is invoked. If you then then drag
-     * the mouse to another cell before releasing it, the editor is still
-     * active. Make sure editing is stopped when the mouse is released.
-     * 
-     * @param e event
+    /*
+     * Implement MouseListener interface When the mouse is pressed the editor is
+     * invoked. If you then then drag the mouse to another cell before releasing
+     * it, the editor is still active. Make sure editing is stopped when the
+     * mouse is released.
      */
+    @Override
     public void mousePressed(final MouseEvent e) {
         if (table.isEditing() && table.getCellEditor() == this) {
             isButtonColumnEditor = true;
         }
     }
 
-    /**
-     * @param e event
-     */
+    @Override
     public void mouseReleased(final MouseEvent e) {
         if (isButtonColumnEditor && table.isEditing()) {
             table.getCellEditor().stopCellEditing();
@@ -228,21 +210,15 @@ public class ButtonColumn extends AbstractCellEditor
         isButtonColumnEditor = false;
     }
 
-    /**
-     * @param e event
-     */
+    @Override
     public void mouseClicked(final MouseEvent e) {
     }
 
-    /**
-     * @param e event
-     */
+    @Override
     public void mouseEntered(final MouseEvent e) {
     }
 
-    /**
-     * @param e event
-     */
+    @Override
     public void mouseExited(final MouseEvent e) {
     }
 }

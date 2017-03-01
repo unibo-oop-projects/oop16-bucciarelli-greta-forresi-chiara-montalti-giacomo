@@ -3,6 +3,7 @@ package it.unibo.coinquify.mansionsmng.model;
 import java.io.Serializable;
 import java.time.DayOfWeek;
 
+import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Time;
 
 /**
@@ -72,5 +73,10 @@ public class MansionImpl implements Mansion, Serializable {
     public String toString() {
         return "Attività : " + this.getName() + " " + this.getDayOfWeek() + " dalle " + this.getStartTime() + " alle "
                 + this.getEndTime();
+    }
+
+    @Override
+    public String getButtonText(final RoomMate roomMate) {
+        return "<html>" + roomMate.getName() + " " + roomMate.getSurname() + "<br />" + this.getName() + "</html>";
     }
 }

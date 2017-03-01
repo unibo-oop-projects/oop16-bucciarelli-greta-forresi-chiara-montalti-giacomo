@@ -45,17 +45,19 @@ public class HomeGUI extends JFrame {
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
-        final RoomMatesGUI roomMates = new RoomMatesGUI(this.home.getRoomMates(), this.home);
+        final RoomMatesGUI roomMates = new RoomMatesGUI(this.home);
         tabbedPane.addTab("Coinquilini", roomMates.getPanel());
         tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
 
         /* now i add a tabbed pane to home gui, with the calendar panel */
-        final CalendarGUI calendar = new CalendarGUI(this.home.getRoomMates());
+        final CalendarGUI calendar = new CalendarGUI();
+        this.home.setCalendar(calendar.getController().getModel());
         tabbedPane.addTab("Calendario", calendar.getPanel());
         tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
         /* end */
 
         final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates());
+        this.home.setMansionManagerGUI(mansionManager);
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
         tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
 
@@ -82,6 +84,7 @@ public class HomeGUI extends JFrame {
                 System.exit(0);
             }
         });
+
         this.setTitle("Coinquify");
         this.getContentPane().setLayout(new BorderLayout());
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
