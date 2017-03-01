@@ -17,7 +17,6 @@ import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.file.EventFile;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
-import it.unibo.coinquify.utils.TimeUtil;
 
 /**
  * calendar controller.
@@ -44,12 +43,10 @@ public class CalendarControllerImpl implements CalendarController {
     }
 
     @Override
-    public void addEvent(final EventToControl eventToControl) throws IllegalArgumentException {
-        final Time startTimeT = TimeUtil.createTime(eventToControl.getStartTime());
-        final Time endTimeT = TimeUtil.createTime(eventToControl.getEndTime());
-        controlFields(eventToControl.getTitle(), startTimeT, endTimeT, eventToControl.getDate());
-        this.calendar.addEvent(new EventImpl(eventToControl.getDate(), startTimeT, endTimeT, eventToControl.getTitle(),
-                eventToControl.getDescription(), eventToControl.getLocation(), eventToControl.getOwner()));
+    public void addEvent(final Event eventToAdd) throws IllegalArgumentException {
+        controlFields(eventToAdd.getTitle(), eventToAdd.getStartTime(), eventToAdd.getEndTime(), eventToAdd.getDate());
+        this.calendar.addEvent(new EventImpl(eventToAdd.getDate(), eventToAdd.getStartTime(), eventToAdd.getEndTime(),
+                eventToAdd.getTitle(), eventToAdd.getDescription(), eventToAdd.getLocation(), eventToAdd.getOwner()));
     }
 
     /**
@@ -94,14 +91,14 @@ public class CalendarControllerImpl implements CalendarController {
     }
 
     @Override
-    public void update(final Event event, final EventToControl eventToControl) throws IllegalArgumentException {
+    public void update(final Event event, final Event eventToControl) throws IllegalArgumentException {
         // TODO i may update only some args.
-        final Time startTimeT = TimeUtil.createTime(eventToControl.getStartTime());
-        final Time endTimeT = TimeUtil.createTime(eventToControl.getEndTime());
-        controlFields(eventToControl.getTitle(), startTimeT, endTimeT, eventToControl.getDate());
+        controlFields(eventToControl.getTitle(), eventToControl.getStartTime(), eventToControl.getEndTime(),
+                eventToControl.getDate());
         this.calendar.updateEvent(event,
-                new EventImpl(eventToControl.getDate(), startTimeT, endTimeT, eventToControl.getTitle(),
-                        eventToControl.getDescription(), eventToControl.getLocation(), event.getOwner()));
+                new EventImpl(eventToControl.getDate(), eventToControl.getStartTime(), eventToControl.getEndTime(),
+                        eventToControl.getTitle(), eventToControl.getDescription(), eventToControl.getLocation(),
+                        event.getOwner()));
     }
 
     @Override

@@ -16,12 +16,12 @@ public interface CalendarController {
     /**
      * Controller add event.
      * 
-     * @param eventToControl
+     * @param event
      *            to control
      * @throws IllegalArgumentException
      *             if the arguments are incorrects.
      */
-    void addEvent(EventToControl eventToControl) throws IllegalArgumentException;
+    void addEvent(Event event) throws IllegalArgumentException;
 
     /**
      * 
@@ -56,7 +56,7 @@ public interface CalendarController {
      * @throws IllegalArgumentException
      *             if the argument aren't ok.
      */
-    void update(Event event, EventToControl eventToControl) throws IllegalArgumentException;
+    void update(Event event, Event eventToControl) throws IllegalArgumentException;
 
     /**
      * 

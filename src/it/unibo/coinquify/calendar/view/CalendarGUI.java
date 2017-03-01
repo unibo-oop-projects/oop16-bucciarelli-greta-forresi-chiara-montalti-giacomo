@@ -21,16 +21,18 @@ import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
+import org.jdesktop.swingx.JXTable;
 
 import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
-import it.unibo.coinquify.calendar.controller.EventToControl;
 import it.unibo.coinquify.calendar.model.Event;
-import it.unibo.coinquify.home.HomeGUI;
+import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.roommates.model.Person;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.TimeImpl;
+import lu.tudor.santec.jtimechooser.JTimeChooser;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -114,7 +116,7 @@ public class CalendarGUI implements PaneGUI {
             dateLb.setBorder(new LineBorder(Color.RED));
             panelEvent.add(dateLb);
         }
-        final JButton addBtn = new JButton("Aggiungi evento");
+        final JButton addBtn = new JButton("Salva");
         panelEvent.add(addBtn);
 
         final JTextField titleF = new JTextField(5);
@@ -131,19 +133,33 @@ public class CalendarGUI implements PaneGUI {
         panelEvent.add(new JLabel("Descrizione"));
         panelEvent.add(descritpionF);
 
-        final JTextField startTimeF = new JTextField("Ore:Minuti");
+        final JTimeChooser startTimeC = new JTimeChooser();
+        startTimeC.setShowSeconds(false);
         if (event.isPresent()) {
-            startTimeF.setText(event.get().getStartTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR));
+            final Calendar calendar = Calendar.getInstance();
+            calendar.set(Calendar.AM_PM, 0);
+            calendar.set(Calendar.HOUR, event.get().getStartTime().getHour());
+            calendar.set(Calendar.MINUTE, event.get().getStartTime().getMinutes());
+            calendar.set(Calendar.SECOND, 0);
+            startTimeC.setTime(calendar.getTime());
         }
         panelEvent.add(new JLabel("Orario d'inizio"));
-        panelEvent.add(startTimeF);
+        panelEvent.add(startTimeC);
 
-        final JTextField endTimeF = new JTextField("Ore:Minuti");
+        final JTimeChooser endTimeC = new JTimeChooser();
+        endTimeC.setShowSeconds(false);
         if (event.isPresent()) {
-            endTimeF.setText(event.get().getEndTime().toString().substring(0, HomeGUI.LAST_TIME_CHAR));
+
+            // TODO rivedi
+            final Calendar calendar = Calendar.getInstance();
+            calendar.set(Calendar.AM_PM, 0);
+            calendar.set(Calendar.HOUR, event.get().getEndTime().getHour());
+            calendar.set(Calendar.MINUTE, event.get().getEndTime().getMinutes());
+            calendar.set(Calendar.SECOND, 0);
+            endTimeC.setTime(calendar.getTime());
         }
         panelEvent.add(new JLabel("Orario di fine"));
-        panelEvent.add(endTimeF);
+        panelEvent.add(endTimeC);
 
         final JTextField locationF = new JTextField(5);
         if (event.isPresent()) {
@@ -163,13 +179,15 @@ public class CalendarGUI implements PaneGUI {
             try {
                 if (event.isPresent()) {
                     this.controller.update(event.get(),
-                            new EventToControl(picker.getDate(), titleF.getText(), descritpionF.getText(),
-                                    locationF.getText(), startTimeF.getText(), endTimeF.getText(),
-                                    event.get().getOwner()));
+                            new EventImpl(picker.getDate(),
+                                    new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
+                                    new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(),
+                                    descritpionF.getText(), locationF.getText(), event.get().getOwner()));
                 } else {
-                    this.controller.addEvent(
-                            new EventToControl(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
-                                    startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem()));
+                    this.controller
+                            .addEvent(new EventImpl(date, new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
+                                    new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(),
+                                    descritpionF.getText(), locationF.getText(), (Person) ownerCb.getSelectedItem()));
                 }
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti dell'evento!");
@@ -207,7 +225,8 @@ public class CalendarGUI implements PaneGUI {
             }
         };
 
-        final JTable table = new JTable(tableModel);
+        // final JTable table = new JTable(tableModel);
+        final JXTable table = new JXTable(tableModel);
 
         for (final Event event : events) {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),

@@ -6,6 +6,7 @@ import java.io.Serializable;
  * Time class.
  */
 public class TimeImpl implements Time, Serializable {
+    private static final int MIDNIGHT = 24;
     /**
      * 
      */
@@ -53,13 +54,33 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public boolean before(final Time time) {
-        return this.getHour() < time.getHour()
-                || (this.getHour() == time.getHour() && this.getMinutes() < time.getMinutes());
+        int timeH = time.getHour();
+        if (time.getHour() == 0) {
+            timeH = MIDNIGHT;
+        }
+        int thisH = this.hour;
+        if (thisH == 0) {
+            thisH = MIDNIGHT;
+        }
+        // 00:00 is after 00:01
+        if (thisH == MIDNIGHT && timeH == MIDNIGHT && this.getMinutes() == 0) {
+            return false;
+        }
+        return thisH < timeH || (this.getHour() == time.getHour() && this.getMinutes() < time.getMinutes());
     }
 
     @Override
     public boolean after(final Time time) {
-        return this.getHour() > time.getHour()
+        int timeH = time.getHour();
+        if (time.getHour() == 0) {
+            timeH = MIDNIGHT;
+        }
+        int thisH = this.hour;
+        if (thisH == 0) {
+            thisH = MIDNIGHT;
+        }
+        // 00:00 is after 00:01
+        return (thisH == MIDNIGHT && timeH == MIDNIGHT && this.getMinutes() == 0) || (thisH > timeH)
                 || (this.getHour() == time.getHour() && this.getMinutes() > time.getMinutes());
     }
 
@@ -73,6 +94,7 @@ public class TimeImpl implements Time, Serializable {
     public int hashCode() {
         return this.getHour() * this.getMinutes() + 1;
     }
+
     @Override
     public String toString() {
         return this.getHour() + ":" + this.getMinutes();
