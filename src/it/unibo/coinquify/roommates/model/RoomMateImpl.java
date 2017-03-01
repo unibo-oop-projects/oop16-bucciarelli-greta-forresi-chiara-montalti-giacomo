@@ -19,7 +19,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private String name;
     private String surname;
     private String fiscalCode;
-    // TODO it could be a room class or enum
+    // TODO it could be a room enum or others
     private String room;
     private Date birthDay;
     private final List<Mansion> mansions;

@@ -108,10 +108,7 @@ public class MansionManagerGUI implements PaneGUI {
                                         new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()),
                                         DayOfWeek.values()[dayCb.getSelectedIndex()]),
                                 (RoomMate) roomMateCb.getSelectedItem()));
-                // TODO check update
-                this.centralPanel.repaint();
-                this.centralPanel.revalidate();
-                this.centralPanel.doLayout();
+                // TODO resize panel
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
             }

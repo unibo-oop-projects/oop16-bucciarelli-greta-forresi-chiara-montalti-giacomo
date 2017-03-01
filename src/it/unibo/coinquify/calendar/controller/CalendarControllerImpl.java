@@ -81,7 +81,6 @@ public class CalendarControllerImpl implements CalendarController {
 
     @Override
     public void saveAll() throws IOException {
-        // TODO rivedi
         EventFile.writeEvents(this.calendar.getEvents());
     }
 
