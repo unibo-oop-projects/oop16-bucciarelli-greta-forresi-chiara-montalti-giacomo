@@ -21,25 +21,31 @@ import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 
 public class ShoppingListGUI implements PaneGUI {
     private final JPanel panel;
+    private final JPanel mainPanel;
     private final JPanel panelSouth;
     private final List<Checkbox> listaCheck;
     private ShoppingListController controller;
     private File file;
     private Strategy strategy;
-
-    /* private final Set<RoomMate> roomMates; */
+    private List<Integer> listaQuantity;
+    private int i=0;
 
     public ShoppingListGUI() {
 
         this.panel = new JPanel();
         this.panelSouth = new JPanel();
+        this.mainPanel = new JPanel();
         this.strategy= new StrategyImpl();
+        this.listaQuantity= new ArrayList<>();
         this.listaCheck = new ArrayList<>();
         this.file = new File("res/stampashoppinglist.txt");
         this.panel.setLayout(new BorderLayout());
         this.panelSouth.setLayout(new FlowLayout());
-        this.panel.add(BorderLayout.SOUTH, panelSouth);
-        mainDisplay();
+        this.mainPanel.setLayout(new BorderLayout());
+        this.mainPanel.add(BorderLayout.CENTER, panel);
+        this.mainPanel.add(BorderLayout.SOUTH, panelSouth);
+        this.mainPanel.setVisible(true);
+        this.mainDisplay();
 
     }
 
@@ -53,16 +59,28 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btRefresh);
         this.panelSouth.add(btStampa);
 
-        if (this.listaCheck.isEmpty()) {
-            this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
-        }
+        
         btAdd.addActionListener(e -> {
             this.displayAddItem();
         });
 
         btRefresh.addActionListener(e -> {
+            this.panel.removeAll();
+            if (this.listaCheck.isEmpty()) {
+                this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
+            }
+            listaCheck.clear();
+            listaCheck.addAll(this.strategy.refresh(listaCheck));
             
-            this.strategy.refresh(listaCheck);
+            for(Checkbox c : listaCheck){
+                this.panel.add(c);
+                this.panel.add(new Label(String.valueOf(listaQuantity.get(i))));
+                i++;
+            }
+            i=0;
+            
+            this.panel.repaint();
+            this.panel.validate();
         });
 
         btStampa.addActionListener(e -> {
@@ -88,8 +106,8 @@ public class ShoppingListGUI implements PaneGUI {
         btOk.addActionListener(e -> {
             
             this.listaCheck.add(new Checkbox(textItem.getText(), false));
-            
-            
+            this.listaQuantity.add(Integer.parseInt(textQuantity.getText()));
+            this.strategy.refresh(listaCheck);
             this.panel.repaint();
             this.panel.validate();
             frame.setVisible(false);
@@ -107,7 +125,7 @@ public class ShoppingListGUI implements PaneGUI {
     @Override
     public JPanel getPanel() {
 
-        return this.panel;
+        return this.mainPanel;
     }
 
     public void saveAll() throws IOException {

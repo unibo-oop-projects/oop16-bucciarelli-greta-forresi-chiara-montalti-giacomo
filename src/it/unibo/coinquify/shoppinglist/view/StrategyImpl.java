@@ -13,11 +13,10 @@ public class StrategyImpl implements Strategy {
     }
     
     public List<Checkbox> refresh(List<Checkbox> lCheck) {
-
+        
         for (Checkbox c : lCheck) {
             if (c.getState()) {
                 lCheck.remove(c);
-              
             }
 
         }
