@@ -139,8 +139,6 @@ public class CalendarGUI implements PaneGUI {
         final JTimeChooser endTimeC = new JTimeChooser();
         endTimeC.setShowSeconds(false);
         if (event.isPresent()) {
-
-            // TODO rivedi
             final Calendar calendar = Calendar.getInstance();
             calendar.set(Calendar.AM_PM, 0);
             calendar.set(Calendar.HOUR, event.get().getEndTime().getHour());
