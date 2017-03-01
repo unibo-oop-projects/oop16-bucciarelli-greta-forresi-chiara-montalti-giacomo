@@ -8,4 +8,5 @@ public interface Strategy {
 
     List<Checkbox> refresh(List<Checkbox> lCheck);
     void createPDF(File file);
+   // boolean isEmptyCheck(boolean flag);
 }
