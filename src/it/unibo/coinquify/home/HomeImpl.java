@@ -2,7 +2,6 @@ package it.unibo.coinquify.home;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.text.ParseException;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -33,9 +32,8 @@ public class HomeImpl implements Home {
      *             if the class isn't found
      * @throws FileNotFoundException
      *             if the file isn't found
-     * @throws  ParseException if can't parse a date
      */
-    public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException, ParseException {
+    public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         this.roomMates = new HashSet<>();
         this.calendar = null;
         if (!RoomMatesFile.readRoomMates().isEmpty()) {
@@ -59,7 +57,6 @@ public class HomeImpl implements Home {
             throw new IllegalArgumentException();
         }
         this.calendar.removeAllRoomMateEvents(roomMate);
-        //TODO non va molto
         this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
         return this.roomMates.remove(roomMate);
     }
@@ -87,7 +84,7 @@ public class HomeImpl implements Home {
 
     @Override
     public void updateRoomMate(final RoomMate roomMate, final RoomMate newRoomMate) {
-        //TODO change with setters roomMate fields
+        // change with setters roomMate fields
         roomMate.setName(newRoomMate.getName());
         roomMate.setSurname(newRoomMate.getSurname());
         roomMate.setBirthDay(newRoomMate.getBirthDay());
