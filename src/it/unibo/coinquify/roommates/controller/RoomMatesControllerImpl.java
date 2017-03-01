@@ -52,6 +52,11 @@ public class RoomMatesControllerImpl implements RoomMatesController {
                 || roomMate.getBirthDay().after(new Date())) {
             throw new IllegalArgumentException();
         }
+        /*for(RoomMate rm : this.home.getRoomMates()) {
+            if(rm.getPhoneNumber().equals(roomMate.getPhoneNumber())) {
+               // TODO throw new 
+            }
+        }*/
     }
 
     @Override

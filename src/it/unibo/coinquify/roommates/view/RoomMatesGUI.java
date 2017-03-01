@@ -30,6 +30,7 @@ import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
 import it.unibo.coinquify.utils.ButtonColumn;
+import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -102,22 +103,28 @@ public class RoomMatesGUI implements PaneGUI {
         }
         addRoomMatePanel.add(new JLabel("Cognome"));
         addRoomMatePanel.add(surnameF);
-        //TODO guided input
+
         final JTextField fiscalCodeF = new JTextField(RoomMatesGUI.FISCALCODE_LENGTH);
+        fiscalCodeF.setDocument(new JTextFieldLimit(RoomMatesGUI.FISCALCODE_LENGTH));
+        // TODO Color fino a lenght
+
         if (roomMate.isPresent()) {
             fiscalCodeF.setText(roomMate.get().getFiscalCode());
         }
         addRoomMatePanel.add(new JLabel("Codice Fiscale"));
         addRoomMatePanel.add(fiscalCodeF);
-        //TODO jcomobo box of rooms enum
+
+        // TODO jcomobo box of rooms enum
         final JTextField roomF = new JTextField(5);
         if (roomMate.isPresent()) {
             roomF.setText(roomMate.get().getRoom());
         }
         addRoomMatePanel.add(new JLabel("Stanza"));
         addRoomMatePanel.add(roomF);
-        //TODO guided input
-        final JTextField phoneNumberF = new JTextField(5);
+
+        final JTextField phoneNumberF = new JTextField(5); 
+        // TODO phoneNumberF.setDocument(new JTextFieldLimit(CONSTANT)); 
+        // TODO accept only numbers
         if (roomMate.isPresent()) {
             phoneNumberF.setText(roomMate.get().getPhoneNumber());
         }
@@ -146,7 +153,7 @@ public class RoomMatesGUI implements PaneGUI {
                     final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
                             fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
                     this.controller.add(newRoomMate);
-                    //add to list
+                    // add to list
                     this.roomMates.add(this.roomMates.size(), newRoomMate);
                     this.addRoomMateRow(newRoomMate);
                 }
