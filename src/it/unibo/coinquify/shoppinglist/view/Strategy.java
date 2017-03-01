@@ -9,5 +9,5 @@ public interface Strategy {
 
     Map<Checkbox, Integer> refresh(Map<Checkbox, Integer> lCheck);
     void createPDF(File file);
-   // boolean isEmptyCheck(boolean flag);
+  
 }
