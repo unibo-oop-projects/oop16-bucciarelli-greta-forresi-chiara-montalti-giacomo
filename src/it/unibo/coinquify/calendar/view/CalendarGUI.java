@@ -69,7 +69,7 @@ public class CalendarGUI implements PaneGUI {
             return;
         }
 
-        this.panel.setLayout(new GridLayout(4, 0, 0, 0));
+        this.panel.setLayout(new GridLayout(2, 2, 0, 0));
         mainDisplay();
     }
 
@@ -80,9 +80,8 @@ public class CalendarGUI implements PaneGUI {
         final JXDatePicker picker = new JXDatePicker();
         picker.getEditor().setText("\n");
         picker.setDate(Calendar.getInstance().getTime());
-        // picker.setFormats(new SimpleDateFormat("dd.MM.yyyy"));
         this.panel.add(picker);
-        final JButton addEvent = new JButton("Aggiungi un nuovo evento");
+        final JButton addEvent = new JButton("Aggiungi un nuovo evento per questa data");
         addEvent.addActionListener(e -> {
             try {
                 this.displayAddEventFrame(picker.getDate(), Optional.empty());
