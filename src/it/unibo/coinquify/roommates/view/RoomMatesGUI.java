@@ -122,8 +122,8 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel("Stanza"));
         addRoomMatePanel.add(roomF);
 
-        final JTextField phoneNumberF = new JTextField(5); 
-        // TODO phoneNumberF.setDocument(new JTextFieldLimit(CONSTANT)); 
+        final JTextField phoneNumberF = new JTextField(5);
+        // TODO phoneNumberF.setDocument(new JTextFieldLimit(CONSTANT));
         // TODO accept only numbers
         if (roomMate.isPresent()) {
             phoneNumberF.setText(roomMate.get().getPhoneNumber());
@@ -209,7 +209,6 @@ public class RoomMatesGUI implements PaneGUI {
             private static final long serialVersionUID = 1L;
 
             public void actionPerformed(final ActionEvent e) {
-                System.out.println(roomMates);
                 addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))));
             }
         };
@@ -228,14 +227,15 @@ public class RoomMatesGUI implements PaneGUI {
                 int modelRow = Integer.valueOf(e.getActionCommand());
                 try {
                     controller.remove(roomMates.get(modelRow));
+                    JXTable table = (JXTable) e.getSource();
+                    roomMates.remove(modelRow);
+                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
                 } catch (OperationNotSupportedException e1) {
                     JOptionPane.showMessageDialog(panel, "Errore, operazione non supportata!");
                 } catch (IllegalArgumentException e2) {
                     JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
+                    return;
                 }
-                JXTable table = (JXTable) e.getSource();
-                roomMates.remove(modelRow);
-                ((DefaultTableModel) table.getModel()).removeRow(modelRow);
             }
         };
 

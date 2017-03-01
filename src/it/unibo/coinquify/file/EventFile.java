@@ -47,7 +47,12 @@ public final class EventFile {
     public static List<Event> readEvents() throws ClassNotFoundException, IOException {
         final List<Event> events = new ArrayList<>();
 
-        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+        final ObjectInputStream ois;
+        try {
+            ois = new ObjectInputStream(new FileInputStream(new File("res/events.txt")));
+        } catch (Exception e) {
+            return events;
+        }
 
         for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
             events.add((Event) obj);

@@ -3,8 +3,6 @@ package it.unibo.coinquify.calendar.model;
 import java.util.Date;
 import java.util.List;
 
-import it.unibo.coinquify.roommates.model.RoomMate;
-
 /**
  * Shared calendar.
  */
@@ -47,12 +45,4 @@ public interface Calendar {
      *            new event
      */
     void updateEvent(Event event, EventImpl eventImpl);
-
-    /**
-     * remove all events created by a specific room mate.
-     * 
-     * @param roomMate
-     *            that create events
-     */
-    void removeAllRoomMateEvents(RoomMate roomMate);
 }

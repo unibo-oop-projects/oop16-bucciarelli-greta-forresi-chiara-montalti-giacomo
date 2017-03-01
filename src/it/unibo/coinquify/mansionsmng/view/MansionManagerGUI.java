@@ -153,8 +153,7 @@ public class MansionManagerGUI implements PaneGUI {
      * @param mansion
      */
     private void addMansionBtn(final RoomMate rm, final Mansion mansion) {
-        final JButton mansionBtn = new JButton(
-                "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>");
+        final JButton mansionBtn = new JButton(mansion.getButtonText(rm));
 
         mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm, mansionBtn));
         mansionBtn.setSize(mansionBtn.getPreferredSize());
@@ -200,8 +199,7 @@ public class MansionManagerGUI implements PaneGUI {
     public void deleteMansionOfRoomMates(final RoomMate rm) {
         for (final Mansion mansion : rm.getMansions()) {
             for (final Component component : this.panelDay.get(mansion.getDayOfWeek()).getComponents()) {
-                if (((JButton) component).getText().equals(
-                        "<html>" + rm.getName() + " " + rm.getSurname() + "<br />" + mansion.getName() + "</html>")) {
+                if (((JButton) component).getText().equals(mansion.getButtonText(rm))) {
                     this.panelDay.get(mansion.getDayOfWeek()).remove(component);
                 }
             }
@@ -211,6 +209,24 @@ public class MansionManagerGUI implements PaneGUI {
     @Override
     public JPanel getPanel() {
         return this.mainPanel;
+    }
+
+    /**
+     * Refresh roomMate old informations, with new informatons.
+     * 
+     * @param roomMate
+     *            old informations
+     * @param newRoomMate
+     *            new informations
+     */
+    public void refreshMansionsBtn(final RoomMate roomMate, final RoomMate newRoomMate) {
+        for (final Mansion mansion : roomMate.getMansions()) {
+            for (final Component component : this.panelDay.get(mansion.getDayOfWeek()).getComponents()) {
+                if (((JButton) component).getText().equals(mansion.getButtonText(roomMate))) {
+                    ((JButton) component).setText(mansion.getButtonText(newRoomMate));
+                }
+            }
+        }
     }
 
 }

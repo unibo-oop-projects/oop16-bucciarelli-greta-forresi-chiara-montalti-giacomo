@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.text.DateFormat;
 import java.util.Date;
 
-import it.unibo.coinquify.roommates.model.Person;
 import it.unibo.coinquify.utils.Time;
 
 /**
@@ -21,7 +20,6 @@ public class EventImpl implements Event, Serializable {
     private String title;
     private String description;
     private String location;
-    private Person owner;
 
     /**
      * Constructor of event.
@@ -38,18 +36,15 @@ public class EventImpl implements Event, Serializable {
      *            of event
      * @param location
      *            of event
-     * @param owner
-     *            of event
      */
     public EventImpl(final Date date, final Time startTime, final Time endTime, final String title,
-            final String description, final String location, final Person owner) {
+            final String description, final String location) {
         this.date = date;
         this.endTime = endTime;
         this.startTime = startTime;
         this.title = title;
         this.description = description;
         this.location = location;
-        this.owner = owner;
     }
 
     @Override
@@ -70,11 +65,6 @@ public class EventImpl implements Event, Serializable {
     @Override
     public String getTitle() {
         return this.title;
-    }
-
-    @Override
-    public Person getOwner() {
-        return this.owner;
     }
 
     @Override
@@ -118,15 +108,9 @@ public class EventImpl implements Event, Serializable {
     }
 
     @Override
-    public void setOwner(final Person owner) {
-        this.owner = owner;
-    }
-
-    @Override
     public String toString() {
         return "Data = " + DateFormat.getDateInstance(DateFormat.LONG).format(this.getDate()) + "\nTitolo = "
                 + this.getTitle() + " Luogo = " + this.getLocation() + "\nDescrizione = " + this.getDescription()
-                + "\nOra d'inizio = " + this.getStartTime() + " Ora di fine  = " + this.getEndTime()
-                + "\nCoinquilino = " + this.getOwner();
+                + "\nOra d'inizio = " + this.getStartTime() + " Ora di fine  = " + this.getEndTime();
     }
 }

@@ -4,13 +4,11 @@ import java.text.DateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Optional;
-import java.util.Set;
 import java.util.List;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -27,8 +25,6 @@ import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
-import it.unibo.coinquify.roommates.model.Person;
-import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
@@ -46,21 +42,16 @@ import java.io.IOException;
  * GUI of Calendar.
  */
 public class CalendarGUI implements PaneGUI {
-    private static final int DELETE_POSITION = 8;
-    private static final int MODIFY_POSITION = 7;
-    private static final int FIELDS = 7;
+    private static final int DELETE_POSITION = 7;
+    private static final int MODIFY_POSITION = 6;
+    private static final int FIELDS = 6;
     private final JPanel panel;
     private CalendarController controller;
-    private final Set<RoomMate> roomMates;
 
     /**
      * Construct a new calendar GUI.
-     * 
-     * @param roomMates
-     *            of home
      */
-    public CalendarGUI(final Set<RoomMate> roomMates) {
-        this.roomMates = roomMates;
+    public CalendarGUI() {
         this.panel = new JPanel();
         try {
             this.controller = new CalendarControllerImpl();
@@ -166,13 +157,6 @@ public class CalendarGUI implements PaneGUI {
         }
         panelEvent.add(new JLabel("Luogo"));
         panelEvent.add(locationF);
-        final JComboBox<Object> ownerCb = new JComboBox<>(roomMates.toArray());
-        panelEvent.add(new JLabel("Coinquilino"));
-        if (event.isPresent()) {
-            panelEvent.add(new JLabel(event.get().getOwner().toString()));
-        } else {
-            panelEvent.add(ownerCb);
-        }
 
         addBtn.addActionListener(e -> {
             try {
@@ -181,12 +165,12 @@ public class CalendarGUI implements PaneGUI {
                             new EventImpl(picker.getDate(),
                                     new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
                                     new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(),
-                                    descritpionF.getText(), locationF.getText(), event.get().getOwner()));
+                                    descritpionF.getText(), locationF.getText()));
                 } else {
                     this.controller
                             .addEvent(new EventImpl(date, new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
                                     new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(),
-                                    descritpionF.getText(), locationF.getText(), (Person) ownerCb.getSelectedItem()));
+                                    descritpionF.getText(), locationF.getText()));
                 }
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti dell'evento!");
@@ -208,8 +192,8 @@ public class CalendarGUI implements PaneGUI {
         final JPanel eventPanel = new JPanel(new BorderLayout());
         eventFrame.add(eventPanel);
         eventFrame.setTitle("Eventi");
-        final String[] col = { "Data", "Titolo", "Luogo", "Descrizione", "Ora d'inizio", "Ora di fine", "Coinquilino",
-                "Modifica", "Elimina" };
+        final String[] col = { "Data", "Titolo", "Luogo", "Descrizione", "Ora d'inizio", "Ora di fine", "Modifica",
+                "Elimina" };
 
         // The 0 argument is number rows.
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0) {
@@ -230,7 +214,7 @@ public class CalendarGUI implements PaneGUI {
         for (final Event event : events) {
             final Object[] objs = { DateFormat.getDateInstance(DateFormat.SHORT).format(event.getDate()),
                     event.getTitle(), event.getLocation(), event.getDescription(), event.getStartTime().toString(),
-                    event.getEndTime().toString(), event.getOwner(), "modifica", "elimina" };
+                    event.getEndTime().toString(), "modifica", "elimina" };
 
             final Action modify = new AbstractAction() {
                 /**

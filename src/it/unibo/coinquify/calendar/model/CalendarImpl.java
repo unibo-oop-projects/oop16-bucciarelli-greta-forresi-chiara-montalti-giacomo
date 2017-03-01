@@ -3,11 +3,8 @@ package it.unibo.coinquify.calendar.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import it.unibo.coinquify.roommates.model.RoomMate;
 
 /**
  * Implementation of calendar.
@@ -58,18 +55,6 @@ public class CalendarImpl implements Calendar {
     public void updateEvent(final Event event, final EventImpl eventImpl) {
         this.events.remove(event);
         this.events.add(eventImpl);
-    }
-
-    @Override
-    public void removeAllRoomMateEvents(final RoomMate roomMate) {
-        // iteretor for not have ConcurrentModificationException
-        final Iterator<Event> iter = this.events.iterator();
-        while (iter.hasNext()) {
-            final Event event = iter.next();
-            if (event.getOwner().equals(roomMate)) {
-                iter.remove(); // Removes the 'current' event
-            }
-        }
     }
 
 }

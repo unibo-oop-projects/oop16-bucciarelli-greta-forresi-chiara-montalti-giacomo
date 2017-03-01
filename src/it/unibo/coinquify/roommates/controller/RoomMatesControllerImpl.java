@@ -52,17 +52,20 @@ public class RoomMatesControllerImpl implements RoomMatesController {
                 || roomMate.getBirthDay().after(new Date())) {
             throw new IllegalArgumentException();
         }
-        /*for(RoomMate rm : this.home.getRoomMates()) {
-            if(rm.getPhoneNumber().equals(roomMate.getPhoneNumber())) {
-               // TODO throw new 
-            }
-        }*/
+        /*
+         * for(RoomMate rm : this.home.getRoomMates()) {
+         * if(rm.getPhoneNumber().equals(roomMate.getPhoneNumber())) { // TODO
+         * throw new } }
+         */
     }
 
     @Override
     public void update(final RoomMate roomMate, final RoomMate newRoomMate) throws IllegalArgumentException {
         this.controlFields(newRoomMate);
+        if (!roomMate.getName().equals(newRoomMate.getName())
+                || !roomMate.getSurname().equals(newRoomMate.getSurname())) {
+            this.home.refreshMansionsBtn(roomMate, newRoomMate);
+        }
         this.home.updateRoomMate(roomMate, newRoomMate);
     }
-
 }

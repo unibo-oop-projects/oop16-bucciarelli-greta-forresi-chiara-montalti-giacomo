@@ -2,6 +2,7 @@ package it.unibo.coinquify.mansionsmng.model;
 
 import java.time.DayOfWeek;
 
+import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Time;
 
 /**
@@ -47,4 +48,13 @@ public interface Mansion {
      *            to set.
      */
     void setEndTime(Time endTime);
+
+    /**
+     * Text of mansion button.
+     * 
+     * @param roomMate
+     *            of this mansion
+     * @return the string rapresentation
+     */
+    String getButtonText(RoomMate roomMate);
 }

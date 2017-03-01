@@ -56,7 +56,6 @@ public class HomeImpl implements Home {
         if (this.calendar == null) {
             throw new IllegalArgumentException();
         }
-        this.calendar.removeAllRoomMateEvents(roomMate);
         this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
         return this.roomMates.remove(roomMate);
     }
@@ -91,5 +90,10 @@ public class HomeImpl implements Home {
         roomMate.setFiscalCode(newRoomMate.getFiscalCode());
         roomMate.setRoom(newRoomMate.getRoom());
         roomMate.setPhoneNumber(newRoomMate.getPhoneNumber());
+    }
+
+    @Override
+    public void refreshMansionsBtn(final RoomMate roomMate, final RoomMate newRoomMate) {
+        this.mansionManagerGUI.refreshMansionsBtn(roomMate, newRoomMate);
     }
 }

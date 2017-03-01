@@ -73,4 +73,14 @@ public interface Home {
      *            new room mate
      */
     void updateRoomMate(RoomMate roomMate, RoomMate newRoomMate);
+
+    /**
+     * Refresh mansion's buttons of room mate.
+     * 
+     * @param roomMate
+     *            specifys
+     * @param newRoomMate
+     *            informations
+     */
+    void refreshMansionsBtn(RoomMate roomMate, RoomMate newRoomMate);
 }

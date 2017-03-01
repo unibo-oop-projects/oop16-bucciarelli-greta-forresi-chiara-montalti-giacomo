@@ -46,7 +46,7 @@ public class CalendarControllerImpl implements CalendarController {
     public void addEvent(final Event eventToAdd) throws IllegalArgumentException {
         controlFields(eventToAdd.getTitle(), eventToAdd.getStartTime(), eventToAdd.getEndTime(), eventToAdd.getDate());
         this.calendar.addEvent(new EventImpl(eventToAdd.getDate(), eventToAdd.getStartTime(), eventToAdd.getEndTime(),
-                eventToAdd.getTitle(), eventToAdd.getDescription(), eventToAdd.getLocation(), eventToAdd.getOwner()));
+                eventToAdd.getTitle(), eventToAdd.getDescription(), eventToAdd.getLocation()));
     }
 
     /**
@@ -97,8 +97,7 @@ public class CalendarControllerImpl implements CalendarController {
                 eventToControl.getDate());
         this.calendar.updateEvent(event,
                 new EventImpl(eventToControl.getDate(), eventToControl.getStartTime(), eventToControl.getEndTime(),
-                        eventToControl.getTitle(), eventToControl.getDescription(), eventToControl.getLocation(),
-                        event.getOwner()));
+                        eventToControl.getTitle(), eventToControl.getDescription(), eventToControl.getLocation()));
     }
 
     @Override

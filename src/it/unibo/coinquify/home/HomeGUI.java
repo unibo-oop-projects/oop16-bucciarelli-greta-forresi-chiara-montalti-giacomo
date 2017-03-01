@@ -50,7 +50,7 @@ public class HomeGUI extends JFrame {
         tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
 
         /* now i add a tabbed pane to home gui, with the calendar panel */
-        final CalendarGUI calendar = new CalendarGUI(this.home.getRoomMates());
+        final CalendarGUI calendar = new CalendarGUI();
         this.home.setCalendar(calendar.getController().getModel());
         tabbedPane.addTab("Calendario", calendar.getPanel());
         tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
