@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
+import it.unibo.coinquify.mansionsmng.controller.MansionMangerController;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 import it.unibo.coinquify.mansionsmng.model.MansionImpl;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
@@ -39,7 +40,7 @@ public class MansionManagerGUI implements PaneGUI {
     private final JPanel centralPanel;
     private final JPanel mainPanel;
     private final Set<RoomMate> roomMates;
-    private final MansionManagerControllerImpl controller;
+    private final MansionMangerController controller;
     private final Map<DayOfWeek, JPanel> panelDay;
 
     /**

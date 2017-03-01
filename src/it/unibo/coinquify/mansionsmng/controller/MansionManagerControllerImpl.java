@@ -8,7 +8,7 @@ import it.unibo.coinquify.roommates.model.RoomMate;
 /**
  * Mansion mng controller class.
  */
-public class MansionManagerControllerImpl {
+public class MansionManagerControllerImpl implements MansionMangerController {
 
     private final Set<RoomMate> roomMates;
 
@@ -22,17 +22,7 @@ public class MansionManagerControllerImpl {
         this.roomMates = roomMates;
     }
 
-    /**
-     * 
-     * @param mansion
-     *            to add
-     * @param roomMate
-     *            to do that
-     * @return mansion
-     * 
-     * @throws IllegalArgumentException
-     *             if the args are incorrected
-     */
+    @Override
     public Mansion addMansion(final Mansion mansion, final RoomMate roomMate) throws IllegalArgumentException {
         this.controlFields(mansion, roomMate);
         roomMate.addMansion(mansion);
@@ -66,13 +56,7 @@ public class MansionManagerControllerImpl {
         }
     }
 
-    /**
-     * 
-     * @param mansion
-     *            to delete
-     * @param rm
-     *            room mate of mansion
-     */
+    @Override
     public void deleteMansion(final Mansion mansion, final RoomMate rm) {
         rm.deleteMansion(mansion);
     }
