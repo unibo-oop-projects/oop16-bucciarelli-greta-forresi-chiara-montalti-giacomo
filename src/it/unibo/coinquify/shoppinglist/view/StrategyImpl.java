@@ -21,5 +21,6 @@ public class StrategyImpl implements Strategy {
     public void createPDF(File file) {
  // TODO: pdf
     }
+   
 
 }
