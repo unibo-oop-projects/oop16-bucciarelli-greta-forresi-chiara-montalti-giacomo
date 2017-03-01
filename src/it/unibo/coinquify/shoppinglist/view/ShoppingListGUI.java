@@ -5,7 +5,7 @@ import java.awt.Checkbox;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
-
+import java.io.File;
 //import java.awt.Window;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -23,8 +23,9 @@ public class ShoppingListGUI implements PaneGUI {
     private final JPanel panel;
     private final JPanel panelSouth;
     private final List<Checkbox> listaCheck;
-    private final List<Checkbox> listaCheckRemove;
     private ShoppingListController controller;
+    private File file;
+    private Strategy strategy;
 
     /* private final Set<RoomMate> roomMates; */
 
@@ -32,9 +33,9 @@ public class ShoppingListGUI implements PaneGUI {
 
         this.panel = new JPanel();
         this.panelSouth = new JPanel();
+        this.strategy= new StrategyImpl();
         this.listaCheck = new ArrayList<>();
-        this.listaCheckRemove = new ArrayList<>();
-
+        this.file = new File("res/stampashoppinglist.txt");
         this.panel.setLayout(new BorderLayout());
         this.panelSouth.setLayout(new FlowLayout());
         this.panel.add(BorderLayout.SOUTH, panelSouth);
@@ -43,16 +44,16 @@ public class ShoppingListGUI implements PaneGUI {
     }
 
     private void mainDisplay() {
-        JButton btRefresh = new JButton("Spesa Finita");
+        JButton btRefresh = new JButton("Refresh");
         JButton btAdd = new JButton("Aggiungi");
-        JButton btStampa = new JButton("Stampa Lista");
-        final JFrame frame = new JFrame();
+        JButton btStampa = new JButton("Salva Lista");
+        
 
         this.panelSouth.add(btAdd);
         this.panelSouth.add(btRefresh);
         this.panelSouth.add(btStampa);
-        
-        if(this.listaCheck.isEmpty()){
+
+        if (this.listaCheck.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
         }
         btAdd.addActionListener(e -> {
@@ -60,30 +61,18 @@ public class ShoppingListGUI implements PaneGUI {
         });
 
         btRefresh.addActionListener(e -> {
-
-            for (Checkbox c : listaCheck) {
-                if (c.getState()) {
-                    this.listaCheckRemove.add(c);
-                    // scrivi nel file ListaSpesaRimossa.txt -----> vedere che fare
-                    this.listaCheck.remove(c);
-                    this.panel.add(BorderLayout.CENTER, c);
-                    
-                }
-
-            }
-        });
-        
-        btStampa.addActionListener(e->{
-            //trasforma il txt in un pdf e te lo fa salvare sul pc dove vuoi
+            
+            this.strategy.refresh(listaCheck);
         });
 
-        frame.add(panel);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        btStampa.addActionListener(e -> {
+            this.strategy.createPDF(file);
+
+        });
     }
 
     private void displayAddItem() {
+      
         JPanel panelAdd = new JPanel();
         JButton btOk = new JButton("Ok");
         JTextField textItem = new JTextField(15);
@@ -97,8 +86,14 @@ public class ShoppingListGUI implements PaneGUI {
         panelAdd.add(BorderLayout.SOUTH, btOk);
 
         btOk.addActionListener(e -> {
+            
             this.listaCheck.add(new Checkbox(textItem.getText(), false));
-            // scrivi nel file ListaSpesa.txt
+            
+            
+            this.panel.repaint();
+            this.panel.validate();
+            frame.setVisible(false);
+            
 
         });
 
@@ -114,7 +109,7 @@ public class ShoppingListGUI implements PaneGUI {
 
         return this.panel;
     }
-    
+
     public void saveAll() throws IOException {
         this.controller.saveAll();
     }

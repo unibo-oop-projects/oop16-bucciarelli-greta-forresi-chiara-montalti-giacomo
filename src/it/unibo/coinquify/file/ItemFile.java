@@ -6,14 +6,20 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import it.unibo.coinquify.shoppinglist.model.Item;
 
-public class ItemFile {
+public class ItemFile implements Serializable {
     
-public ItemFile() {}
+/**
+     * 
+     */
+    private static final long serialVersionUID = 608479737266128134L;
+
+public ItemFile()  {}
     
 public static void writeItems(final List<Item> items) throws IOException {
     final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/shoppinglist.txt")));
