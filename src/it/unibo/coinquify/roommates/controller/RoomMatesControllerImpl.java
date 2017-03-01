@@ -6,7 +6,6 @@ import javax.naming.OperationNotSupportedException;
 
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.roommates.model.RoomMateImpl;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 
 /**
@@ -45,41 +44,28 @@ public class RoomMatesControllerImpl {
     /**
      * Try to add new room mate.
      * 
-     * @param name
-     *            of room mate
-     * @param surname
-     *            of room mate
-     * @param fiscalCode
-     *            of room mate
-     * @param room
-     *            of room mate
-     * @param phoneNumber
-     *            of room mate
-     * @param birthDay
-     *            of room mate
+     * @param newRoomMate
+     *            new room mate
      * @throws IllegalArgumentException
      *             if args aren't ok
-     * @return the added room mate
      */
-    public RoomMate add(final String name, final String surname, final String fiscalCode, final String room,
-            final String phoneNumber, final Date birthDay) throws IllegalArgumentException {
-        // TODO Auto-generated method stub
-        this.controlFields(name, surname, fiscalCode, room, phoneNumber, birthDay);
-        final RoomMate roomMate = new RoomMateImpl(name, surname, fiscalCode, room, phoneNumber, birthDay);
-        this.home.addRoomMate(roomMate);
-        return roomMate;
+    public void add(final RoomMate newRoomMate) throws IllegalArgumentException {
+        this.controlFields(newRoomMate);
+        this.home.addRoomMate(newRoomMate);
     }
 
-    private void controlFields(final String name, final String surname, final String fiscalCode, final String room,
-            final String phoneNumber, final Date birthDay) throws IllegalArgumentException {
-        if (name == null || surname == null || fiscalCode == null
-                || fiscalCode.length() != RoomMatesGUI.FISCALCODE_LENGTH
-                || room == null/* TODO || room not in home */
-                || phoneNumber == null /*
-                                        * || TODO phoneNumber.length() !=
-                                        * RoomMatesGUI.PHONENUMBER_LENGTH
-                                        */
-                || birthDay.after(new Date())) {
+    private void controlFields(final RoomMate roomMate) throws IllegalArgumentException {
+        if (roomMate.getName() == null || roomMate.getSurname() == null || roomMate.getFiscalCode() == null
+                || roomMate.getFiscalCode().length() != RoomMatesGUI.FISCALCODE_LENGTH
+                || roomMate.getRoom() == null/* TODO || room not in home */
+                || roomMate
+                        .getPhoneNumber() == null /*
+                                                   * || TODO
+                                                   * roomMate.getPhoneNumber().
+                                                   * length() != RoomMatesGUI.
+                                                   * PHONENUMBER_LENGTH
+                                                   */
+                || roomMate.getBirthDay().after(new Date())) {
             throw new IllegalArgumentException();
         }
     }
@@ -88,27 +74,14 @@ public class RoomMatesControllerImpl {
      * 
      * @param roomMate
      *            to update
-     * @param name
-     *            new of room mate
-     * @param surname
-     *            new of room mate
-     * @param fiscalCode
-     *            new of room mate
-     * @param room
-     *            new of room mate
-     * @param phoneNumber
-     *            new of room mate
-     * @param birthDay
-     *            new of room mate
+     * @param newRoomMate
+     *            with new fields uptated
      * @throws IllegalArgumentException
      *             if args aren't ok
      */
-    public RoomMate update(final RoomMate roomMate, final String name, final String surname, final String fiscalCode,
-            final String room, final String phoneNumber, final Date birthDay) throws IllegalArgumentException {
-        this.controlFields(name, surname, fiscalCode, room, phoneNumber, birthDay);
-        final RoomMate newRoomMate = new RoomMateImpl(name, surname, fiscalCode, room, phoneNumber, birthDay);
+    public void update(final RoomMate roomMate, final RoomMate newRoomMate) throws IllegalArgumentException {
+        this.controlFields(newRoomMate);
         this.home.updateRoomMate(roomMate, newRoomMate);
-        return newRoomMate;
     }
 
 }

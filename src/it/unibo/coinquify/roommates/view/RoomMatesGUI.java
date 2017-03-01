@@ -27,6 +27,7 @@ import org.jdesktop.swingx.JXDatePicker;
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.roommates.model.RoomMateImpl;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.PaneGUI;
 
@@ -78,11 +79,10 @@ public class RoomMatesGUI implements PaneGUI {
         this.displayTable();
         final JButton addBtn = new JButton("Aggiungi un nuovo coinquilino");
         this.panel.add(addBtn, BorderLayout.SOUTH);
-        addBtn.addActionListener(e -> this.addRoomMateFrame(Optional.empty(), Optional.empty()));
+        addBtn.addActionListener(e -> this.addRoomMateFrame(Optional.empty()));
     }
 
-    private void addRoomMateFrame(final Optional<RoomMate> roomMate, final Optional<Integer> modelRow) {
-        // TODO Auto-generated method stub
+    private void addRoomMateFrame(final Optional<RoomMate> roomMate) {
         final JFrame addRoomMateFrame = new JFrame();
         final JPanel addRoomMatePanel = new JPanel();
         addRoomMatePanel.setLayout(new GridLayout(FIELDS + 1, 2, 0, 0));
@@ -138,12 +138,16 @@ public class RoomMatesGUI implements PaneGUI {
         addBtn.addActionListener(e -> {
             try {
                 if (roomMate.isPresent()) {
-                    this.addRoomMateRow(this.controller.update(roomMate.get(), nameF.getText(), surnameF.getText(), fiscalCodeF.getText(),
-                            roomF.getText(), phoneNumberF.getText(), picker.getDate()));
-                    this.table.remove(modelRow.get());
-                } else { 
-                    this.addRoomMateRow(this.controller.add(nameF.getText(), surnameF.getText(), fiscalCodeF.getText(),
-                            roomF.getText(), phoneNumberF.getText(), picker.getDate()));
+                    this.controller.update(roomMate.get(), new RoomMateImpl(nameF.getText(), surnameF.getText(),
+                            fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate()));
+                    this.refresh();
+                } else {
+                    final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
+                            fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
+                    this.controller.add(newRoomMate);
+                    //add to list
+                    this.roomMates.add(this.roomMates.size(), newRoomMate);
+                    this.addRoomMateRow(newRoomMate);
                 }
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
@@ -157,13 +161,28 @@ public class RoomMatesGUI implements PaneGUI {
 
     }
 
-    private void displayTable() {
-        for (final RoomMate rm : this.roomMates) {
-            addRoomMateRow(rm);
+    private void refresh() {
+        // Remove all table rows
+        for (int i = this.tableModel.getRowCount() - 1; i >= 0; i--) {
+            this.tableModel.removeRow(i);
         }
+        addAllRoomMatesToTable();
+    }
+
+    private void displayTable() {
+        addAllRoomMatesToTable();
         this.panel.add(table, BorderLayout.CENTER);
         // for columns name view
         this.panel.add(table.getTableHeader(), BorderLayout.NORTH);
+    }
+
+    /**
+     * 
+     */
+    private void addAllRoomMatesToTable() {
+        for (int i = 0; i < this.roomMates.size(); i++) {
+            addRoomMateRow(this.roomMates.get(i));
+        }
     }
 
     /**
@@ -182,7 +201,8 @@ public class RoomMatesGUI implements PaneGUI {
             private static final long serialVersionUID = 1L;
 
             public void actionPerformed(final ActionEvent e) {
-                addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))), Optional.of(Integer.valueOf(e.getActionCommand())));
+                System.out.println(roomMates);
+                addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))));
             }
         };
 
@@ -206,6 +226,7 @@ public class RoomMatesGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
                 }
                 JTable table = (JTable) e.getSource();
+                roomMates.remove(modelRow);
                 ((DefaultTableModel) table.getModel()).removeRow(modelRow);
             }
         };

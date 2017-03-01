@@ -88,5 +88,11 @@ public class HomeImpl implements Home {
     @Override
     public void updateRoomMate(final RoomMate roomMate, final RoomMate newRoomMate) {
         //TODO change with setters roomMate fields
+        roomMate.setName(newRoomMate.getName());
+        roomMate.setSurname(newRoomMate.getSurname());
+        roomMate.setBirthDay(newRoomMate.getBirthDay());
+        roomMate.setFiscalCode(newRoomMate.getFiscalCode());
+        roomMate.setRoom(newRoomMate.getRoom());
+        roomMate.setPhoneNumber(newRoomMate.getPhoneNumber());
     }
 }

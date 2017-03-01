@@ -16,14 +16,14 @@ public class RoomMateImpl implements RoomMate, Serializable {
      * 
      */
     private static final long serialVersionUID = 2646727699299292304L;
-    private final String name;
-    private final String surname;
-    private final String fiscalCode;
+    private String name;
+    private String surname;
+    private String fiscalCode;
     // TODO it could be a room class
-    private final String room;
-    private final Date birthDay;
+    private String room;
+    private Date birthDay;
     private final List<Mansion> mansions;
-    private final String phoneNumber;
+    private String phoneNumber;
 
     /**
      * 
@@ -121,5 +121,35 @@ public class RoomMateImpl implements RoomMate, Serializable {
         return this.getName().hashCode() + this.getSurname().hashCode() + this.getFiscalCode().hashCode()
                 + this.getPhoneNumber().hashCode() + this.getRoom().hashCode() + this.getBirthDay().hashCode()
                 + this.getMansions().hashCode() + 1;
+    }
+
+    @Override
+    public void setName(final String name) {
+        this.name = name;
+    }
+
+    @Override
+    public void setFiscalCode(final String fiscalCode) {
+        this.fiscalCode = fiscalCode;
+    }
+
+    @Override
+    public void setSurname(final String surname) {
+        this.surname = surname;
+    }
+
+    @Override
+    public void setPhoneNumber(final String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    @Override
+    public void setRoom(final String room) {
+        this.room = room;
+    }
+
+    @Override
+    public void setBirthDay(final Date birthDay) {
+        this.birthDay = birthDay;
     }
 }
