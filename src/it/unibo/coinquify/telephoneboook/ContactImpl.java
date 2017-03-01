@@ -15,11 +15,10 @@ public class ContactImpl implements Contact{
 
     public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
             String address, String email, String homePhoneNumber, String workPhoneNumber) {
-        super();
         this.name = name;
         this.surname = surname;
-        this.fiscalCode = fiscalCode;
-        this.phoneNumber = phoneNumber;
+        this.fiscalCode = fiscalCode;           //TODO Controllare le cifre
+        this.phoneNumber = phoneNumber;         //TODO Controllare non ci siano lettere
         this.birthday = birthday;
         this.address = address;
         this.email = email;

@@ -8,13 +8,6 @@ public class TelephoneBookImpl implements TelephoneBook{
 
     private List<Contact> database;
 
-    public enum CONTACT_LIST {
-        ALL,
-        UTILS,
-        DUPLICATES,
-        ROOMMATES
-    }
-
     public TelephoneBookImpl() {
         // TODO Auto-generated constructor stub
         this.database = new ArrayList<Contact>();
@@ -22,12 +15,18 @@ public class TelephoneBookImpl implements TelephoneBook{
     @Override
     public void addContact(Contact contact) {
         this.database.add(contact);
+        System.out.println(this.database);
         
     }
 
     @Override
     public List<Contact> getContacts() {
         return Collections.unmodifiableList(this.database);
+    }
+    @Override
+    public List<Contact> searchContacts() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }

@@ -16,6 +16,8 @@ public interface TelephoneBook {
      * @return list of all Contacts
      */
     List<Contact> getContacts();
+    
+    List<Contact> searchContacts();
 
-    //TODO metodo per esportare in CSV
+    //TODO metodo per esportare in CSV, + Da aggiungere nell'uml oppure solo le cose più importanti?
 }
