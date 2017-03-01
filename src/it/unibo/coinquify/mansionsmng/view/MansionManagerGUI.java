@@ -12,14 +12,16 @@ import java.util.Map;
 import java.util.Set;
 
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
+import it.unibo.coinquify.mansionsmng.model.MansionImpl;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.TimeImpl;
+import lu.tudor.santec.jtimechooser.JTimeChooser;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -77,12 +79,14 @@ public class MansionManagerGUI implements PaneGUI {
         addMansionPanel.add(dayCb);
 
         addMansionPanel.add(new JLabel("Ora inizio"));
-        final JTextField startTimeF = new JTextField("Ore:Minuti");
-        addMansionPanel.add(startTimeF);
+        final JTimeChooser startTimeC = new JTimeChooser();
+        startTimeC.setShowSeconds(false);
+        addMansionPanel.add(startTimeC);
 
         addMansionPanel.add(new JLabel("Ora fine"));
-        final JTextField endTimeF = new JTextField("Ore:Minuti");
-        addMansionPanel.add(endTimeF);
+        final JTimeChooser endTimeC = new JTimeChooser();
+        endTimeC.setShowSeconds(false);
+        addMansionPanel.add(endTimeC);
 
         addMansionPanel.add(new JLabel("Attività"));
         final JComboBox<Object> activityCb = new JComboBox<>(MansionType.values());
@@ -96,8 +100,12 @@ public class MansionManagerGUI implements PaneGUI {
         saveBtn.addActionListener(e -> {
             try {
                 this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
-                        this.controller.addMansion((DayOfWeek) DayOfWeek.values()[dayCb.getSelectedIndex()],
-                                startTimeF.getText(), endTimeF.getText(), (MansionType) activityCb.getSelectedItem(),
+
+                        this.controller.addMansion(
+                                new MansionImpl((MansionType) activityCb.getSelectedItem(),
+                                        new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
+                                        new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()),
+                                        DayOfWeek.values()[dayCb.getSelectedIndex()]),
                                 (RoomMate) roomMateCb.getSelectedItem()));
                 // TODO check update
                 this.centralPanel.repaint();
