@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.model.RoomMate;
@@ -20,7 +19,6 @@ import it.unibo.coinquify.utils.Pair;
  */
 public class HomeImpl implements Home {
     private final Set<RoomMate> roomMates;
-    private Calendar calendar;
     private MansionManagerGUI mansionManagerGUI;
 
     /**
@@ -35,7 +33,6 @@ public class HomeImpl implements Home {
      */
     public HomeImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         this.roomMates = new HashSet<>();
-        this.calendar = null;
         if (!RoomMatesFile.readRoomMates().isEmpty()) {
             this.roomMates.addAll(RoomMatesFile.readRoomMates());
         }
@@ -52,10 +49,7 @@ public class HomeImpl implements Home {
     }
 
     @Override
-    public boolean deleteRoomMate(final RoomMate roomMate) throws IllegalArgumentException {
-        if (this.calendar == null) {
-            throw new IllegalArgumentException();
-        }
+    public boolean deleteRoomMate(final RoomMate roomMate) {
         this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
         return this.roomMates.remove(roomMate);
     }
@@ -69,11 +63,6 @@ public class HomeImpl implements Home {
     public Map<RoomMate, Set<Pair<RoomMate, Double>>> getBalance() {
         // TODO Auto-generated method stub
         return null;
-    }
-
-    @Override
-    public void setCalendar(final Calendar calendar) {
-        this.calendar = calendar;
     }
 
     @Override

@@ -41,8 +41,8 @@ public interface Calendar {
      * 
      * @param event
      *            to update
-     * @param eventImpl
-     *            new event
+     * @param eventChanged
+     *            new event informations
      */
-    void updateEvent(Event event, EventImpl eventImpl);
+    void updateEvent(Event event, Event eventChanged);
 }

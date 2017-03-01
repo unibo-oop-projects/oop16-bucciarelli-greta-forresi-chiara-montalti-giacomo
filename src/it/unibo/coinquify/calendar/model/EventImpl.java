@@ -14,7 +14,8 @@ public class EventImpl implements Event, Serializable {
      * 
      */
     private static final long serialVersionUID = 930145402358710471L;
-    private Date date;
+    private Date startDate;
+    private Date endDate;
     private Time startTime;
     private Time endTime;
     private String title;
@@ -24,7 +25,9 @@ public class EventImpl implements Event, Serializable {
     /**
      * Constructor of event.
      * 
-     * @param date
+     * @param startDate
+     *            of event
+     * @param endDate
      *            of event
      * @param startTime
      *            of event
@@ -37,9 +40,10 @@ public class EventImpl implements Event, Serializable {
      * @param location
      *            of event
      */
-    public EventImpl(final Date date, final Time startTime, final Time endTime, final String title,
-            final String description, final String location) {
-        this.date = date;
+    public EventImpl(final Date startDate, final Date endDate, final Time startTime, final Time endTime,
+            final String title, final String description, final String location) {
+        this.startDate = startDate;
+        this.endDate = endDate;
         this.endTime = endTime;
         this.startTime = startTime;
         this.title = title;
@@ -48,8 +52,13 @@ public class EventImpl implements Event, Serializable {
     }
 
     @Override
-    public Date getDate() {
-        return this.date;
+    public Date getStartDate() {
+        return this.startDate;
+    }
+
+    @Override
+    public Date getEndDate() {
+        return this.endDate;
     }
 
     @Override
@@ -78,8 +87,13 @@ public class EventImpl implements Event, Serializable {
     }
 
     @Override
-    public void setDate(final Date date) {
-        this.date = date;
+    public void setStartDate(final Date startDate) {
+        this.startDate = startDate;
+    }
+
+    @Override
+    public void setEndDate(final Date endDate) {
+        this.endDate = endDate;
     }
 
     @Override
@@ -109,7 +123,8 @@ public class EventImpl implements Event, Serializable {
 
     @Override
     public String toString() {
-        return "Data = " + DateFormat.getDateInstance(DateFormat.LONG).format(this.getDate()) + "\nTitolo = "
+        return "Data inzio = " + DateFormat.getDateInstance(DateFormat.LONG).format(this.getStartDate())
+                + "Data fine = " + DateFormat.getDateInstance(DateFormat.LONG).format(this.getEndDate()) + "\nTitolo = "
                 + this.getTitle() + " Luogo = " + this.getLocation() + "\nDescrizione = " + this.getDescription()
                 + "\nOra d'inizio = " + this.getStartTime() + " Ora di fine  = " + this.getEndTime();
     }

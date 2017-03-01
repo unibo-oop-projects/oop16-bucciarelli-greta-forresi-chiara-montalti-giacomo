@@ -3,10 +3,11 @@ package it.unibo.coinquify.calendar.model;
 import java.util.Comparator;
 
 class EventComparator implements Comparator<Event> {
-
+//TODO
     @Override
     public int compare(final Event o1, final Event o2) {
-        // return 1 if rhs should be before lhs
+        return 0;
+/*// return 1 if rhs should be before lhs
         // return -1 if lhs should be before rhs
         // return 0 otherwise
         if (o1.getDate().before(o2.getDate())) {
@@ -27,7 +28,7 @@ class EventComparator implements Comparator<Event> {
         if (o1.getEndTime().after(o2.getEndTime())) {
             return 1;
         }
-        return 0;
+        return 0;*/
     }
 
 }

@@ -41,8 +41,9 @@ public class CalendarImpl implements Calendar {
     }
 
     @Override
+    //TODO rivedere
     public List<Event> getEventsForADay(final Date day) {
-        return this.events.stream().filter(d -> d.getDate().equals(day)).sorted(new EventComparator())
+        return this.events.stream().filter(d -> d.getStartDate().equals(day)).sorted(new EventComparator())
                 .collect(Collectors.toList());
     }
 
@@ -52,7 +53,7 @@ public class CalendarImpl implements Calendar {
     }
 
     @Override
-    public void updateEvent(final Event event, final EventImpl eventImpl) {
+    public void updateEvent(final Event event, final Event eventImpl) {
         this.events.remove(event);
         this.events.add(eventImpl);
     }
