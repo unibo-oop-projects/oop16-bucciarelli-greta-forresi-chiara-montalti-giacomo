@@ -15,7 +15,6 @@ import it.unibo.coinquify.calendar.model.CalendarImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.file.EventFile;
-import it.unibo.coinquify.roommates.model.Person;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
 import it.unibo.coinquify.utils.TimeUtil;
@@ -45,12 +44,12 @@ public class CalendarControllerImpl implements CalendarController {
     }
 
     @Override
-    public void addEvent(final Date date, final String title, final String description, final String location,
-            final String startTime, final String endTime, final Person owner) throws IllegalArgumentException {
-        final Time startTimeT = TimeUtil.createTime(startTime);
-        final Time endTimeT = TimeUtil.createTime(endTime);
-        controlFields(title, startTimeT, endTimeT, date);
-        this.calendar.addEvent(new EventImpl(date, startTimeT, endTimeT, title, description, location, owner));
+    public void addEvent(final EventToControl eventToControl) throws IllegalArgumentException {
+        final Time startTimeT = TimeUtil.createTime(eventToControl.getStartTime());
+        final Time endTimeT = TimeUtil.createTime(eventToControl.getEndTime());
+        controlFields(eventToControl.getTitle(), startTimeT, endTimeT, eventToControl.getDate());
+        this.calendar.addEvent(new EventImpl(eventToControl.getDate(), startTimeT, endTimeT, eventToControl.getTitle(),
+                eventToControl.getDescription(), eventToControl.getLocation(), eventToControl.getOwner()));
     }
 
     /**
@@ -67,20 +66,14 @@ public class CalendarControllerImpl implements CalendarController {
 
         if ((!dateFormat.format(date).equals(dateFormat.format(d)) && date.before(d)) || title == null
                 || startTime == null || endTime == null
-                || (dateFormat.format(date).equals(dateFormat.format(d)) && startTime.before(new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),
-                        calendar.get(java.util.Calendar.MINUTE))))
+                || (dateFormat.format(date).equals(dateFormat.format(d))
+                        && startTime.before(new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),
+                                calendar.get(java.util.Calendar.MINUTE))))
                 || !startTime.before(endTime)) {
             throw new IllegalArgumentException();
         }
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * it.unibo.coinquify.calendar.controller.CalendarController#getEvents(java.
-     * util.Optional)
-     */
     @Override
     public List<Event> getEvents(final Optional<Date> date) {
         if (date.isPresent()) {
@@ -89,46 +82,26 @@ public class CalendarControllerImpl implements CalendarController {
         return this.calendar.getEvents();
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see it.unibo.coinquify.calendar.controller.CalendarController#saveAll()
-     */
     @Override
     public void saveAll() throws IOException {
-        //TODO rivedi
+        // TODO rivedi
         EventFile.writeEvents(this.calendar.getEvents());
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * it.unibo.coinquify.calendar.controller.CalendarController#remove(it.unibo
-     * .coinquify.calendar.model.Event)
-     */
     @Override
     public void remove(final Event e) {
         this.calendar.remove(e);
     }
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see
-     * it.unibo.coinquify.calendar.controller.CalendarController#update(it.unibo
-     * .coinquify.calendar.model.Event, java.util.Date, java.lang.String,
-     * java.lang.String, java.lang.String, java.lang.String, java.lang.String)
-     */
     @Override
-    public void update(final Event event, final Date date, final String title, final String description,
-            final String location, final String startTime, final String endTime) throws IllegalArgumentException {
+    public void update(final Event event, final EventToControl eventToControl) throws IllegalArgumentException {
         // TODO i may update only some args.
-        final Time startTimeT = TimeUtil.createTime(startTime);
-        final Time endTimeT = TimeUtil.createTime(endTime);
-        controlFields(title, startTimeT, endTimeT, date);
+        final Time startTimeT = TimeUtil.createTime(eventToControl.getStartTime());
+        final Time endTimeT = TimeUtil.createTime(eventToControl.getEndTime());
+        controlFields(eventToControl.getTitle(), startTimeT, endTimeT, eventToControl.getDate());
         this.calendar.updateEvent(event,
-                new EventImpl(date, startTimeT, endTimeT, title, description, location, event.getOwner()));
+                new EventImpl(eventToControl.getDate(), startTimeT, endTimeT, eventToControl.getTitle(),
+                        eventToControl.getDescription(), eventToControl.getLocation(), event.getOwner()));
     }
 
     @Override

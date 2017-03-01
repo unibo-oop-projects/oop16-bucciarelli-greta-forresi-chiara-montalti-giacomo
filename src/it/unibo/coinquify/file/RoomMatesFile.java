@@ -45,8 +45,7 @@ public final class RoomMatesFile {
      * @throws ClassNotFoundException
      *             if the class isn't found
      */
-    public static Set<RoomMate> readRoomMates()
-            throws FileNotFoundException, IOException, ClassNotFoundException {
+    public static Set<RoomMate> readRoomMates() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<RoomMate> roomMates = new HashSet<>();
 
         final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));

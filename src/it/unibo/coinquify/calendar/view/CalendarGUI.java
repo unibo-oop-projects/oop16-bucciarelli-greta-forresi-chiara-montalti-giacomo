@@ -24,6 +24,7 @@ import org.jdesktop.swingx.JXDatePicker;
 
 import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
+import it.unibo.coinquify.calendar.controller.EventToControl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.home.HomeGUI;
 import it.unibo.coinquify.roommates.model.Person;
@@ -161,11 +162,14 @@ public class CalendarGUI implements PaneGUI {
         addBtn.addActionListener(e -> {
             try {
                 if (event.isPresent()) {
-                    this.controller.update(event.get(), picker.getDate(), titleF.getText(), descritpionF.getText(),
-                            locationF.getText(), startTimeF.getText(), endTimeF.getText());
+                    this.controller.update(event.get(),
+                            new EventToControl(picker.getDate(), titleF.getText(), descritpionF.getText(),
+                                    locationF.getText(), startTimeF.getText(), endTimeF.getText(),
+                                    event.get().getOwner()));
                 } else {
-                    this.controller.addEvent(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
-                            startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem());
+                    this.controller.addEvent(
+                            new EventToControl(date, titleF.getText(), descritpionF.getText(), locationF.getText(),
+                                    startTimeF.getText(), endTimeF.getText(), (Person) ownerCb.getSelectedItem()));
                 }
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti dell'evento!");
