@@ -50,7 +50,7 @@ public class ShoppingListControllerImpl implements ShoppingListController{
 
     @Override
     public void update(Item item, String itemString, String quantity) throws IllegalArgumentException {
-        //TODO: finire qui - update
+        controlFields(itemString, quantity);
         this.shoppingList.updateItem(item, new ItemImpl(itemString, quantity));
     }
 }

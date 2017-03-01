@@ -2,18 +2,19 @@ package it.unibo.coinquify.shoppinglist.view;
 
 import java.awt.Checkbox;
 import java.io.File;
-import java.util.List;
+import java.util.Map;
 
 public class StrategyImpl implements Strategy {
 
+    
     public StrategyImpl() {
 
     }
 
-    public List<Checkbox> refresh(List<Checkbox> lCheck) {
+    public Map<Checkbox, Integer> refresh(Map<Checkbox, Integer> lCheck) {
         
-       
-        for (Checkbox c : lCheck) {
+    
+        for (Checkbox c : lCheck.keySet()) {
             if (c.getState()) {
                 lCheck.remove(c);
             }

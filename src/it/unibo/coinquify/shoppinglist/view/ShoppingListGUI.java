@@ -6,10 +6,9 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 import java.io.File;
-//import java.awt.Window;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -24,12 +23,15 @@ public class ShoppingListGUI implements PaneGUI {
     private final JPanel panel;
     private final JPanel mainPanel;
     private final JPanel panelSouth;
-    private final List<Checkbox> listaCheck;
+  //  private final List<Checkbox> listaCheck;  
+  //  private List<Integer> listaQuantity;
+    
+    private Map<Checkbox, Integer> listaSpesa;
     private ShoppingListController controller;
     private File file;
     private Strategy strategy;
-    private List<Integer> listaQuantity;
-    private int i = 0;
+  
+   // private int i = 0;
 
     public ShoppingListGUI() {
 
@@ -37,8 +39,9 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.strategy = new StrategyImpl();
-        this.listaQuantity = new ArrayList<>();
-        this.listaCheck = new ArrayList<>();
+       // this.listaQuantity = new ArrayList<>();
+      //  this.listaCheck = new ArrayList<>();
+        this.listaSpesa= new HashMap<>();
         this.file = new File("res/stampashoppinglist.txt");
         this.panel.setLayout(new GridLayout(NUMELEM, 2));
         this.panelSouth.setLayout(new FlowLayout());
@@ -66,16 +69,16 @@ public class ShoppingListGUI implements PaneGUI {
         btRefresh.addActionListener(e -> {
 
             this.panel.removeAll();
-            this.strategy.refresh(listaCheck);
-            if (this.listaCheck.isEmpty()) {
+            this.strategy.refresh(listaSpesa);
+            if (this.listaSpesa.isEmpty()) {
                 this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
             }
-            for (Checkbox c : listaCheck) {
+            for (Checkbox c : listaSpesa.keySet()) {
                 this.panel.add(c);
-                this.panel.add(new Label(String.valueOf(listaQuantity.get(i))));
-                i++;
+                this.panel.add(new Label(String.valueOf(listaSpesa.get(c))));
+               // i++;
             }
-            i = 0;
+            //i = 0;
 
             this.panel.repaint();
             this.panel.validate();
@@ -103,8 +106,7 @@ public class ShoppingListGUI implements PaneGUI {
 
         btOk.addActionListener(e -> {
 
-            this.listaCheck.add(new Checkbox(textItem.getText(), false));
-            this.listaQuantity.add(Integer.parseInt(textQuantity.getText()));
+            this.listaSpesa.put(new Checkbox(textItem.getText(), false),Integer.parseInt(textQuantity.getText()));
 
             frame.dispose();
 
