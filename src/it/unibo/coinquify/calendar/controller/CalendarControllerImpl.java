@@ -98,7 +98,7 @@ public class CalendarControllerImpl implements CalendarController {
     }
 
     @Override
-    public Calendar getModel() {
-        return this.calendar;
+    public void deleteOldEvents() {
+        // TODO Auto-generated method stub
     }
 }

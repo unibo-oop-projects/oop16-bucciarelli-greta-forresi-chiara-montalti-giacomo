@@ -5,7 +5,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.calendar.model.Event;
 
 /**
@@ -59,9 +58,8 @@ public interface CalendarController {
     void update(Event event, Event eventToControl) throws IllegalArgumentException;
 
     /**
-     * 
-     * @return calendar model
+     * Deletes old events definively.
      */
-    Calendar getModel();
+    void deleteOldEvents();
 
 }

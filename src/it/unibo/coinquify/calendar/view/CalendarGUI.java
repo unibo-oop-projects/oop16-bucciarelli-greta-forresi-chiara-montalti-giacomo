@@ -58,7 +58,7 @@ public class CalendarGUI implements PaneGUI {
             return;
         }
 
-        this.panel.setLayout(new GridLayout(2, 2, 0, 0));
+        this.panel.setLayout(new GridLayout(3, 2, 0, 0));
         mainDisplay();
     }
 
@@ -66,12 +66,6 @@ public class CalendarGUI implements PaneGUI {
      * main display.
      */
     private void mainDisplay() {
-        /*
-         * final JXDatePicker picker = new JXDatePicker();
-         * picker.getEditor().setText("\n");
-         * picker.setDate(Calendar.getInstance().getTime());
-         * this.panel.add(picker);
-         */
         final JButton addEvent = new JButton("Aggiungi un nuovo evento");
         addEvent.addActionListener(e -> {
             try {
@@ -81,14 +75,24 @@ public class CalendarGUI implements PaneGUI {
             }
         });
         this.panel.add(addEvent);
-        // TODO final JButton viewTodayEvent = new JButton("Visualizza gli
-        // eventi di questo giorno");
-        // viewTodayEvent.addActionListener(e ->
-        // this.displayEvents(Optional.of(picker.getDate())));
-        // this.panel.add(viewTodayEvent);
+
         final JButton viewAllEvent = new JButton("Visualizza tutti gli eventi");
         viewAllEvent.addActionListener(e -> this.displayEvents(Optional.empty()));
         this.panel.add(viewAllEvent);
+
+        final JXDatePicker picker = new JXDatePicker();
+        picker.getEditor().setText("\n");
+        picker.setDate(Calendar.getInstance().getTime());
+        this.panel.add(picker);
+
+        final JButton viewTodayEvent = new JButton("Visualizza gli eventi che iniziano questo giorno");
+        viewTodayEvent.addActionListener(e -> this.displayEvents(Optional.of(picker.getDate())));
+        this.panel.add(viewTodayEvent);
+
+        final JButton deleteOldEvents = new JButton("Elimina eventi passati");
+        viewTodayEvent.addActionListener(e -> this.controller.deleteOldEvents());
+        this.panel.add(deleteOldEvents);
+
     }
 
     private void displayAddEventFrame(final Optional<Event> event)
@@ -285,13 +289,4 @@ public class CalendarGUI implements PaneGUI {
     public void saveAll() throws IOException {
         this.controller.saveAll();
     }
-
-    /**
-     * 
-     * @return the calendar controller
-     */
-    public CalendarController getController() {
-        return this.controller;
-    }
-
 }
