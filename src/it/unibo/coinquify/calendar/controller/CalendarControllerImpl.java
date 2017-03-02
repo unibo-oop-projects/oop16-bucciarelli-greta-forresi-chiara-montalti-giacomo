@@ -75,7 +75,7 @@ public class CalendarControllerImpl implements CalendarController {
     @Override
     public List<Event> getEvents(final Optional<Date> date) {
         if (date.isPresent()) {
-            return this.calendar.getEventsForADay(date.get());
+            return this.calendar.getEventsStartingInADay(date.get());
         }
         return this.calendar.getEvents();
     }

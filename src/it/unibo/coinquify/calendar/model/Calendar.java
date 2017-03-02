@@ -23,11 +23,11 @@ public interface Calendar {
 
     /**
      * 
-     * @param day
+     * @param startDate
      *            to see events
-     * @return list of events for this day
+     * @return list of events starting this day
      */
-    List<Event> getEventsForADay(Date day);
+    List<Event> getEventsStartingInADay(Date startDate);
 
     /**
      * Remove an event.

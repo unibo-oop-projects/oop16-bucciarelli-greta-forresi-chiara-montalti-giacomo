@@ -6,7 +6,7 @@ import java.io.Serializable;
  * Time class.
  */
 public class TimeImpl implements Time, Serializable {
-   // private static final int MIDNIGHT = 24;
+    // private static final int MIDNIGHT = 24;
     /**
      * 
      */
@@ -54,14 +54,12 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public boolean before(final Time time) {
-        /*
-         * int timeH = time.getHour(); if (time.getHour() == 0) { timeH =
-         * MIDNIGHT; } int thisH = this.hour; if (thisH == 0) { thisH =
-         * MIDNIGHT; } // TODO 00:00 is after 00:01 if (thisH == MIDNIGHT &&
-         * timeH == MIDNIGHT && this.getMinutes() == 0) { return false; } return
-         * thisH < timeH || (this.getHour() == time.getHour() &&
-         * this.getMinutes() < time.getMinutes());
-         */
+        // 00:01 is before 00:00
+        if (time.getHour() == 0 && time.getMinutes() == 0 && this.getHour() == time.getHour()
+                && this.getMinutes() > time.getMinutes()) {
+            return true;
+        }
+
         return this.getHour() < time.getHour()
                 || (this.getHour() == time.getHour() && this.getMinutes() < time.getMinutes());
 
@@ -69,17 +67,13 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public boolean after(final Time time) {
-        /*
-         * int timeH = time.getHour(); if (time.getHour() == 0) { timeH =
-         * MIDNIGHT; } int thisH = this.hour; if (thisH == 0) { thisH =
-         * MIDNIGHT; }
-         */
-        // TODO 00:00 is after 00:01
-        /*
-         * return (thisH == MIDNIGHT && timeH == MIDNIGHT && this.getMinutes()
-         * == 0) || (thisH > timeH) || (this.getHour() == time.getHour() &&
-         * this.getMinutes() > time.getMinutes());
-         */
+        // 00:00 is after 00:01
+        if (this.getHour() == 0 && this.getMinutes() == 0 
+                && this.getHour() == time.getHour()
+                && time.getMinutes() > this.getMinutes()) {
+            return true;
+        }
+
         return (this.getHour() > time.getHour()
                 || (this.getHour() == time.getHour() && this.getMinutes() > time.getMinutes()));
     }

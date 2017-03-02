@@ -41,9 +41,8 @@ public class CalendarImpl implements Calendar {
     }
 
     @Override
-    //TODO rivedere
-    public List<Event> getEventsForADay(final Date day) {
-        return this.events.stream().filter(d -> d.getStartDate().equals(day)).sorted(new EventComparator())
+    public List<Event> getEventsStartingInADay(final Date startDate) {
+        return this.events.stream().filter(d -> d.getStartDate().equals(startDate)).sorted(new EventComparator())
                 .collect(Collectors.toList());
     }
 
