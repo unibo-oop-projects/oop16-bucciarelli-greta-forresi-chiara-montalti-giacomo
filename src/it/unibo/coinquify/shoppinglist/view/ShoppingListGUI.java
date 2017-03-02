@@ -6,7 +6,6 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -88,12 +87,12 @@ public class ShoppingListGUI implements PaneGUI {
         btStampa.addActionListener(e -> {
             try {
                 this.strategy.createPDF(file);
-            } catch (DocumentException | FileNotFoundException e1) {
+            } catch (DocumentException e1) {
                 // TODO Auto-generated catch block
-                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF1");
+                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - DocumentException");
             }catch ( IOException e2){
                 // TODO Auto-generated catch block
-                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF");
+                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - IOException");
             }
 
         });
@@ -115,11 +114,15 @@ public class ShoppingListGUI implements PaneGUI {
 
         if (item.isPresent()) {
             textItem.setText(item.get().getItem());
-        }
-
-        if (item.isPresent()) {
             textQuantity.setText(item.get().getQuantity());
         }
+//        }else{
+//            final JLabel textProdLabel = new JLabel("Prodotto " + textItem.getText());
+//            final JLabel textQuantityLabel = new JLabel("Quantità " + textQuantity.getText());
+//            panel.add(textProdLabel);
+//         //   panel.add(textQuantityLabel);
+//        }
+
         btOk.addActionListener(e -> {
 
             this.listaSpesa.put(new Checkbox(textItem.getText(), false), Integer.parseInt(textQuantity.getText()));

@@ -30,8 +30,8 @@ public class ShoppingListControllerImpl implements ShoppingListController{
     @Override
     public void addItem(String item, String quantity) throws IllegalArgumentException {
         
-        //TODO: finire qui - addItem
-        controlFields( item, quantity);
+       
+        controlFields( item, quantity); //TODO: finire qui - addItem
         this.shoppingList.addItem(new ItemImpl(item, quantity));
     }
 
@@ -40,6 +40,7 @@ public class ShoppingListControllerImpl implements ShoppingListController{
     private void controlFields(String item, String quantity){
         
        //TODO: finire qui - Che controlli posso fare???????  
+        // controllo che nella quantità ci sia un numero e che
     }
     
     @Override
