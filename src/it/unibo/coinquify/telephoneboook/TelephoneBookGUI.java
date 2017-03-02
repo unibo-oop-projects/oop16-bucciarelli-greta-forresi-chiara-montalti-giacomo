@@ -3,6 +3,7 @@ package it.unibo.coinquify.telephoneboook;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.util.Calendar;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -12,6 +13,7 @@ import javax.swing.JTextField;
 
 import org.jdesktop.swingx.JXDatePicker;
 
+import it.unibo.coinquify.telephoneboook.TelephoneBookImpl.CONTACTLIST;
 import it.unibo.coinquify.utils.PaneGUI;
 
 public class TelephoneBookGUI implements PaneGUI {
@@ -19,10 +21,6 @@ public class TelephoneBookGUI implements PaneGUI {
     private TelephoneBook model;
     
     public static final int NUMOFCHARACTER = 15;                //TODO CHIARA GUARDA QUA LALALALALALALALALALALALALA(LAND)
-
-    public enum CONTACTLIST {
-        ALL, UTILS, DUPLICATES, ROOMMATES
-    }
 
     public TelephoneBookGUI() {
         this.panel = new JPanel();
@@ -34,11 +32,12 @@ public class TelephoneBookGUI implements PaneGUI {
         // Adding searchbox
         JPanel temp = new JPanel();
         JButton search = new JButton("Cerca");
+        JTextField stringToSearch = new JTextField(20);
         temp.add(new JLabel("Omnisearch:"));
-        temp.add(new JTextField(20));
+        temp.add(stringToSearch);
         temp.add(search);
         search.addActionListener(e -> {
-            this.model.searchContacts();
+            this.model.getContacts(CONTACTLIST.ALL, stringToSearch.getText());
         }); // TODO add combobox implementation
         this.panel.add(temp);
 
@@ -52,31 +51,32 @@ public class TelephoneBookGUI implements PaneGUI {
 
         JButton viewAll = new JButton("Visualizza Tutti i contatti");
         viewAll.addActionListener(e -> {
-            System.out.println("tutti");
+            this.viewContacts(this.model.getContacts(CONTACTLIST.ALL, null));           //TODO il null non va molto bene
         });
         temp.add(viewAll);
 
         JButton utils = new JButton("Numeri Utili");
         utils.addActionListener(e -> {
-            System.out.println("utili");
+            this.viewContacts(this.model.getContacts(CONTACTLIST.UTILS, null));
+
         });
         temp.add(utils);
 
         JButton findDuplucates = new JButton("Ricerca duplicati");
         findDuplucates.addActionListener(e -> {
-            System.out.println("duplicati");
+            this.viewContacts(this.model.getContacts(CONTACTLIST.DUPLICATES, null));
         });
         temp.add(findDuplucates);
 
         JButton exportSV = new JButton("Esporta tutti i contatti in CSV");
         exportSV.addActionListener(e -> {
-            System.out.println("CSV");
+            //TODO da fare il metodo
         });
         temp.add(exportSV);
 
         JButton roommates = new JButton("Recapiti dei coinquilini");
         roommates.addActionListener(e -> {
-            System.out.println("coinqui");
+            this.viewContacts(this.model.getContacts(CONTACTLIST.ROOMMATES, null));
         });
         temp.add(roommates);
 
@@ -152,9 +152,12 @@ public class TelephoneBookGUI implements PaneGUI {
         mainJp.add(addContact, BorderLayout.SOUTH);
         frameNewContact.pack();
         frameNewContact.setVisible(true);
-
     }
 
+    void viewContacts(List<Contact> list){
+        //TODO Da fare
+    }
+    
     @Override
     public JPanel getPanel() {
         // TODO temporary return, first create PhoneBook, next commit

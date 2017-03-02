@@ -1,8 +1,9 @@
 package it.unibo.coinquify.telephoneboook;
 
+import java.io.Serializable;
 import java.util.Date;
 
-public class ContactImpl implements Contact{
+public class ContactImpl implements Contact, Serializable{
     private String name;
     private String surname;
     private String fiscalCode;
