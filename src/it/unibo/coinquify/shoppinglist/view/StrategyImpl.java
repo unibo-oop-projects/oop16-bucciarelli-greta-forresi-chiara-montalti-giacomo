@@ -1,12 +1,24 @@
 package it.unibo.coinquify.shoppinglist.view;
 
 import java.awt.Checkbox;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Map;
 
-public class StrategyImpl implements Strategy {
+import com.itextpdf.text.Document;
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Paragraph;
+import com.itextpdf.text.pdf.PdfWriter;
 
-    public StrategyImpl() {}
+public class StrategyImpl implements Strategy {
+    private String l = null;
+
+    public StrategyImpl() {
+    }
 
     public Map<Checkbox, Integer> refresh(Map<Checkbox, Integer> lCheck) {
 
@@ -18,9 +30,17 @@ public class StrategyImpl implements Strategy {
         return lCheck;
     }
 
-    public void createPDF(File file) {
- // TODO: pdf
+    public void createPDF(File file) throws DocumentException, IOException {
+        Document documentPDF = new Document();
+
+        PdfWriter.getInstance(documentPDF, new FileOutputStream("ShoppingList.pdf"));
+        BufferedReader out = new BufferedReader(new FileReader(file));
+        documentPDF.open();
+
+        while ((l = out.readLine()) != null) {
+            documentPDF.add(new Paragraph(l));
+        }
+        documentPDF.close();
     }
-   
 
 }

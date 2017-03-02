@@ -6,6 +6,7 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,6 +17,8 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
+import com.itextpdf.text.DocumentException;
 
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
@@ -83,7 +86,15 @@ public class ShoppingListGUI implements PaneGUI {
         });
 
         btStampa.addActionListener(e -> {
-            this.strategy.createPDF(file);
+            try {
+                this.strategy.createPDF(file);
+            } catch (DocumentException | FileNotFoundException e1) {
+                // TODO Auto-generated catch block
+                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF1");
+            }catch ( IOException e2){
+                // TODO Auto-generated catch block
+                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF");
+            }
 
         });
     }
