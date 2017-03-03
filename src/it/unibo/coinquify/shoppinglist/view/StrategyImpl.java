@@ -33,7 +33,7 @@ public class StrategyImpl implements Strategy {
         return lCheck;
     }
 
-    public void createPDF(File file) throws DocumentException, IOException {
+    public void createPDF(final File file) throws DocumentException, IOException {
         Document documentPDF = new Document(PageSize.A4);
         PdfWriter.getInstance(documentPDF, new FileOutputStream("ShoppingList.pdf"));
         BufferedReader out = new BufferedReader(new FileReader(file));

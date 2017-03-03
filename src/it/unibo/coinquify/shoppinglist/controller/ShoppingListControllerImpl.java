@@ -3,55 +3,47 @@ package it.unibo.coinquify.shoppinglist.controller;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
- 
-import it.unibo.coinquify.file.EventFile;
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
 
-public class ShoppingListControllerImpl implements ShoppingListController{
+public class ShoppingListControllerImpl implements ShoppingListController {
     private final ShoppingList shoppingList;
-    
+
     public ShoppingListControllerImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
-        if (EventFile.readEvents().isEmpty()) {
+        if (ItemFile.readItems().isEmpty()) {
             this.shoppingList = new ShoppingListImpl();
         } else {
             this.shoppingList = new ShoppingListImpl(ItemFile.readItems());
         }
     }
-    
+
     @Override
     public void saveAll() throws IOException {
-      ItemFile.writeItems(this.shoppingList.getItems());
+        ItemFile.writeItems(this.shoppingList.getItems());
     }
 
     @Override
-    public void addItem(String item, String quantity) throws IllegalArgumentException {
-        
-       
-        controlFields( item, quantity); //TODO: finire qui - addItem
+    public void addItem(final String item, final String quantity) throws IllegalArgumentException {
+        controlFields(item, quantity); // TODO: finire qui - addItem
         this.shoppingList.addItem(new ItemImpl(item, quantity));
     }
 
-    
-    
-    private void controlFields(String item, String quantity){
-       
-       if(item == null || quantity == null ){
-           throw new IllegalArgumentException();
-       }
+    private void controlFields(final String item, final String quantity) {
+        if (item == null || quantity == null) {
+            throw new IllegalArgumentException();
+        }
     }
-    
+
     @Override
     public List<Item> getItems() {
-       
         return this.shoppingList.getItems();
     }
 
     @Override
-    public void update(Item item, String itemString, String quantity) throws IllegalArgumentException {
+    public void update(final Item item, final String itemString, final String quantity) throws IllegalArgumentException {  
         controlFields(itemString, quantity);
         this.shoppingList.updateItem(item, new ItemImpl(itemString, quantity));
     }

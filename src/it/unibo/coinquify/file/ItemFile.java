@@ -13,11 +13,8 @@ import java.util.List;
 import it.unibo.coinquify.shoppinglist.model.Item;
 
 public class ItemFile implements Serializable {
-    
-/**
-     * 
-     */
-    private static final long serialVersionUID = 608479737266128134L;
+
+private static final long serialVersionUID = 608479737266128134L;
 
 public ItemFile()  {}
     

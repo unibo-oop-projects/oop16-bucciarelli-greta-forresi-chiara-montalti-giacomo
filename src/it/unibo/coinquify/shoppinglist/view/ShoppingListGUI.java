@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
 
 public class ShoppingListGUI implements PaneGUI {
@@ -33,17 +34,16 @@ public class ShoppingListGUI implements PaneGUI {
 
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
 
+        this.controller = new ShoppingListControllerImpl();
         this.panel = new JPanel();
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.strategy = new StrategyImpl();
         this.listaSpesa = new HashMap<>();
         this.file = new File("res/stampashoppinglist.txt");
-
         this.panel.setLayout(new GridLayout(11, 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
-
         this.mainPanel.add(BorderLayout.CENTER, panel);
         this.mainPanel.add(BorderLayout.SOUTH, panelSouth);
         this.mainPanel.setVisible(true);
@@ -63,34 +63,32 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btReset);
 
         btAdd.addActionListener(e -> {
-            this.displayAddItem(Optional.empty());// TODO: risolvere la nullPoinyterEx
-            this.refresh();
-            
+            this.displayAddItem(Optional.empty());// TODO: risolvere la
+                                                  // nullPoinyterEx
+            this.refreshbt();
+
         });
 
         btReset.addActionListener(e -> {
             this.listaSpesa.clear();
-            this.refresh();
+            this.refreshbt();
         });
 
         btRefresh.addActionListener(e -> {
-
-           this.refresh();
-
+            this.refreshbt();
         });
 
         btStampa.addActionListener(e -> {
             try {
                 this.strategy.createPDF(file);
             } catch (DocumentException e1) {
-                // TODO Auto-generated catch block
+
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - DocumentException");
             } catch (IOException e2) {
-                // TODO Auto-generated catch block
+
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - IOException");
             }
-            this.refresh();
-
+            this.refreshbt();
         });
     }
 
@@ -105,7 +103,7 @@ public class ShoppingListGUI implements PaneGUI {
         JButton btOk = new JButton("Ok");
         final JFrame frame = new JFrame();
         panelAdd.setLayout(new GridLayout(2, 2));
-        
+
         final JTextField textItem = new JTextField(15);
         if (item.isPresent()) {
             textItem.setText(item.get().getItem());
@@ -113,7 +111,7 @@ public class ShoppingListGUI implements PaneGUI {
         panelAdd.add(new JLabel("Cosa ti Serve?", Label.RIGHT));
         panelAdd.add(BorderLayout.CENTER, textItem);
 
-        final JTextField textQuantity = new JTextField(5);
+        final JTextField textQuantity = new JTextField(3);
         if (item.isPresent()) {
             textQuantity.setText(item.get().getQuantity());
         }
@@ -122,18 +120,20 @@ public class ShoppingListGUI implements PaneGUI {
 
         panelSouth.add(btOk);
         btOk.addActionListener(e -> {
-            
+
             this.listaSpesa.put(new Checkbox(textItem.getText(), false), Integer.parseInt(textQuantity.getText()));
-            try{
+            // try{
             if (item.isPresent()) {
                 this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
             } else {
                 this.controller.addItem(textItem.getText(), textQuantity.getText());
             }
-            }catch(Exception e5){
-                JOptionPane.showMessageDialog(this.panel, "Errore: Aggiunta del nuovo elemento");
-            }
-           // this.refresh(); TODO: quando risolverai il problema del Optional.Empty decommenta questa
+            // }catch(Exception e5){
+            // JOptionPane.showMessageDialog(this.panel, "Errore: Aggiunta del
+            // nuovo elemento");
+            // }
+            // this.refreshbt(); TODO: quando risolverai il problema del
+            // Optional.Empty decommenta questa
             frame.dispose();
 
         });
@@ -147,11 +147,10 @@ public class ShoppingListGUI implements PaneGUI {
 
     @Override
     public JPanel getPanel() {
-
         return this.mainPanel;
     }
-    
-    public void refresh(){
+
+    public void refreshbt() {
         this.panel.removeAll();
         this.strategy.refresh(listaSpesa);
 

@@ -21,7 +21,7 @@ public class ShoppingListImpl implements ShoppingList {
     }
 
     @Override
-    public void addItem(Item item) {
+    public void addItem(final Item item) {
         this.listItem.add(item);
     }
 
