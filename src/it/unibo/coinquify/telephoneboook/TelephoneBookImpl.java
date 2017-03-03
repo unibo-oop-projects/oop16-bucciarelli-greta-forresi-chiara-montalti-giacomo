@@ -1,5 +1,6 @@
 package it.unibo.coinquify.telephoneboook;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,13 +22,23 @@ public class TelephoneBookImpl implements TelephoneBook{
         this.database = this.file.readContacts();
     }
     @Override
-    public void addContact(Contact contact) {
+    public void addContact(Contact contact) throws IOException {
         this.database.add(contact);
-        this.file.saveContacts(this.database);
+        //this.file.saveContacts(this.database);
     }
     
     @Override
-    public List<Contact> getContacts(CONTACTLIST tipeOfSearch, String strToSearch) {
+    public List<Contact> getContacts(String strToSearch) {
+        return null;
+    }
+    @Override
+    public List<Contact> findDuplicates() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+    @Override
+    public List<Contact> getUtils() {
+        // TODO Auto-generated method stub
         return null;
     }
 

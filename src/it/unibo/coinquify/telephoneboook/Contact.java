@@ -1,11 +1,13 @@
 package it.unibo.coinquify.telephoneboook;
 
+import java.io.Serializable;
+
 import it.unibo.coinquify.roommates.model.Person;
 
 /**
  * contact interface.
  */
-public interface Contact extends Person {
+public interface Contact extends Person, Serializable {
 
     String getAddress();
 
