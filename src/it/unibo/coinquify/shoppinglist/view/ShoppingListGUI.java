@@ -117,25 +117,23 @@ public class ShoppingListGUI implements PaneGUI {
         }
         panelAdd.add(new JLabel("Quantità: ", Label.RIGHT));
         panelAdd.add(BorderLayout.CENTER, textQuantity);
-
         panelSouth.add(btOk);
+
         btOk.addActionListener(e -> {
 
             this.listaSpesa.put(new Checkbox(textItem.getText(), false), Integer.parseInt(textQuantity.getText()));
-            // try{
-            if (item.isPresent()) {
-                this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
-            } else {
-                this.controller.addItem(textItem.getText(), textQuantity.getText());
+            try {
+                if (item.isPresent()) {
+                    this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
+                } else {
+                    this.controller.addItem(textItem.getText(), textQuantity.getText());
+                }
+            } catch (Exception e5) {
+                JOptionPane.showMessageDialog(this.panel, "Errore: Aggiunta del nuovo elemento");
             }
-            // }catch(Exception e5){
-            // JOptionPane.showMessageDialog(this.panel, "Errore: Aggiunta del
-            // nuovo elemento");
-            // }
-            // this.refreshbt(); TODO: quando risolverai il problema del
-            // Optional.Empty decommenta questa
-            frame.dispose();
 
+            this.refreshbt();
+            frame.dispose();
         });
 
         frame.add(mainPanel);
@@ -159,7 +157,7 @@ public class ShoppingListGUI implements PaneGUI {
         } else {
             for (Checkbox c : listaSpesa.keySet()) {
                 this.panel.add(c);
-                this.panel.add(new Label(String.valueOf(listaSpesa.get(c))));
+                this.panel.add(new Label(String.valueOf(listaSpesa.get(c)), Label.RIGHT));
             }
         }
 
