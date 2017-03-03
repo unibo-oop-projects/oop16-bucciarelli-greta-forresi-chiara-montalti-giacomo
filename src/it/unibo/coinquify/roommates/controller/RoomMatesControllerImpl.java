@@ -72,7 +72,6 @@ public class RoomMatesControllerImpl implements RoomMatesController {
 
     @Override
     public void update(final RoomMate roomMate, final RoomMate newRoomMate) throws IllegalArgumentException, PhoneNumberPresentException {
-        this.controlFields(newRoomMate);
         try {
             this.controlFields(newRoomMate);
         } catch (final PhoneNumberPresentException e) {
