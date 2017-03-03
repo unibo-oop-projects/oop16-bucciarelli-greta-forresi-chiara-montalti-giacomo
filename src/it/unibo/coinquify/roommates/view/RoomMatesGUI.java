@@ -33,6 +33,8 @@ import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
+import it.unibo.coinquify.utils.PhoneUtils;
 
 /**
  * Room mates gui implementation.
@@ -42,7 +44,17 @@ public class RoomMatesGUI implements PaneGUI {
     /**
      * Chars of fiscal code.
      */
-    public static final int FISCALCODE_LENGTH = 16; 
+    public static final int FISCALCODE_LENGTH = 16;
+    /**
+     * Phone number max lenght.
+     */
+    public static final int PHONENUMBER_MAX_LENGTH = TelephoneBookGUI.NUMOFCHARACTER;
+    /**
+     * Phone number min lenght.
+     */
+    // TODO vedi giacomo
+    public static final int PHONENUMBER_MIN_LENGTH = 10;
+
     private static final int FIELDS = 6;
     private static final int MODIFY_POSITION = FIELDS;
     private static final int DELETE_POSITION = FIELDS + 1;
@@ -123,9 +135,8 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel("Stanza"));
         addRoomMatePanel.add(roomF);
 
-        final JTextField phoneNumberF = new JTextField(TelephoneBookGUI.NUMOFCHARACTER);
-        phoneNumberF.setDocument(new JTextFieldLimit(TelephoneBookGUI.NUMOFCHARACTER));
-        // TODO accept only numbers
+        final JTextField phoneNumberF = PhoneUtils.getPhoneNumberJTextField();
+
         if (roomMate.isPresent()) {
             phoneNumberF.setText(roomMate.get().getPhoneNumber());
         }
@@ -145,23 +156,31 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(addBtn);
 
         addBtn.addActionListener(e -> {
-            try {
-                if (roomMate.isPresent()) {
+            if (roomMate.isPresent()) {
+                try {
                     this.controller.update(roomMate.get(), new RoomMateImpl(nameF.getText(), surnameF.getText(),
                             fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate()));
-                    this.refresh();
-                } else {
-                    final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
-                            fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
-                    this.controller.add(newRoomMate);
-                    // add to list
-                    this.roomMates.add(this.roomMates.size(), newRoomMate);
-                    this.addRoomMateRow(newRoomMate);
+                } catch (IllegalArgumentException e1) {
+                    JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
+                    return;
+                } catch (PhoneNumberPresentException e1) {
+                    JOptionPane.showMessageDialog(this.panel, "Attenzione, il numero inserito è già presente.");
                 }
-            } catch (final IllegalArgumentException e1) {
-                JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
+                this.refresh();
+             } else {
+                final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
+                        fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
+                try {
+                    this.controller.add(newRoomMate);
+                } catch (IllegalArgumentException e1) {
+                    JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
+                    return;
+                } catch (PhoneNumberPresentException e1) {
+                    JOptionPane.showMessageDialog(this.panel, "Attenzione, il numero inserito è già presente.");
+                }
+                this.roomMates.add(this.roomMates.size(), newRoomMate);
+                this.addRoomMateRow(newRoomMate);
             }
-
             addRoomMateFrame.dispose();
         });
         addRoomMateFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
