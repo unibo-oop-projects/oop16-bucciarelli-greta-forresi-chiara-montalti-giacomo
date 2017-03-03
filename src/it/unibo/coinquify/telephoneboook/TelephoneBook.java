@@ -3,8 +3,6 @@ package it.unibo.coinquify.telephoneboook;
 import java.io.IOException;
 import java.util.List;
 
-import it.unibo.coinquify.telephoneboook.TelephoneBookImpl.CONTACTLIST;
-
 /**
  * TelephoneBook of all room mates contacts.
  */

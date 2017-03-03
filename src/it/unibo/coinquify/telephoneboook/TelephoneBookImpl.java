@@ -10,10 +10,6 @@ public class TelephoneBookImpl implements TelephoneBook{
 
     private List<Contact> database;
     private PhoneBookFile file;
-    
-    public enum CONTACTLIST {
-        ALL, UTILS, DUPLICATES, ROOMMATES, SEARCH
-    }
 
     public TelephoneBookImpl() {
         // TODO Auto-generated constructor stub

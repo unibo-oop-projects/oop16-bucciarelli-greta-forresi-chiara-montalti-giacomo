@@ -1,6 +1,5 @@
 package it.unibo.coinquify.file;
 
-import java.io.BufferedOutputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;

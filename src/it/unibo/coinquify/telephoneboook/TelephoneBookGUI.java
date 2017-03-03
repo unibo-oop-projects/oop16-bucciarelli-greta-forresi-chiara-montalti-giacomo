@@ -14,7 +14,6 @@ import javax.swing.JTextField;
 
 import org.jdesktop.swingx.JXDatePicker;
 
-import it.unibo.coinquify.telephoneboook.TelephoneBookImpl.CONTACTLIST;
 import it.unibo.coinquify.utils.PaneGUI;
 
 public class TelephoneBookGUI implements PaneGUI {
@@ -161,6 +160,10 @@ public class TelephoneBookGUI implements PaneGUI {
 
     void viewContacts(List<Contact> list) {
         // TODO Da fare
+    }
+    
+    public TelephoneBook getModel(){
+        return this.model;
     }
 
     @Override
