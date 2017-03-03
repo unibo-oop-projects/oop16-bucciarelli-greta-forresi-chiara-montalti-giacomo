@@ -6,7 +6,9 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
@@ -22,7 +24,8 @@ public class StrategyImpl implements Strategy {
 
     public Map<Checkbox, Integer> refresh(Map<Checkbox, Integer> lCheck) {
 
-        for (Checkbox c : lCheck.keySet()) {
+        Set<Checkbox> res = new HashSet<>(lCheck.keySet());
+        for (Checkbox c : res) {
             if (c.getState()) {
                 lCheck.remove(c);
             }

@@ -38,9 +38,10 @@ public class ShoppingListControllerImpl implements ShoppingListController{
     
     
     private void controlFields(String item, String quantity){
-        
-       //TODO: finire qui - Che controlli posso fare???????  
-        // controllo che nella quantità ci sia un numero e che
+       
+       if(item == null || quantity == null ){
+           throw new IllegalArgumentException();
+       }
     }
     
     @Override

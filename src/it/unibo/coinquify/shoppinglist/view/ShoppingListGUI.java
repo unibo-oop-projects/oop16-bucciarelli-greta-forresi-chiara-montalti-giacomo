@@ -16,10 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import com.itextpdf.text.DocumentException;
-import com.itextpdf.text.Jpeg;
-
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.model.Item;
@@ -66,29 +63,19 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btReset);
 
         btAdd.addActionListener(e -> {
-            this.displayAddItem(Optional.empty()); // TODO: risolvere la nullPoinyterEx
+            this.displayAddItem(Optional.empty());// TODO: risolvere la nullPoinyterEx
+            this.refresh();
+            
         });
 
         btReset.addActionListener(e -> {
             this.listaSpesa.clear();
+            this.refresh();
         });
 
         btRefresh.addActionListener(e -> {
 
-            this.panel.removeAll();
-            this.strategy.refresh(listaSpesa);
-
-            if (this.listaSpesa.isEmpty()) {
-                this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
-            } else {
-                for (Checkbox c : listaSpesa.keySet()) {
-                    this.panel.add(c);
-                    this.panel.add(new Label(String.valueOf(listaSpesa.get(c))));
-                }
-            }
-
-            this.panel.repaint();
-            this.panel.validate();
+           this.refresh();
 
         });
 
@@ -102,6 +89,7 @@ public class ShoppingListGUI implements PaneGUI {
                 // TODO Auto-generated catch block
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - IOException");
             }
+            this.refresh();
 
         });
     }
@@ -134,15 +122,18 @@ public class ShoppingListGUI implements PaneGUI {
 
         panelSouth.add(btOk);
         btOk.addActionListener(e -> {
-
+            
             this.listaSpesa.put(new Checkbox(textItem.getText(), false), Integer.parseInt(textQuantity.getText()));
-
+            try{
             if (item.isPresent()) {
                 this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
             } else {
                 this.controller.addItem(textItem.getText(), textQuantity.getText());
             }
-
+            }catch(Exception e5){
+                JOptionPane.showMessageDialog(this.panel, "Errore: Aggiunta del nuovo elemento");
+            }
+           // this.refresh(); TODO: quando risolverai il problema del Optional.Empty decommenta questa
             frame.dispose();
 
         });
@@ -158,6 +149,23 @@ public class ShoppingListGUI implements PaneGUI {
     public JPanel getPanel() {
 
         return this.mainPanel;
+    }
+    
+    public void refresh(){
+        this.panel.removeAll();
+        this.strategy.refresh(listaSpesa);
+
+        if (this.listaSpesa.isEmpty()) {
+            this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
+        } else {
+            for (Checkbox c : listaSpesa.keySet()) {
+                this.panel.add(c);
+                this.panel.add(new Label(String.valueOf(listaSpesa.get(c))));
+            }
+        }
+
+        this.panel.repaint();
+        this.panel.validate();
     }
 
     public void saveAll() throws IOException {
