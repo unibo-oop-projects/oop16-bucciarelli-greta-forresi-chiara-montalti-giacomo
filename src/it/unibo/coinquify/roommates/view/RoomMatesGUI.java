@@ -119,7 +119,6 @@ public class RoomMatesGUI implements PaneGUI {
 
         final JTextField fiscalCodeF = new JTextField(RoomMatesGUI.FISCALCODE_LENGTH);
         fiscalCodeF.setDocument(new JTextFieldLimit(RoomMatesGUI.FISCALCODE_LENGTH));
-        // TODO Color fino a lenght
 
         if (roomMate.isPresent()) {
             fiscalCodeF.setText(roomMate.get().getFiscalCode());
