@@ -130,4 +130,22 @@ public class RoomMateImpl implements RoomMate, Serializable {
     public void setBirthDay(final Date birthDay) {
         this.birthDay = birthDay;
     }
+
+    @Override
+    public boolean equals(final Object obj) {
+        return obj != null && this.getName().equals(((RoomMate) obj).getName())
+                && this.getSurname().equals(((RoomMate) obj).getSurname())
+                && this.getFiscalCode().equals(((RoomMate) obj).getFiscalCode())
+                && this.getPhoneNumber().equals(((RoomMate) obj).getPhoneNumber())
+                && this.getRoom().equals(((RoomMate) obj).getRoom())
+                //&& this.getMansions().equals(((RoomMate) obj).getMansions())
+                && this.getBirthDay().equals(((RoomMate) obj).getBirthDay());
+    }
+
+    @Override
+    public int hashCode() {
+        return this.getName().hashCode() + this.getSurname().hashCode() + this.getFiscalCode().hashCode()
+                + this.getPhoneNumber().hashCode() + this.getRoom().hashCode() + this.getBirthDay().hashCode()
+                + this.getMansions().hashCode() + 1;
+    }
 }

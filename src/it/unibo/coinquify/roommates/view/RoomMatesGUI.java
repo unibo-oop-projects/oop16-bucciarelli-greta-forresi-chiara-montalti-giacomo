@@ -158,7 +158,7 @@ public class RoomMatesGUI implements PaneGUI {
             if (roomMate.isPresent()) {
                 try {
                     this.controller.update(roomMate.get(), new RoomMateImpl(nameF.getText(), surnameF.getText(),
-                            fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate()));
+                            fiscalCodeF.getText().toUpperCase(), roomF.getText(), phoneNumberF.getText(), picker.getDate()));
                 } catch (IllegalArgumentException e1) {
                     JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
                     return;
@@ -166,9 +166,9 @@ public class RoomMatesGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(this.panel, "Attenzione, il numero inserito è già presente.");
                 }
                 this.refresh();
-             } else {
+            } else {
                 final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
-                        fiscalCodeF.getText(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
+                        fiscalCodeF.getText().toUpperCase(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
                 try {
                     this.controller.add(newRoomMate);
                 } catch (IllegalArgumentException e1) {

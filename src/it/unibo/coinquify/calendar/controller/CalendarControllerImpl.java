@@ -60,7 +60,7 @@ public class CalendarControllerImpl implements CalendarController {
         final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),
                 calendar.get(java.util.Calendar.MINUTE));
         calendar.setTime(d); // assigns calendar to given date
-        if (eventToAdd.getTitle() == null || eventToAdd.getStartDate().after(eventToAdd.getEndDate())
+        if (eventToAdd.getTitle().isEmpty() || eventToAdd.getStartDate().after(eventToAdd.getEndDate())
                 || (!dateFormat.format(eventToAdd.getStartDate()).equals(dateFormat.format(d))
                         && eventToAdd.getStartDate().before(d))
                 || (dateFormat.format(eventToAdd.getStartDate()).equals(dateFormat.format(d))

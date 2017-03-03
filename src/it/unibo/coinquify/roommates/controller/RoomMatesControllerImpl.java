@@ -1,6 +1,7 @@
 package it.unibo.coinquify.roommates.controller;
 
 import java.util.Date;
+import java.util.Optional;
 
 import javax.naming.OperationNotSupportedException;
 
@@ -36,7 +37,7 @@ public class RoomMatesControllerImpl implements RoomMatesController {
     @Override
     public void add(final RoomMate newRoomMate) throws IllegalArgumentException, PhoneNumberPresentException {
         try {
-            this.controlFields(newRoomMate);
+            this.controlFields(newRoomMate, Optional.empty());
         } catch (final PhoneNumberPresentException e) {
             finallyAdd(newRoomMate);
             throw e;
@@ -51,29 +52,41 @@ public class RoomMatesControllerImpl implements RoomMatesController {
         this.home.addRoomMate(newRoomMate);
     }
 
-    private void controlFields(final RoomMate roomMate) throws IllegalArgumentException, PhoneNumberPresentException {
-        if (roomMate.getName() == null || roomMate.getSurname() == null || roomMate.getFiscalCode() == null
+    private void controlFields(final RoomMate roomMate, final Optional<RoomMate> roomMateToUpdate)
+            throws IllegalArgumentException, PhoneNumberPresentException {
+        if (roomMate.getName().isEmpty() || roomMate.getSurname().isEmpty() || roomMate.getFiscalCode().isEmpty()
                 || roomMate.getFiscalCode().length() != RoomMatesGUI.FISCALCODE_LENGTH
-                || roomMate.getRoom() == null/* TODO || room not in home */
-                || roomMate.getPhoneNumber() == null
+                || roomMate.getRoom().isEmpty()/* TODO || room not in home */
                 || roomMate.getPhoneNumber().length() > RoomMatesGUI.PHONENUMBER_MAX_LENGTH
                 || roomMate.getPhoneNumber().length() < RoomMatesGUI.PHONENUMBER_MIN_LENGTH
                 || roomMate.getBirthDay().after(new Date())) {
             throw new IllegalArgumentException();
         }
-        //TODO GIACOMOOOOOOOOOOOOOO guarda anche nei contatti
-        for (final RoomMate rm : this.home.getRoomMates()) {
-            if (rm.getPhoneNumber().equals(roomMate.getPhoneNumber())) { 
-                throw new PhoneNumberPresentException();
+
+        // if there's already an equals room mate
+        if (this.home.getRoomMates().contains(roomMate)) {
+            if (roomMateToUpdate.isPresent()) {
+                if (!roomMate.equals(roomMateToUpdate.get())) {
+                    throw new IllegalArgumentException();
+                }
+            } else {
+                throw new IllegalArgumentException();
             }
         }
 
+        // TODO GIACOMOOOOOOOOOOOOOO guarda anche nei contatti
+        for (final RoomMate rm : this.home.getRoomMates()) {
+            if (rm.getPhoneNumber().equals(roomMate.getPhoneNumber()) && !rm.equals(roomMate)) {
+                throw new PhoneNumberPresentException();
+            }
+        }
     }
 
     @Override
-    public void update(final RoomMate roomMate, final RoomMate newRoomMate) throws IllegalArgumentException, PhoneNumberPresentException {
+    public void update(final RoomMate roomMate, final RoomMate newRoomMate)
+            throws IllegalArgumentException, PhoneNumberPresentException {
         try {
-            this.controlFields(newRoomMate);
+            this.controlFields(newRoomMate, Optional.of(roomMate));
         } catch (final PhoneNumberPresentException e) {
             finallyUpdate(roomMate, newRoomMate);
             throw e;
