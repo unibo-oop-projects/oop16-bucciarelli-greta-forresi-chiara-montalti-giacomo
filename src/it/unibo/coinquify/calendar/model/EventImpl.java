@@ -2,9 +2,13 @@ package it.unibo.coinquify.calendar.model;
 
 import java.io.Serializable;
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.Locale;
 
 import it.unibo.coinquify.utils.Time;
+import it.unibo.coinquify.utils.TimeImpl;
 
 /**
  * Event class.
@@ -127,5 +131,17 @@ public class EventImpl implements Event, Serializable {
                 + "Data fine = " + DateFormat.getDateInstance(DateFormat.LONG).format(this.getEndDate()) + "\nTitolo = "
                 + this.getTitle() + " Luogo = " + this.getLocation() + "\nDescrizione = " + this.getDescription()
                 + "\nOra d'inizio = " + this.getStartTime() + " Ora di fine  = " + this.getEndTime();
+    }
+
+    @Override
+    public boolean isActive() {
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);
+        final Date d = new Date();
+        final java.util.Calendar calendar = GregorianCalendar.getInstance();
+        final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),
+                calendar.get(java.util.Calendar.MINUTE));
+        calendar.setTime(d); // assigns calendar to given date
+        return this.getEndDate().after(d) || (dateFormat.format(this.getEndDate()).equals(dateFormat.format(d))
+                        && this.getEndTime().after(actualTime));
     }
 }

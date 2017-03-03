@@ -58,7 +58,7 @@ public interface CalendarController {
     void update(Event event, Event eventToControl) throws IllegalArgumentException;
 
     /**
-     * Deletes old events definively.
+     * Deletes no active events.
      */
     void deleteOldEvents();
 

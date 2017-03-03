@@ -64,8 +64,7 @@ public class CalendarControllerImpl implements CalendarController {
                 || (!dateFormat.format(eventToAdd.getStartDate()).equals(dateFormat.format(d))
                         && eventToAdd.getStartDate().before(d))
                 || (dateFormat.format(eventToAdd.getStartDate()).equals(dateFormat.format(d))
-                        && eventToAdd.getStartTime()
-                                .before(actualTime))
+                        && eventToAdd.getStartTime().before(actualTime))
                 || (eventToAdd.getStartDate().equals(eventToAdd.getEndDate())
                         && !eventToAdd.getStartTime().before(eventToAdd.getEndTime()))) {
             throw new IllegalArgumentException();
@@ -99,6 +98,6 @@ public class CalendarControllerImpl implements CalendarController {
 
     @Override
     public void deleteOldEvents() {
-        // TODO Auto-generated method stub
+        this.calendar.deleteOldEvents();
     }
 }

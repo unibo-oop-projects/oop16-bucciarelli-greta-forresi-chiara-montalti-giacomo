@@ -105,4 +105,11 @@ public interface Event {
      *            to set
      */
     void setLocation(String location);
+
+    /**
+     * 
+     * @return true if event isn't passed
+     */
+    boolean isActive();
+
 }

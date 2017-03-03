@@ -45,4 +45,9 @@ public interface Calendar {
      *            new event informations
      */
     void updateEvent(Event event, Event eventChanged);
+
+    /**
+     * delete all no active events..
+     */
+    void deleteOldEvents();
 }

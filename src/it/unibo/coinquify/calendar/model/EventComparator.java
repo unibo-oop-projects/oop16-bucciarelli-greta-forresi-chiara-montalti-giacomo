@@ -3,7 +3,6 @@ package it.unibo.coinquify.calendar.model;
 import java.util.Comparator;
 
 class EventComparator implements Comparator<Event> {
-    // TODO
     @Override
     public int compare(final Event o1, final Event o2) {
         // return 1 if rhs should be before lhs

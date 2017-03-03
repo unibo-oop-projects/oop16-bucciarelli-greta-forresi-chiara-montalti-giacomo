@@ -57,4 +57,13 @@ public class CalendarImpl implements Calendar {
         this.events.add(eventImpl);
     }
 
+    @Override
+    public void deleteOldEvents() {
+        for (final Event e : this.events) {
+            if (!e.isActive()) {
+                this.events.remove(e);
+            }
+        }
+    }
+
 }
