@@ -7,6 +7,7 @@ import javax.naming.OperationNotSupportedException;
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
+import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
 
 /**
  * Room mate controller implementation.
@@ -42,13 +43,8 @@ public class RoomMatesControllerImpl implements RoomMatesController {
         if (roomMate.getName() == null || roomMate.getSurname() == null || roomMate.getFiscalCode() == null
                 || roomMate.getFiscalCode().length() != RoomMatesGUI.FISCALCODE_LENGTH
                 || roomMate.getRoom() == null/* TODO || room not in home */
-                || roomMate
-                        .getPhoneNumber() == null /*
-                                                   * || TODO
-                                                   * roomMate.getPhoneNumber().
-                                                   * length() != RoomMatesGUI.
-                                                   * PHONENUMBER_LENGTH
-                                                   */
+                || roomMate.getPhoneNumber() == null
+                || roomMate.getPhoneNumber().length() != TelephoneBookGUI.NUMOFCHARACTER
                 || roomMate.getBirthDay().after(new Date())) {
             throw new IllegalArgumentException();
         }

@@ -29,6 +29,7 @@ import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
+import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
@@ -41,7 +42,7 @@ public class RoomMatesGUI implements PaneGUI {
     /**
      * Chars of fiscal code.
      */
-    public static final int FISCALCODE_LENGTH = 16;
+    public static final int FISCALCODE_LENGTH = 16; 
     private static final int FIELDS = 6;
     private static final int MODIFY_POSITION = FIELDS;
     private static final int DELETE_POSITION = FIELDS + 1;
@@ -122,8 +123,8 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel("Stanza"));
         addRoomMatePanel.add(roomF);
 
-        final JTextField phoneNumberF = new JTextField(5);
-        // TODO phoneNumberF.setDocument(new JTextFieldLimit(CONSTANT));
+        final JTextField phoneNumberF = new JTextField(TelephoneBookGUI.NUMOFCHARACTER);
+        phoneNumberF.setDocument(new JTextFieldLimit(TelephoneBookGUI.NUMOFCHARACTER));
         // TODO accept only numbers
         if (roomMate.isPresent()) {
             phoneNumberF.setText(roomMate.get().getPhoneNumber());
