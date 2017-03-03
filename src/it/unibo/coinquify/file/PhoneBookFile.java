@@ -16,6 +16,8 @@ public class PhoneBookFile {
             for (Contact contact : listToSave) {
                 out.writeObject(contact);
             }
+            out.writeObject(null);
+            out.close();
         }
     }
     
