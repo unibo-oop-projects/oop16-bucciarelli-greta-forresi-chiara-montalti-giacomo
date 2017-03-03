@@ -6,8 +6,11 @@ import it.unibo.coinquify.telephoneboook.Contact;
 
 public class PhoneBookFile {
     
-    public boolean saveContacts(List<Contact> listToSave){
+    public void saveContacts(List<Contact> listToSave){
         //TODO save to file
-        return true;
+    }
+    
+    public List<Contact> readContacts(){
+        return null;
     }
 }

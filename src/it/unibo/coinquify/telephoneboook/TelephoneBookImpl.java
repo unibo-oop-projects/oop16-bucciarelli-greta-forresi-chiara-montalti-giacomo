@@ -18,12 +18,12 @@ public class TelephoneBookImpl implements TelephoneBook{
         // TODO Auto-generated constructor stub
         this.database = new ArrayList<Contact>();
         this.file = new PhoneBookFile();
+        this.database = this.file.readContacts();
     }
     @Override
     public void addContact(Contact contact) {
         this.database.add(contact);
         this.file.saveContacts(this.database);
-        
     }
     
     @Override

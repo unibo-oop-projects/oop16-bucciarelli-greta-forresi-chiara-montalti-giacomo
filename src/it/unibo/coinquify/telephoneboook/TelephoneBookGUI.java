@@ -27,7 +27,7 @@ public class TelephoneBookGUI implements PaneGUI {
         this.model = new TelephoneBookImpl();
 
         // Setting the layout of main panel
-        this.panel.setLayout(new GridLayout(2, 1));
+        this.panel.setLayout(new GridLayout(3, 1));
 
         // Adding searchbox
         JPanel temp = new JPanel();
@@ -61,7 +61,10 @@ public class TelephoneBookGUI implements PaneGUI {
 
         });
         temp.add(utils);
+        this.panel.add(temp);
 
+        temp=new JPanel();
+        temp.setLayout(new GridLayout(1, 3));
         JButton findDuplucates = new JButton("Ricerca duplicati");
         findDuplucates.addActionListener(e -> {
             this.viewContacts(this.model.getContacts(CONTACTLIST.DUPLICATES, null));
