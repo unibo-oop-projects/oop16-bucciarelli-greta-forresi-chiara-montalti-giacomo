@@ -56,7 +56,6 @@ public class RoomMatesControllerImpl implements RoomMatesController {
             throws IllegalArgumentException, PhoneNumberPresentException {
         if (roomMate.getName().isEmpty() || roomMate.getSurname().isEmpty() || roomMate.getFiscalCode().isEmpty()
                 || roomMate.getFiscalCode().length() != RoomMatesGUI.FISCALCODE_LENGTH
-                || roomMate.getRoom().isEmpty()/* TODO || room not in home */
                 || roomMate.getPhoneNumber().length() > RoomMatesGUI.PHONENUMBER_MAX_LENGTH
                 || roomMate.getPhoneNumber().length() < RoomMatesGUI.PHONENUMBER_MIN_LENGTH
                 || roomMate.getBirthDay().after(new Date())) {

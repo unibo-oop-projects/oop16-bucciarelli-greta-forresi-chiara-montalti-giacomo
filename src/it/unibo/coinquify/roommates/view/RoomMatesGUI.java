@@ -14,6 +14,7 @@ import javax.naming.OperationNotSupportedException;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -25,6 +26,7 @@ import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
 import it.unibo.coinquify.home.Home;
+import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
@@ -126,13 +128,12 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel("Codice Fiscale"));
         addRoomMatePanel.add(fiscalCodeF);
 
-        // TODO jcomobo box of rooms enum
-        final JTextField roomF = new JTextField(5);
+        final JComboBox<Room> roomCb = new JComboBox<>(Room.values());
         if (roomMate.isPresent()) {
-            roomF.setText(roomMate.get().getRoom());
+            roomCb.setSelectedItem(roomMate.get().getRoom());
         }
         addRoomMatePanel.add(new JLabel("Stanza"));
-        addRoomMatePanel.add(roomF);
+        addRoomMatePanel.add(roomCb);
 
         final JTextField phoneNumberF = PhoneUtils.getPhoneNumberJTextField();
 
@@ -157,8 +158,9 @@ public class RoomMatesGUI implements PaneGUI {
         addBtn.addActionListener(e -> {
             if (roomMate.isPresent()) {
                 try {
-                    this.controller.update(roomMate.get(), new RoomMateImpl(nameF.getText(), surnameF.getText(),
-                            fiscalCodeF.getText().toUpperCase(), roomF.getText(), phoneNumberF.getText(), picker.getDate()));
+                    this.controller.update(roomMate.get(),
+                            new RoomMateImpl(nameF.getText(), surnameF.getText(), fiscalCodeF.getText().toUpperCase(),
+                                    (Room) roomCb.getSelectedItem(), phoneNumberF.getText(), picker.getDate()));
                 } catch (IllegalArgumentException e1) {
                     JOptionPane.showMessageDialog(this.panel, "Errore negli argomenti del coinquilino!");
                     return;
@@ -168,7 +170,8 @@ public class RoomMatesGUI implements PaneGUI {
                 this.refresh();
             } else {
                 final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
-                        fiscalCodeF.getText().toUpperCase(), roomF.getText(), phoneNumberF.getText(), picker.getDate());
+                        fiscalCodeF.getText().toUpperCase(), (Room) roomCb.getSelectedItem(), phoneNumberF.getText(),
+                        picker.getDate());
                 try {
                     this.controller.add(newRoomMate);
                 } catch (IllegalArgumentException e1) {

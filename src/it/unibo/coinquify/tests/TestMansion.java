@@ -15,6 +15,7 @@ import java.util.Set;
 
 import org.junit.Assert;
 
+import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.controller.MansionMangerController;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
@@ -50,7 +51,7 @@ public class TestMansion {
 
         RoomMate marioRossi;
         try {
-            marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", "A", "3332343359",
+            marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332343359",
                     dateFormat.parse("01/01/1990"));
             assertTrue(marioRossi.getMansions().isEmpty());
             final Set<RoomMate> roomMateSet = new HashSet<>();
@@ -88,7 +89,7 @@ public class TestMansion {
             }
 
             assertEquals(marioRossi.getMansions().size(), 1);
-            assertFalse(marioRossi.getMansions().contains(new MansionImpl(MansionType.PULIZIA, new TimeImpl(10, 0),
+            assertFalse(marioRossi.getMansions().contains(new MansionImpl(MansionType.PULIZIA_BAGNO, new TimeImpl(10, 0),
                     new TimeImpl(10, 10), DayOfWeek.SATURDAY)));
             controller.deleteMansion(bollette, marioRossi);
             assertNotEquals(marioRossi.getMansions().size(), 1);
