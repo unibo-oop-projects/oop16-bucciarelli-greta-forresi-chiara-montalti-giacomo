@@ -16,8 +16,8 @@ public class MansionImpl implements Mansion, Serializable {
      */
     private static final long serialVersionUID = 1L;
 
-    private Time startTime;
-    private Time endTime;
+    private final Time startTime;
+    private final Time endTime;
     private final MansionType name;
     private final DayOfWeek dayOfWeek;
 
@@ -52,16 +52,6 @@ public class MansionImpl implements Mansion, Serializable {
     @Override
     public MansionType getName() {
         return name;
-    }
-
-    @Override
-    public void setStartTime(final Time startTime) {
-        this.startTime = startTime;
-    }
-
-    @Override
-    public void setEndTime(final Time endTime) {
-        this.endTime = endTime;
     }
 
     @Override

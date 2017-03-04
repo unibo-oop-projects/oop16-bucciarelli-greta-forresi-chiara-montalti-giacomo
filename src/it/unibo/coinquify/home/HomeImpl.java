@@ -50,7 +50,9 @@ public class HomeImpl implements Home {
 
     @Override
     public boolean deleteRoomMate(final RoomMate roomMate) {
-        this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
+        if (!roomMate.getMansions().isEmpty()) {
+            this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);
+        }
         return this.roomMates.remove(roomMate);
     }
 
