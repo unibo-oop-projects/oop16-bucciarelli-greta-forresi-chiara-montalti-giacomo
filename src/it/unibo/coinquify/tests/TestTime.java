@@ -28,12 +28,12 @@ public class TestTime {
         // t1 now is 0:0
         t1.setHour(0);
         t1.setMinutes(0);
-        assertFalse(t1.after(t2));
+        assertTrue(t1.after(t2));
 
         // t2 is 0:1
         t2.setHour(0);
         t2.setMinutes(1);
-        // in this implementation 0:1 is after 0:0
-        assertTrue(t2.after(t1));
+        // in this implementation 0:1 isn't after 0:0
+        assertFalse(t2.after(t1));
     }
 }

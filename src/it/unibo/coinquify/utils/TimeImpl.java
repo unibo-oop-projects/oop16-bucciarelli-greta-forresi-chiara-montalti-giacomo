@@ -6,6 +6,7 @@ import java.io.Serializable;
  * Time class.
  */
 public class TimeImpl implements Time, Serializable {
+    private static final int MIDNIGHT = 24;
     private static final int MINUTES_IN_HOUR = 60;
     // private static final int MIDNIGHT = 24;
     /**
@@ -80,6 +81,9 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public int getAllMinutes() {
+        if (this.getHour() == 0 && this.getMinutes() == 0) {
+            return TimeImpl.MIDNIGHT * TimeImpl.MINUTES_IN_HOUR;
+        }
         return this.getHour() * TimeImpl.MINUTES_IN_HOUR + this.getMinutes();
     }
 }

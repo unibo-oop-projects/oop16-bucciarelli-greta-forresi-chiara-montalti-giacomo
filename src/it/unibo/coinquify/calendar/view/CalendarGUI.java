@@ -1,7 +1,6 @@
 package it.unibo.coinquify.calendar.view;
 
 import java.util.Calendar;
-import java.util.Date;
 import java.util.Optional;
 import java.util.List;
 
@@ -77,7 +76,7 @@ public class CalendarGUI implements PaneGUI {
         this.panel.add(addEvent);
 
         final JButton viewAllEvent = new JButton("Visualizza tutti gli eventi");
-        viewAllEvent.addActionListener(e -> this.displayEvents(Optional.empty()));
+        viewAllEvent.addActionListener(e -> this.displayEvents(this.controller.getEvents(Optional.empty())));
         this.panel.add(viewAllEvent);
 
         final JXDatePicker picker = new JXDatePicker();
@@ -86,12 +85,17 @@ public class CalendarGUI implements PaneGUI {
         this.panel.add(picker);
 
         final JButton viewTodayEvent = new JButton("Visualizza gli eventi che iniziano questo giorno");
-        viewTodayEvent.addActionListener(e -> this.displayEvents(Optional.of(picker.getDate())));
+        viewTodayEvent
+                .addActionListener(e -> this.displayEvents(this.controller.getEvents(Optional.of(picker.getDate()))));
         this.panel.add(viewTodayEvent);
 
         final JButton deleteOldEvents = new JButton("Elimina eventi passati");
-        viewTodayEvent.addActionListener(e -> this.controller.deleteOldEvents());
+        deleteOldEvents.addActionListener(e -> this.controller.deleteOldEvents());
         this.panel.add(deleteOldEvents);
+
+        final JButton viewCurrentEvents = new JButton("Visualizza eventi in corso");
+        viewCurrentEvents.addActionListener(e -> this.displayEvents(this.controller.getCurrentEvents()));
+        this.panel.add(viewCurrentEvents);
 
     }
 
@@ -192,8 +196,7 @@ public class CalendarGUI implements PaneGUI {
         addEvent.pack();
     }
 
-    private void displayEvents(final Optional<Date> date) {
-        final List<Event> events = this.controller.getEvents(date);
+    private void displayEvents(final List<Event> events) {
         if (events.isEmpty()) {
             JOptionPane.showMessageDialog(this.panel, "Errore non ci sono eventi da visualizzare!");
             return;

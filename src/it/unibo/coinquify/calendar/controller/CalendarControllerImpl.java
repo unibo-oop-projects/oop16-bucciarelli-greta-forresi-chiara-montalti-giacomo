@@ -100,4 +100,9 @@ public class CalendarControllerImpl implements CalendarController {
     public void deleteOldEvents() {
         this.calendar.deleteOldEvents();
     }
+
+    @Override
+    public List<Event> getCurrentEvents() {
+        return this.calendar.getCurrentEvents();
+    }
 }

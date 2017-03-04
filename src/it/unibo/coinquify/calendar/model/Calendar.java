@@ -50,4 +50,10 @@ public interface Calendar {
      * delete all no active events..
      */
     void deleteOldEvents();
+
+    /**
+     * 
+     * @return a list of current event, now in progress
+     */
+    List<Event> getCurrentEvents();
 }

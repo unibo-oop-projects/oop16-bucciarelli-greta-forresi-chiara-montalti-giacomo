@@ -62,4 +62,10 @@ public interface CalendarController {
      */
     void deleteOldEvents();
 
+    /**
+     * 
+     * @return a list of current event, now in progress
+     */
+    List<Event> getCurrentEvents();
+
 }
