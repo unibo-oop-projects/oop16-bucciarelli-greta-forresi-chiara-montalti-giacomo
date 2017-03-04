@@ -268,6 +268,7 @@ public class CalendarGUI implements PaneGUI {
             buttonColumnDelete.setMnemonic(KeyEvent.VK_D);
             tableModel.addRow(objs);
         }
+        table.packAll();
         eventPanel.add(table, BorderLayout.CENTER);
         // for columns name view
         eventPanel.add(table.getTableHeader(), BorderLayout.NORTH);

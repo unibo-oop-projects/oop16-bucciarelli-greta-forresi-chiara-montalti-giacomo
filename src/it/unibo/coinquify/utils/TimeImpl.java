@@ -6,6 +6,7 @@ import java.io.Serializable;
  * Time class.
  */
 public class TimeImpl implements Time, Serializable {
+    private static final int MINUTES_IN_HOUR = 60;
     // private static final int MIDNIGHT = 24;
     /**
      * 
@@ -54,28 +55,12 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public boolean before(final Time time) {
-        // 00:01 is before 00:00
-        if (time.getHour() == 0 && time.getMinutes() == 0 && this.getHour() == time.getHour()
-                && this.getMinutes() > time.getMinutes()) {
-            return true;
-        }
-
-        return this.getHour() < time.getHour()
-                || (this.getHour() == time.getHour() && this.getMinutes() < time.getMinutes());
-
+        return this.getAllMinutes() < time.getAllMinutes();
     }
 
     @Override
     public boolean after(final Time time) {
-        // 00:00 is after 00:01
-        if (this.getHour() == 0 && this.getMinutes() == 0 
-                && this.getHour() == time.getHour()
-                && time.getMinutes() > this.getMinutes()) {
-            return true;
-        }
-
-        return (this.getHour() > time.getHour()
-                || (this.getHour() == time.getHour() && this.getMinutes() > time.getMinutes()));
+        return this.getAllMinutes() < time.getAllMinutes();
     }
 
     @Override
@@ -92,5 +77,10 @@ public class TimeImpl implements Time, Serializable {
     @Override
     public String toString() {
         return this.getHour() + ":" + this.getMinutes();
+    }
+
+    @Override
+    public int getAllMinutes() {
+        return this.getHour() * TimeImpl.MINUTES_IN_HOUR + this.getMinutes();
     }
 }

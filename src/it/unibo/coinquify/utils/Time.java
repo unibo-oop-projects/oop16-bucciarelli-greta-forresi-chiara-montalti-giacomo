@@ -46,4 +46,10 @@ public interface Time {
      * @return true if the current time is after this
      */
     boolean after(Time time);
+
+    /**
+     * 
+     * @return all minutes, 60 * hours + minutes
+     */
+    int getAllMinutes();
 }

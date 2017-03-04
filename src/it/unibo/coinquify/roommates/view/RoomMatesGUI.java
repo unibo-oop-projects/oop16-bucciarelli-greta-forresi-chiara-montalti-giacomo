@@ -210,6 +210,7 @@ public class RoomMatesGUI implements PaneGUI {
         for (int i = 0; i < this.roomMates.size(); i++) {
             addRoomMateRow(this.roomMates.get(i));
         }
+        table.packAll();
     }
 
     /**
