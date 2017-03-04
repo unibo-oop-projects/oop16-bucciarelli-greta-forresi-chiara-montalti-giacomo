@@ -60,13 +60,12 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public boolean after(final Time time) {
-        return this.getAllMinutes() < time.getAllMinutes();
+        return this.getAllMinutes() > time.getAllMinutes();
     }
 
     @Override
     public boolean equals(final Object obj) {
-        return obj != null && this.getHour() == ((Time) obj).getHour()
-                && this.getMinutes() == ((Time) obj).getMinutes();
+        return obj != null && this.getAllMinutes() == ((Time) obj).getAllMinutes();
     }
 
     @Override
