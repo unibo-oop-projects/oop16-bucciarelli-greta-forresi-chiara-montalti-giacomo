@@ -46,7 +46,7 @@ public class TelephoneBookGUI implements PaneGUI {
         temp.add(stringToSearch);
         temp.add(search);
         search.addActionListener(e -> {
-            this.model.getContacts(stringToSearch.getText());
+            this.viewContacts(this.model.getContacts(stringToSearch.getText()));
         }); // TODO add combobox implementation
         this.panel.add(temp);
 
@@ -170,9 +170,11 @@ public class TelephoneBookGUI implements PaneGUI {
 
     public void viewContacts(final List<Contact> list) {
         JFrame jf = new JFrame();
+        JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
 
-        jf.add(jp);
+        mainJPanel.add(jp, BorderLayout.CENTER);
+        jf.add(mainJPanel);
 
         String[] obj = { "Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
                 "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro" };
@@ -204,7 +206,6 @@ public class TelephoneBookGUI implements PaneGUI {
 
     @Override
     public JPanel getPanel() {
-        // TODO temporary return, first create PhoneBook, next commit
         return this.panel;
     }
 

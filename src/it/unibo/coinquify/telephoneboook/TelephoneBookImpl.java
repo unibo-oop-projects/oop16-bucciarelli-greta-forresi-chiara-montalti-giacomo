@@ -1,7 +1,7 @@
 package it.unibo.coinquify.telephoneboook;
 
 import java.io.IOException;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 
 import it.unibo.coinquify.file.PhoneBookFile;
@@ -23,13 +23,18 @@ public class TelephoneBookImpl implements TelephoneBook {
     }
 
     @Override
-    public List<Contact> getContacts(final String strToSearch) {
+    public List<Contact> getContacts(String strToSearch) {
         if (strToSearch == null) {
-            return this.database;
+            return this.database;               //TODO come unmodifiable list?
         } else {
-                //TODO Ricerca
+            List<Contact> temp = new ArrayList<Contact>();
+            for (Contact contact : this.database) {
+                if (contact.getPhoneNumber().contains(strToSearch)) {
+                    temp.add(contact);
+                }
+            }
+            return temp;
         }
-        return null;
     }
 
     @Override

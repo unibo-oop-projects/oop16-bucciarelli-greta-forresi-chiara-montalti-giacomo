@@ -20,6 +20,6 @@ public interface TelephoneBook {
     List<Contact> getContacts(String strToSearch);
     List<Contact> findDuplicates();
     List<Contact> getUtils();
-    
+
     //TODO metodo per esportare in CSV, + Da aggiungere nell'uml oppure solo le cose più importanti?
 }

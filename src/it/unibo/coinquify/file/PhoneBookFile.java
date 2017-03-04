@@ -13,7 +13,7 @@ import it.unibo.coinquify.telephoneboook.Contact;
 
 public class PhoneBookFile { // TODO Renderlo Singleton
 
-    public void saveContacts(List<Contact> listToSave) throws IOException {
+    public void saveContacts(final List<Contact> listToSave) throws IOException {
 
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("res/phoneBook.txt"));) {
             for (Contact contact : listToSave) {
