@@ -1,7 +1,6 @@
 package it.unibo.coinquify.shoppinglist.view;
 
 import java.awt.BorderLayout;
-import java.awt.Checkbox;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
@@ -11,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -22,28 +22,38 @@ import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
 
+/**
+ * GUI of ShoppingList.
+ */
 public class ShoppingListGUI implements PaneGUI {
 
     private final JPanel panel;
     private final JPanel mainPanel;
     private final JPanel panelSouth;
-    private Map<Checkbox, Integer> listaSpesa;
+    private final JLabel labelTitle;
+    private Map<JCheckBox, Integer> listaSpesa;
     private ShoppingListController controller;
     private File file;
     private Strategy strategy;
 
+    /**
+     * new ShoppingList GUI.
+     */
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
 
         this.controller = new ShoppingListControllerImpl();
         this.panel = new JPanel();
+        this.labelTitle = new JLabel("**LISTA DELLA SPESA**");
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.strategy = new StrategyImpl();
         this.listaSpesa = new HashMap<>();
         this.file = new File("res/stampashoppinglist.txt");
-        this.panel.setLayout(new GridLayout(11, 2));
+        this.panel.setLayout(new GridLayout(10, 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
+        this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
+        this.mainPanel.add(BorderLayout.NORTH, labelTitle);
         this.mainPanel.add(BorderLayout.CENTER, panel);
         this.mainPanel.add(BorderLayout.SOUTH, panelSouth);
         this.mainPanel.setVisible(true);
@@ -52,6 +62,9 @@ public class ShoppingListGUI implements PaneGUI {
 
     }
 
+    /*
+     * Main DIsplay
+     */
     private void mainDisplay() throws ClassNotFoundException, IOException {
         JButton btRefresh = new JButton("Refresh");
         JButton btAdd = new JButton("Aggiungi");
@@ -63,14 +76,14 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btReset);
 
         btAdd.addActionListener(e -> {
-            this.displayAddItem(Optional.empty());// TODO: risolvere la
-                                                  // nullPoinyterEx
+            this.displayAddItem(Optional.empty());
             this.refreshbt();
 
         });
 
         btReset.addActionListener(e -> {
             this.listaSpesa.clear();
+            // TODO: svuotare il file
             this.refreshbt();
         });
 
@@ -92,6 +105,9 @@ public class ShoppingListGUI implements PaneGUI {
         });
     }
 
+    /*
+     * Display for Add an Element in the List
+     */
     private void displayAddItem(Optional<Item> item) {
 
         JPanel panelAdd = new JPanel();
@@ -120,8 +136,14 @@ public class ShoppingListGUI implements PaneGUI {
         panelSouth.add(btOk);
 
         btOk.addActionListener(e -> {
+            try {
+                JCheckBox c = new JCheckBox(textItem.getText(), false);
+                int i = Integer.parseInt(textQuantity.getText());
+                this.listaSpesa.put(c, i);
+            } catch (Exception e6) {
+                JOptionPane.showMessageDialog(this.panel, "Errore: Elemento NON corretto, Riprova.");
+            }
 
-            this.listaSpesa.put(new Checkbox(textItem.getText(), false), Integer.parseInt(textQuantity.getText()));
             try {
                 if (item.isPresent()) {
                     this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
@@ -148,6 +170,9 @@ public class ShoppingListGUI implements PaneGUI {
         return this.mainPanel;
     }
 
+    /*
+     * refresh the Panel with the elements
+     */
     public void refreshbt() {
         this.panel.removeAll();
         this.strategy.refresh(listaSpesa);
@@ -155,9 +180,9 @@ public class ShoppingListGUI implements PaneGUI {
         if (this.listaSpesa.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
         } else {
-            for (Checkbox c : listaSpesa.keySet()) {
+            for (JCheckBox c : listaSpesa.keySet()) {
                 this.panel.add(c);
-                this.panel.add(new Label(String.valueOf(listaSpesa.get(c)), Label.RIGHT));
+                this.panel.add(new Label(String.valueOf(listaSpesa.get(c)), Label.LEFT));
             }
         }
 

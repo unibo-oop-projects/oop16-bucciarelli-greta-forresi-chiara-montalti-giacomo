@@ -1,5 +1,6 @@
 package it.unibo.coinquify.file;
 
+import java.io.EOFException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 
 /**
  * Read and write Items.
@@ -22,9 +24,17 @@ public class ItemFile implements Serializable {
     public ItemFile() {
     }
 
+    /**
+     * 
+     * @throws IOException
+     *             in writing
+     */
     public static void writeItems(final List<Item> items) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/shoppinglist.txt")));
-
+        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res\\shoppinglist.txt")));
+        Item itemEmpty = new ItemImpl(" ", " ");
+        if (items.isEmpty()) {
+            oos.writeObject(itemEmpty);
+        }
         for (final Item e : items) {
             oos.writeObject(e);
         }
@@ -40,15 +50,20 @@ public class ItemFile implements Serializable {
      * @throws ClassNotFoundException
      *             if class don't found
      */
-    public static List<Item> readItems() throws ClassNotFoundException, IOException {
+    public static List<Item> readItems() throws ClassNotFoundException, EOFException, IOException {
         final List<Item> items = new ArrayList<>();
 
-        ObjectInputStream ois;
+        ObjectInputStream ois = null;
         try {
-            ois = new ObjectInputStream(new FileInputStream(new File("res/shoppinglist.txt")));
-        } catch (IOException e) {
 
-            e.printStackTrace();
+            ois = new ObjectInputStream(new FileInputStream(new File("res\\shoppinglist.txt")));
+        } catch (EOFException e) {
+
+            writeItems(items);
+            return items;
+        } catch (IOException e2) {
+
+            e2.printStackTrace();
             return items;
         }
 

@@ -12,6 +12,16 @@ import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
 public class ShoppingListControllerImpl implements ShoppingListController {
     private final ShoppingList shoppingList;
 
+    /**
+     * create a new ShoppingList controller.
+     * 
+     * @throws IOException
+     *             if there's an IO exception
+     * @throws ClassNotFoundException
+     *             if the class isn't found
+     * @throws FileNotFoundException
+     *             if the files isn't found
+     */
     public ShoppingListControllerImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
         if (ItemFile.readItems().isEmpty()) {
             this.shoppingList = new ShoppingListImpl();
@@ -20,6 +30,11 @@ public class ShoppingListControllerImpl implements ShoppingListController {
         }
     }
 
+    /*
+     * Save each file update
+     * 
+     * @throws IOException
+     */
     @Override
     public void saveAll() throws IOException {
         ItemFile.writeItems(this.shoppingList.getItems());
@@ -31,6 +46,13 @@ public class ShoppingListControllerImpl implements ShoppingListController {
         this.shoppingList.addItem(new ItemImpl(item, quantity));
     }
 
+    /**
+     * @param item's
+     *            name
+     * @param quantity
+     *            of the item
+     *
+     */
     private void controlFields(final String item, final String quantity) {
         if (item == null || quantity == null) {
             throw new IllegalArgumentException();
@@ -42,8 +64,17 @@ public class ShoppingListControllerImpl implements ShoppingListController {
         return this.shoppingList.getItems();
     }
 
+    /**
+     * @param item
+     * @param item's
+     *            name
+     * @param quantity
+     *            of the item
+     *
+     */
     @Override
-    public void update(final Item item, final String itemString, final String quantity) throws IllegalArgumentException {  
+    public void update(final Item item, final String itemString, final String quantity)
+            throws IllegalArgumentException {
         this.controlFields(itemString, quantity);
         this.shoppingList.updateItem(item, new ItemImpl(itemString, quantity));
     }

@@ -1,6 +1,6 @@
 package it.unibo.coinquify.shoppinglist.view;
 
-import java.awt.Checkbox;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+
+import javax.swing.JCheckBox;
 
 import com.itextpdf.text.Document;
 import com.itextpdf.text.DocumentException;
@@ -22,11 +24,11 @@ public class StrategyImpl implements Strategy {
     public StrategyImpl() {
     }
 
-    public Map<Checkbox, Integer> refresh(Map<Checkbox, Integer> lCheck) {
+    public Map<JCheckBox, Integer> refresh(Map<JCheckBox, Integer> lCheck) {
 
-        Set<Checkbox> res = new HashSet<>(lCheck.keySet());
-        for (Checkbox c : res) {
-            if (c.getState()) {
+        Set<JCheckBox> res = new HashSet<>(lCheck.keySet());
+        for (JCheckBox c : res) {
+            if (c.isSelected()) {
                 lCheck.remove(c);
             }
         }
