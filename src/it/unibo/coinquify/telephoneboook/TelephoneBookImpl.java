@@ -11,11 +11,10 @@ public class TelephoneBookImpl implements TelephoneBook{
     private List<Contact> database;
     private PhoneBookFile file;
 
-    public TelephoneBookImpl() {
+    public TelephoneBookImpl() throws ClassNotFoundException, IOException {
         // TODO Auto-generated constructor stub
-        this.database = new ArrayList<Contact>();
         this.file = new PhoneBookFile();
-        //this.database = this.file.readContacts();
+        this.database = this.file.readContacts();
     }
     @Override
     public void addContact(Contact contact) throws IOException {

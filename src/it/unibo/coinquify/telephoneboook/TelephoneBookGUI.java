@@ -23,7 +23,7 @@ public class TelephoneBookGUI implements PaneGUI {
     public static final int NUMOFCHARACTER = 15; // TODO CHIARA GUARDA QUA
                                                  // LALALALALALALALALALALALALA(LAND)
 
-    public TelephoneBookGUI() {
+    public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
         this.model = new TelephoneBookImpl();
 

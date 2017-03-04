@@ -4,6 +4,8 @@ import java.io.Serializable;
 import java.util.Date;
 
 public class ContactImpl implements Contact, Serializable{
+    
+    private static final long serialVersionUID = -6922110221313970443L;
     private String name;
     private String surname;
     private String fiscalCode;
