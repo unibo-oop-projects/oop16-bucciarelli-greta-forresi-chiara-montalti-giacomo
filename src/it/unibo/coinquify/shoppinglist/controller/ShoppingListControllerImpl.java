@@ -3,6 +3,7 @@ package it.unibo.coinquify.shoppinglist.controller;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
+
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
@@ -57,6 +58,10 @@ public class ShoppingListControllerImpl implements ShoppingListController {
         if (item == null || quantity == null) {
             throw new IllegalArgumentException();
         }
+    }
+    
+    public void remove(final String item, final String quantity) {
+        this.shoppingList.remove( new ItemImpl(item, quantity));
     }
 
     @Override

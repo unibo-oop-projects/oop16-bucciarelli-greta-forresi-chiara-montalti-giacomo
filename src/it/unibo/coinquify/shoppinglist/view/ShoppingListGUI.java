@@ -17,6 +17,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
+
+import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
@@ -48,7 +50,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.strategy = new StrategyImpl();
         this.listaSpesa = new HashMap<>();
-        this.file = new File("res/stampashoppinglist.txt");
+        this.file = new File("res\\stampashoppinglist.txt");
         this.panel.setLayout(new GridLayout(10, 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
@@ -83,8 +85,14 @@ public class ShoppingListGUI implements PaneGUI {
 
         btReset.addActionListener(e -> {
             this.listaSpesa.clear();
-            // TODO: svuotare il file
+            try {
+                ItemFile.writeItems(controller.getItems());
+            } catch (IOException e1) {
+                
+                e1.printStackTrace();
+            }
             this.refreshbt();
+            
         });
 
         btRefresh.addActionListener(e -> {
@@ -139,13 +147,13 @@ public class ShoppingListGUI implements PaneGUI {
             try {
                 JCheckBox c = new JCheckBox(textItem.getText(), false);
                 int i = Integer.parseInt(textQuantity.getText());
-                this.listaSpesa.put(c, i);
+                this.listaSpesa.put(c, i);                                      //aggiunta alla mappa
             } catch (Exception e6) {
                 JOptionPane.showMessageDialog(this.panel, "Errore: Elemento NON corretto, Riprova.");
             }
 
             try {
-                if (item.isPresent()) {
+                if (item.isPresent()) {                                         //aggiunta al file
                     this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
                 } else {
                     this.controller.addItem(textItem.getText(), textQuantity.getText());
@@ -173,12 +181,13 @@ public class ShoppingListGUI implements PaneGUI {
     /*
      * refresh the Panel with the elements
      */
-    public void refreshbt() {
+    public void refreshbt() { //aggiorna il pannello secondo la mappa
         this.panel.removeAll();
         this.strategy.refresh(listaSpesa);
 
         if (this.listaSpesa.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
+            
         } else {
             for (JCheckBox c : listaSpesa.keySet()) {
                 this.panel.add(c);
@@ -188,7 +197,15 @@ public class ShoppingListGUI implements PaneGUI {
 
         this.panel.repaint();
         this.panel.validate();
+//        try {
+//            this.strategy.refreshController(controller);
+//        } catch (ClassNotFoundException | IOException e) {
+//            // TODO Auto-generated catch block
+//            e.printStackTrace();
+//        }
+//        
     }
+    
 
     public void saveAll() throws IOException {
         this.controller.saveAll();

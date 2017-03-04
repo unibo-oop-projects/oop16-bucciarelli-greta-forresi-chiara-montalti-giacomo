@@ -31,4 +31,10 @@ public class ShoppingListImpl implements ShoppingList {
         this.listItem.remove(itemImpl);
     }
 
+    @Override
+    public void remove(Item item) {
+       this.listItem.remove(item);
+        
+    }
+
 }
