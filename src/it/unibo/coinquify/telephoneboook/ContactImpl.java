@@ -25,8 +25,8 @@ public class ContactImpl implements Contact, Serializable {
         this.birthday = birthday;
         this.address = address;
         this.email = email;
-        this.homePhoneNumber = homePhoneNumber;
-        this.workPhoneNumber = workPhoneNumber;
+        this.homePhoneNumber = homePhoneNumber; //TODO Cifre
+        this.workPhoneNumber = workPhoneNumber; //TODO Cifre
     }
 
     @Override

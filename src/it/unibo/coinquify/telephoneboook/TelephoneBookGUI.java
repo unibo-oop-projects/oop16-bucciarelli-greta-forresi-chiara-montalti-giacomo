@@ -1,18 +1,26 @@
 package it.unibo.coinquify.telephoneboook;
 
 import java.awt.BorderLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 import org.jdesktop.swingx.JXDatePicker;
+import org.jdesktop.swingx.JXTable;
+import org.jdesktop.swingx.JXTableHeader;
 
 import it.unibo.coinquify.utils.PaneGUI;
 
@@ -62,10 +70,10 @@ public class TelephoneBookGUI implements PaneGUI {
         });
         temp.add(viewAll);
         this.panel.add(temp);
-        
+
         temp = new JPanel();
         temp.setLayout(new GridLayout(1, 3));
-        
+
         JButton utils = new JButton("Numeri Utili");
         utils.addActionListener(e -> {
             this.viewContacts(this.model.getUtils());
@@ -147,9 +155,11 @@ public class TelephoneBookGUI implements PaneGUI {
                         phoneNumber.getText(), birthday.getDate(), address.getText(), email.getText(),
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
             } catch (IOException e1) {
-                // TODO Auto-generated catch block
+                // TODO Auto-generated catch block o errore di inserimento
+                // tramite frame
                 e1.printStackTrace();
             }
+            // TODO Finestra di "Inserito!"
             frameNewContact.dispose();
         });
 
@@ -159,9 +169,35 @@ public class TelephoneBookGUI implements PaneGUI {
     }
 
     public void viewContacts(final List<Contact> list) {
-        // TODO Da fare
+        JFrame jf = new JFrame();
+        JPanel jp = new JPanel();
+
+        jf.add(jp);
+
+        String[] obj = { "Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
+                "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro" };
+
+        DefaultTableModel tableModel = new DefaultTableModel(obj, 0);
+        JXTable table = new JXTable(tableModel);
+
+        for (Contact contact : list) {
+            Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getSurname(),
+                    contact.getPhoneNumber(), this.adjustDate(contact.getBirthDay()), contact.getAddress(),
+                    contact.getEmail(), contact.getHomePhoneNumber(), contact.getWorkPhoneNumber() };
+            tableModel.addRow(contactObj);
+        }
+        JScrollPane pane = new JScrollPane(table);
+        table.packAll();
+        jp.add(pane);
+        jf.pack();
+        jf.setVisible(true);
     }
-    
+
+    private String adjustDate(final Date toAdjust) {
+        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
+        return formatter.format(toAdjust);
+    }
+
     public TelephoneBook getModel() {
         return this.model;
     }
