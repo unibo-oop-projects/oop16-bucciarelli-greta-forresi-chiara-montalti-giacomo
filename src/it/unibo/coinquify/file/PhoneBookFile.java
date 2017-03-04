@@ -37,6 +37,5 @@ public class PhoneBookFile { // TODO Renderlo Singleton
         } catch (FileNotFoundException e) {
             return new ArrayList<Contact>();
         }
-        
     }
 }

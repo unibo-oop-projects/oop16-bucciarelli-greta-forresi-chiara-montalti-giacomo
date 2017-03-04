@@ -158,11 +158,11 @@ public class TelephoneBookGUI implements PaneGUI {
         frameNewContact.setVisible(true);
     }
 
-    void viewContacts(List<Contact> list) {
+    public void viewContacts(final List<Contact> list) {
         // TODO Da fare
     }
     
-    public TelephoneBook getModel(){
+    public TelephoneBook getModel() {
         return this.model;
     }
 
