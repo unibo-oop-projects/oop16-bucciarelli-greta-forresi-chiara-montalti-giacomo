@@ -15,8 +15,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
+import javax.swing.plaf.OptionPaneUI;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.text.html.Option;
 
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
@@ -177,20 +179,49 @@ public class TelephoneBookGUI implements PaneGUI {
         jf.add(mainJPanel);
 
         String[] obj = { "Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
-                "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro" };
+                "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro", "Modifica", "Elimina" };
 
-        DefaultTableModel tableModel = new DefaultTableModel(obj, 0);
+        DefaultTableModel tableModel = new DefaultTableModel(obj, 0) {
+            public boolean isCellEditable(int row, int column) {
+                if (column > 8) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        };
+
         JXTable table = new JXTable(tableModel);
 
         for (Contact contact : list) {
+            JButton edit = new JButton("Modifica");
+            edit.addActionListener(e -> {
+                editContact(contact);
+            });
             Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getSurname(),
                     contact.getPhoneNumber(), this.adjustDate(contact.getBirthDay()), contact.getAddress(),
                     contact.getEmail(), contact.getHomePhoneNumber(), contact.getWorkPhoneNumber() };
+            // TODO Aggiungi modifica ed elimina
             tableModel.addRow(contactObj);
         }
         JScrollPane pane = new JScrollPane(table);
         table.packAll();
         jp.add(pane);
+        
+        jp = new JPanel();
+        mainJPanel.add(jp,BorderLayout.SOUTH);
+        JButton exportCSV = new JButton("Esporta in CSV");
+        exportCSV.addActionListener(e->{
+            this.model.saveCSV(list);
+        });
+        jp.add(exportCSV);
+        
+        JButton closeWindow = new JButton("Chiudi");
+        closeWindow.addActionListener(e->{
+            jf.dispose();
+        });
+        jp.add(closeWindow);
+        
         jf.pack();
         jf.setVisible(true);
     }
@@ -198,6 +229,31 @@ public class TelephoneBookGUI implements PaneGUI {
     private String adjustDate(final Date toAdjust) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
         return formatter.format(toAdjust);
+    }
+
+    private void editContact(Contact toEdit) {
+        JFrame jf = new JFrame();
+        JPanel jp = new JPanel();
+        JPanel mainJp = new JPanel();
+
+        mainJp.setLayout(new BorderLayout());
+        jp.setLayout(new GridLayout(9, 2));
+        jf.add(mainJp);
+
+        mainJp.add(jp, BorderLayout.CENTER);
+
+        jp.add(new JLabel("Nome: "));
+        JTextField name = new JTextField(4);
+        name.setText(toEdit.getName());
+        jp.add(name);
+
+        jp.add(new JLabel("Cognome: "));
+        JTextField surname = new JTextField(4);
+        surname.setText(toEdit.getSurname());
+        jp.add(surname);
+
+        jf.pack();
+        jp.setVisible(true);
     }
 
     public TelephoneBook getModel() {

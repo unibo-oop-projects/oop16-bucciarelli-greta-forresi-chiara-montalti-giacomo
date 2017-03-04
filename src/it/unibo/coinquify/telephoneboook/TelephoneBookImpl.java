@@ -23,7 +23,7 @@ public class TelephoneBookImpl implements TelephoneBook {
     }
 
     @Override
-    public List<Contact> getContacts(String strToSearch) {
+    public List<Contact> getContacts(final String strToSearch) {
         if (strToSearch == null) {
             return this.database;               //TODO come unmodifiable list?
         } else {
@@ -47,6 +47,12 @@ public class TelephoneBookImpl implements TelephoneBook {
     public List<Contact> getUtils() {
         // TODO Auto-generated method stub
         return null;
+    }
+
+    @Override
+    public void saveCSV(List<Contact> listToSave) {
+        // TODO Auto-generated method stub
+        
     }
 
 }
