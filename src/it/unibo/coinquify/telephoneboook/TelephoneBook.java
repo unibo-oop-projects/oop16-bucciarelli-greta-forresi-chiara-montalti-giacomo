@@ -13,10 +13,7 @@ public interface TelephoneBook {
      * @throws IOException 
      */
     void addContact(Contact contact) throws IOException;
-    /**
-     * 
-     * @return list of all Contacts
-     */
+    
     List<Contact> getContacts(String strToSearch);
     List<Contact> findDuplicates();
     List<Contact> getUtils();

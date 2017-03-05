@@ -17,16 +17,22 @@ public class ContactImpl implements Contact, Serializable {
     private String workPhoneNumber;
 
     public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
-            String address, String email, String homePhoneNumber, String workPhoneNumber) {
+            String address, String email, String homePhoneNumber, String workPhoneNumber)
+            throws IllegalArgumentException {
+        if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
+                || address == null || email == null || homePhoneNumber == null || workPhoneNumber == null
+                || name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
         this.name = name;
         this.surname = surname;
-        this.fiscalCode = fiscalCode;           //TODO Controllare le cifre
-        this.phoneNumber = phoneNumber;         //TODO Controllare non ci siano lettere
+        this.fiscalCode = fiscalCode; // TODO Controllare le cifre
+        this.phoneNumber = phoneNumber; // TODO Controllare non ci siano lettere
         this.birthday = birthday;
         this.address = address;
         this.email = email;
-        this.homePhoneNumber = homePhoneNumber; //TODO Cifre
-        this.workPhoneNumber = workPhoneNumber; //TODO Cifre
+        this.homePhoneNumber = homePhoneNumber; // TODO Cifre
+        this.workPhoneNumber = workPhoneNumber; // TODO Cifre
     }
 
     @Override

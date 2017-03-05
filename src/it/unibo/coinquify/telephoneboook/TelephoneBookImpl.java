@@ -32,6 +32,7 @@ public class TelephoneBookImpl implements TelephoneBook {
                 if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)
                         || contact.getSurname().contains(strToSearch)
                         || contact.getName().concat(" " + contact.getSurname()).contains(strToSearch)) {
+                    //TODO togliere differenze minuscolo maiuscolo
                     temp.add(contact);
                 }
             }

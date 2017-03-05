@@ -139,6 +139,8 @@ public class TelephoneBookGUI implements PaneGUI {
             } catch (IOException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Errore nell'inserimento della persona!");
                 e1.printStackTrace();
+            } catch (IllegalArgumentException e1){
+                JOptionPane.showMessageDialog(frameNewContact, "Argomenti non validi!");
             }
             frameNewContact.dispose();
         });
@@ -154,60 +156,62 @@ public class TelephoneBookGUI implements PaneGUI {
         JPanel jp = new JPanel();
 
         if (list.isEmpty()) {
-            JOptionPane.showMessageDialog(jf, "Nessun contatto trovato per '" + title);
+            JOptionPane.showMessageDialog(jf, "Nessun contatto trovato per '" + title + "'");
             jf.dispose();
-        }
+        } else {
+            mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size() + " (" + title + ")"),
+                    BorderLayout.NORTH);
+            mainJPanel.add(jp, BorderLayout.CENTER);
+            jf.add(mainJPanel);
 
-        mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size() + " (" + title + ")"), BorderLayout.NORTH);
-        mainJPanel.add(jp, BorderLayout.CENTER);
-        jf.add(mainJPanel);
+            String[] obj = { "Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
+                    "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro", "Modifica", "Elimina" };
 
-        String[] obj = { "Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
-                "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro", "Modifica", "Elimina" };
+            DefaultTableModel tableModel = new DefaultTableModel(obj, 0) {
+                /**
+                 * 
+                 */
+                private static final long serialVersionUID = 1949938022433138295L;
 
-        DefaultTableModel tableModel = new DefaultTableModel(obj, 0) {
-            public boolean isCellEditable(int row, int column) {
-                if (column > 8) {
-                    return true;
-                } else {
-                    return false;
+                public boolean isCellEditable(final int row, final int column) {
+                    return column > 8;
                 }
+            };
+
+            JXTable table = new JXTable(tableModel);
+
+            for (Contact contact : list) {
+                JButton edit = new JButton("Modifica");
+                edit.addActionListener(e -> {
+                    editContact(contact);
+                });
+                Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
+                        contact.getPhoneNumber(), this.adjustDate(contact.getBirthDay()), contact.getAddress(),
+                        contact.getEmail(), contact.getHomePhoneNumber(), contact.getWorkPhoneNumber() };
+                // TODO Aggiungi modifica ed elimina
+                tableModel.addRow(contactObj);
             }
-        };
+            JScrollPane pane = new JScrollPane(table);
+            table.packAll();
+            jp.add(pane);
 
-        JXTable table = new JXTable(tableModel);
-
-        for (Contact contact : list) {
-            JButton edit = new JButton("Modifica");
-            edit.addActionListener(e -> {
-                editContact(contact);
+            jp = new JPanel();
+            mainJPanel.add(jp, BorderLayout.SOUTH);
+            JButton exportCSV = new JButton("Esporta in CSV");
+            exportCSV.addActionListener(e -> {
+                this.model.saveCSV(list);
             });
-            Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
-                    contact.getPhoneNumber(), this.adjustDate(contact.getBirthDay()), contact.getAddress(),
-                    contact.getEmail(), contact.getHomePhoneNumber(), contact.getWorkPhoneNumber() };
-            // TODO Aggiungi modifica ed elimina
-            tableModel.addRow(contactObj);
+            jp.add(exportCSV);
+
+            JButton closeWindow = new JButton("Chiudi");
+            closeWindow.addActionListener(e -> {
+                jf.dispose();
+            });
+            jp.add(closeWindow);
+
+            jf.pack();
+            jf.setVisible(true);
         }
-        JScrollPane pane = new JScrollPane(table);
-        table.packAll();
-        jp.add(pane);
-
-        jp = new JPanel();
-        mainJPanel.add(jp, BorderLayout.SOUTH);
-        JButton exportCSV = new JButton("Esporta in CSV");
-        exportCSV.addActionListener(e -> {
-            this.model.saveCSV(list);
-        });
-        jp.add(exportCSV);
-
-        JButton closeWindow = new JButton("Chiudi");
-        closeWindow.addActionListener(e -> {
-            jf.dispose();
-        });
-        jp.add(closeWindow);
-
-        jf.pack();
-        jf.setVisible(true);
     }
 
     private String adjustDate(final Date toAdjust) {
@@ -215,7 +219,7 @@ public class TelephoneBookGUI implements PaneGUI {
         return formatter.format(toAdjust);
     }
 
-    private void editContact(Contact toEdit) {
+    private void editContact(final Contact toEdit) {
         JFrame jf = new JFrame();
         JPanel jp = new JPanel();
         JPanel mainJp = new JPanel();
