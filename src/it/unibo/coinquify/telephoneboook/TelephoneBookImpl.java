@@ -25,11 +25,13 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public List<Contact> getContacts(final String strToSearch) {
         if (strToSearch == null) {
-            return this.database;               //TODO come unmodifiable list?
+            return this.database; // TODO come unmodifiable list?
         } else {
             List<Contact> temp = new ArrayList<Contact>();
             for (Contact contact : this.database) {
-                if (contact.getPhoneNumber().contains(strToSearch)) {
+                if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)
+                        || contact.getSurname().contains(strToSearch)
+                        || contact.getName().concat(" " + contact.getSurname()).contains(strToSearch)) {
                     temp.add(contact);
                 }
             }
@@ -52,7 +54,7 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public void saveCSV(List<Contact> listToSave) {
         // TODO Auto-generated method stub
-        
+
     }
 
 }

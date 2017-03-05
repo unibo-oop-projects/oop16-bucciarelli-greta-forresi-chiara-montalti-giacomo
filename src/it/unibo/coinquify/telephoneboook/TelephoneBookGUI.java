@@ -12,6 +12,7 @@ import java.util.List;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
@@ -22,23 +23,22 @@ import javax.swing.text.html.Option;
 
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
-import org.jdesktop.swingx.JXTableHeader;
 
+import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
 
 public class TelephoneBookGUI implements PaneGUI {
     private JPanel panel;
     private TelephoneBook model;
 
-    public static final int NUMOFCHARACTER = 15; // TODO CHIARA GUARDA QUA
-                                                 // LALALALALALALALALALALALALA(LAND)
+    public static final int NUMOFCHARACTER = 15;
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
         this.model = new TelephoneBookImpl();
 
         // Setting the layout of main panel
-        this.panel.setLayout(new GridLayout(3, 1));
+        this.panel.setLayout(new GridLayout(2, 1));
 
         // Adding searchbox
         JPanel temp = new JPanel();
@@ -48,46 +48,26 @@ public class TelephoneBookGUI implements PaneGUI {
         temp.add(stringToSearch);
         temp.add(search);
         search.addActionListener(e -> {
-            this.viewContacts(this.model.getContacts(stringToSearch.getText()));
-        }); // TODO add combobox implementation
+            this.viewContacts(this.model.getContacts(stringToSearch.getText()), stringToSearch.getText());
+        });
         this.panel.add(temp);
 
-        // Create buttons
-        temp = new JPanel(new GridLayout(1, 6));
+        // Create new Panel for buttons
+        temp = new JPanel(new GridLayout(1, 2));
+
+        // Add Button to create a new contact
         JButton addNew = new JButton("Aggiungi Nuovo Contatto");
         addNew.addActionListener(e -> {
             this.addNewContact();
         });
         temp.add(addNew);
 
+        // Add button to list all contacts
         JButton viewAll = new JButton("Visualizza Tutti i contatti");
         viewAll.addActionListener(e -> {
-            this.viewContacts(this.model.getContacts(null)); // TODO
-                                                             // il
-                                                             // null
-                                                             // non
-                                                             // va
-                                                             // molto
-                                                             // bene
+            this.viewContacts(this.model.getContacts(null), "Tutti i contatti");
         });
         temp.add(viewAll);
-        this.panel.add(temp);
-
-        temp = new JPanel();
-        temp.setLayout(new GridLayout(1, 3));
-
-        JButton utils = new JButton("Numeri Utili");
-        utils.addActionListener(e -> {
-            this.viewContacts(this.model.getUtils());
-
-        });
-        temp.add(utils);
-
-        JButton findDuplucates = new JButton("Ricerca duplicati");
-        findDuplucates.addActionListener(e -> {
-            this.viewContacts(this.model.findDuplicates());
-        });
-        temp.add(findDuplucates);
 
         this.panel.add(temp);
     }
@@ -114,7 +94,8 @@ public class TelephoneBookGUI implements PaneGUI {
 
         jp.add(new JLabel("Numero telefonico: "));
         JTextField phoneNumber = new JTextField(4);
-        // TODO impostare lunghezza massima
+        phoneNumber.setDocument(new JTextFieldLimit(15)); // To limit the number
+                                                          // of characters
         jp.add(phoneNumber);
 
         jp.add(new JLabel("Indirizzo: "));
@@ -123,11 +104,8 @@ public class TelephoneBookGUI implements PaneGUI {
 
         final JXDatePicker birthday = new JXDatePicker();
         birthday.getEditor().setText("\n");
-        birthday.setDate(Calendar.getInstance().getTime()); // TODO Impostare
-                                                            // per bene, al
-                                                            // massimo cambiare
-                                                            // tipo
-
+        birthday.setDate(Calendar.getInstance().getTime()); // TODO Cambiare
+                                                            // picker
         jp.add(new JLabel("Data di Nascita: "));
         jp.add(birthday);
 
@@ -137,17 +115,18 @@ public class TelephoneBookGUI implements PaneGUI {
 
         jp.add(new JLabel("Codice Fiscale: "));
         JTextField fiscalCode = new JTextField(4);
-        // TODO impostare numero massimo di caratteri
+        fiscalCode.setDocument(new JTextFieldLimit(16)); // To limit the number
+                                                         // of characterss
         jp.add(fiscalCode);
 
         jp.add(new JLabel("Numero di Casa: "));
         JTextField homePhoneNumber = new JTextField(4);
-        // TODO impostare lunghezza massima
+        // TODO impostare lunghezza massima?
         jp.add(homePhoneNumber);
 
         jp.add(new JLabel("Numero del Lavoro: "));
         JTextField workPhoneNumber = new JTextField(4);
-        // TODO impostare lunghezza massima
+        // TODO impostare lunghezza massima?
         jp.add(workPhoneNumber);
 
         JButton addContact = new JButton("Aggiungi");
@@ -156,12 +135,11 @@ public class TelephoneBookGUI implements PaneGUI {
                 this.model.addContact(new ContactImpl(name.getText(), surname.getText(), fiscalCode.getText(),
                         phoneNumber.getText(), birthday.getDate(), address.getText(), email.getText(),
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
+                JOptionPane.showMessageDialog(frameNewContact, "Contatto inserito!");
             } catch (IOException e1) {
-                // TODO Auto-generated catch block o errore di inserimento
-                // tramite frame
+                JOptionPane.showMessageDialog(frameNewContact, "Errore nell'inserimento della persona!");
                 e1.printStackTrace();
             }
-            // TODO Finestra di "Inserito!"
             frameNewContact.dispose();
         });
 
@@ -170,11 +148,17 @@ public class TelephoneBookGUI implements PaneGUI {
         frameNewContact.setVisible(true);
     }
 
-    public void viewContacts(final List<Contact> list) {
+    public void viewContacts(final List<Contact> list, String title) {
         JFrame jf = new JFrame();
         JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
 
+        if (list.isEmpty()) {
+            JOptionPane.showMessageDialog(jf, "Nessun contatto trovato per '" + title);
+            jf.dispose();
+        }
+
+        mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size() + " (" + title + ")"), BorderLayout.NORTH);
         mainJPanel.add(jp, BorderLayout.CENTER);
         jf.add(mainJPanel);
 
@@ -198,7 +182,7 @@ public class TelephoneBookGUI implements PaneGUI {
             edit.addActionListener(e -> {
                 editContact(contact);
             });
-            Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getSurname(),
+            Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
                     contact.getPhoneNumber(), this.adjustDate(contact.getBirthDay()), contact.getAddress(),
                     contact.getEmail(), contact.getHomePhoneNumber(), contact.getWorkPhoneNumber() };
             // TODO Aggiungi modifica ed elimina
@@ -207,21 +191,21 @@ public class TelephoneBookGUI implements PaneGUI {
         JScrollPane pane = new JScrollPane(table);
         table.packAll();
         jp.add(pane);
-        
+
         jp = new JPanel();
-        mainJPanel.add(jp,BorderLayout.SOUTH);
+        mainJPanel.add(jp, BorderLayout.SOUTH);
         JButton exportCSV = new JButton("Esporta in CSV");
-        exportCSV.addActionListener(e->{
+        exportCSV.addActionListener(e -> {
             this.model.saveCSV(list);
         });
         jp.add(exportCSV);
-        
+
         JButton closeWindow = new JButton("Chiudi");
-        closeWindow.addActionListener(e->{
+        closeWindow.addActionListener(e -> {
             jf.dispose();
         });
         jp.add(closeWindow);
-        
+
         jf.pack();
         jf.setVisible(true);
     }
