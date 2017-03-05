@@ -85,6 +85,7 @@ public class ShoppingListGUI implements PaneGUI {
 
         btReset.addActionListener(e -> {
             this.listaSpesa.clear();
+            this.file.delete();
             try {
                 ItemFile.writeItems(controller.getItems());
             } catch (IOException e1) {
@@ -183,7 +184,7 @@ public class ShoppingListGUI implements PaneGUI {
      */
     public void refreshbt() { //aggiorna il pannello secondo la mappa
         this.panel.removeAll();
-        this.strategy.refresh(listaSpesa);
+        this.strategy.refresh(listaSpesa, controller);
 
         if (this.listaSpesa.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));

@@ -9,11 +9,13 @@ import javax.swing.JCheckBox;
 
 import com.itextpdf.text.DocumentException;
 
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+
 //import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 
 public interface Strategy {
 
-    Map<JCheckBox, Integer> refresh(Map<JCheckBox, Integer> lCheck);
+    void refresh(Map<JCheckBox, Integer> lCheck, ShoppingListController controller);
     void createPDF(File file) throws FileNotFoundException, DocumentException, IOException;
    // ShoppingListController refreshController(ShoppingListController cont) throws FileNotFoundException, ClassNotFoundException, IOException;
   

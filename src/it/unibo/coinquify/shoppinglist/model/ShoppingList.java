@@ -19,4 +19,5 @@ public interface ShoppingList {
     
     void updateItem(final Item item, final ItemImpl itemImpl);
     void remove(Item item);
+    void removeAll();
 }

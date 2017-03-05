@@ -1,14 +1,14 @@
 package it.unibo.coinquify.shoppinglist.view;
 
-
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
@@ -19,41 +19,48 @@ import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.shoppinglist.model.ItemImpl;
+
 //import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 
 public class StrategyImpl implements Strategy {
     private String l = null;
-    private Map<JCheckBox, Integer> lRem = new HashMap<>();
+    List<Item> tmp = new ArrayList<>();
 
     public StrategyImpl() {
     }
 
-    public Map<JCheckBox, Integer> refresh(Map<JCheckBox, Integer> lCheck) {
+    public void refresh(Map<JCheckBox, Integer> lCheck, ShoppingListController controller) {
 
-     //   Set<Entry<JCheckBox, Integer>> res = new HashSet<>(lCheck.entrySet());
         Set<JCheckBox> res = new HashSet<>(lCheck.keySet());
-     //   for (Entry<JCheckBox, Integer> c : res) {
-        for(JCheckBox c : res){
-          //  if (c.getKey().isSelected()) {
-                if(c.isSelected()){
-                lCheck.remove(c); //rimuovo l'elemento dalla mappa
-                
-               /* lRem.put(c.getKey(), c.getValue());*/
+
+        for (JCheckBox c : res) {
+
+            if (c.isSelected()) {
+                lCheck.remove(c); // rimuovo l'elemento dalla mappa
+
             }
+            Set<Entry<JCheckBox, Integer>> res1 = new HashSet<>(lCheck.entrySet());
+            for (Entry<JCheckBox, Integer> i : res1) {
+                tmp.add(new ItemImpl(i.getKey().getText(), String.valueOf(i.getValue())));
+            }
+            
+            //svuoto il file
+            try {
+                FileWriter fw = new FileWriter("res\\shoppinglist.bin");
+                fw.close();
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
+            controller.refresh(tmp);
+            
+            
         }
-        return lCheck;
+
     }
-    /*
-    public ShoppingListController refreshController(ShoppingListController cont) throws FileNotFoundException, ClassNotFoundException, IOException{
-        Set<Entry<JCheckBox, Integer>> res1 = new HashSet<>(lRem.entrySet());
-        for (Entry<JCheckBox, Integer> c : res1) {
-            cont.remove(c.getKey().getText(), String.valueOf(c.getValue()));
-        }
-        
-        return cont;
-        
-    }*/
- 
 
     public void createPDF(final File file) throws DocumentException, IOException {
         Document documentPDF = new Document(PageSize.A4);
@@ -65,7 +72,7 @@ public class StrategyImpl implements Strategy {
             documentPDF.add(new Paragraph(l));
             documentPDF.add(new Paragraph("/n"));
         }
-        
+
         documentPDF.close();
         out.close();
     }

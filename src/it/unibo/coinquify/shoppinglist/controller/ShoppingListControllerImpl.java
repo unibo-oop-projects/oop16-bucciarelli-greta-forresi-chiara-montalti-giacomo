@@ -39,7 +39,9 @@ public class ShoppingListControllerImpl implements ShoppingListController {
     @Override
     public void saveAll() throws IOException {
         ItemFile.writeItems(this.shoppingList.getItems());
+       
     }
+    
 
     @Override
     public void addItem(final String item, final String quantity) throws IllegalArgumentException {
@@ -60,6 +62,16 @@ public class ShoppingListControllerImpl implements ShoppingListController {
         }
     }
     
+   
+    /*
+     * 
+     * @param item's
+     *            name
+     * @param quantity
+     * 
+     * remove an element from shoppingList
+     * 
+     * */
     public void remove(final String item, final String quantity) {
         this.shoppingList.remove( new ItemImpl(item, quantity));
     }
@@ -83,4 +95,21 @@ public class ShoppingListControllerImpl implements ShoppingListController {
         this.controlFields(itemString, quantity);
         this.shoppingList.updateItem(item, new ItemImpl(itemString, quantity));
     }
+    
+    /**
+     * @param List<item> with the refresh elements
+     * 
+     *
+     */
+    @Override
+    public void refresh(List<Item> itemList) {
+        this.shoppingList.removeAll();
+        for(Item i : itemList){
+        this.shoppingList.addItem(i);
+        }
+        
+        
+    }
+    
+    
 }

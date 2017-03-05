@@ -30,13 +30,14 @@ public class ItemFile implements Serializable {
      *             in writing
      */
     public static void writeItems(final List<Item> items) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res\\shoppinglist.txt")));
+        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res\\shoppinglist.bin")));
         Item itemEmpty = new ItemImpl(" ", " ");
         if (items.isEmpty()) {
             oos.writeObject(itemEmpty);
         }
         for (final Item e : items) {
             oos.writeObject(e);
+            oos.writeObject("\n");
         }
         oos.writeObject(null);
         oos.close();
@@ -56,7 +57,7 @@ public class ItemFile implements Serializable {
         ObjectInputStream ois = null;
         try {
 
-            ois = new ObjectInputStream(new FileInputStream(new File("res\\shoppinglist.txt")));
+            ois = new ObjectInputStream(new FileInputStream(new File("res\\shoppinglist.bin")));
         } catch (EOFException e) {
 
             writeItems(items);
