@@ -23,11 +23,11 @@ public interface Calendar {
 
     /**
      * 
-     * @param day
+     * @param startDate
      *            to see events
-     * @return list of events for this day
+     * @return list of events starting this day
      */
-    List<Event> getEventsForADay(Date day);
+    List<Event> getEventsStartingInADay(Date startDate);
 
     /**
      * Remove an event.
@@ -41,8 +41,19 @@ public interface Calendar {
      * 
      * @param event
      *            to update
-     * @param eventImpl
-     *            new event
+     * @param eventChanged
+     *            new event informations
      */
-    void updateEvent(Event event, EventImpl eventImpl);
+    void updateEvent(Event event, Event eventChanged);
+
+    /**
+     * delete all no active events..
+     */
+    void deleteOldEvents();
+
+    /**
+     * 
+     * @return a list of current event, now in progress
+     */
+    List<Event> getCurrentEvents();
 }

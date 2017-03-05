@@ -31,8 +31,7 @@ public class MansionManagerControllerImpl implements MansionMangerController {
 
     private void controlFields(final Mansion mansionToControl, final RoomMate roomMate) {
 
-        if (mansionToControl.getStartTime() == null || mansionToControl.getEndTime() == null
-                || mansionToControl.getEndTime().before(mansionToControl.getStartTime())) {
+        if (!mansionToControl.getEndTime().after(mansionToControl.getStartTime())) {
             throw new IllegalArgumentException();
         }
         // non va se il coinquilino è già impegnato in quel giorno e orario

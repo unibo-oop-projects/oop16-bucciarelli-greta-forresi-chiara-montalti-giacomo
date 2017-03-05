@@ -2,6 +2,7 @@ package it.unibo.coinquify.home;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
@@ -9,7 +10,7 @@ import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
-
+import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import java.awt.BorderLayout;
 import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
@@ -19,6 +20,7 @@ import java.io.IOException;
  * The main GUI.
  */
 public class HomeGUI extends JFrame {
+    private static final int BALANCE = 5;
     /**
      * 
      */
@@ -51,19 +53,27 @@ public class HomeGUI extends JFrame {
 
         /* now i add a tabbed pane to home gui, with the calendar panel */
         final CalendarGUI calendar = new CalendarGUI();
-        this.home.setCalendar(calendar.getController().getModel());
         tabbedPane.addTab("Calendario", calendar.getPanel());
         tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
         /* end */
 
-        final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates());
+        final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates(), this);
         this.home.setMansionManagerGUI(mansionManager);
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
+
         tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
 
         final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
         tabbedPane.addTab("Rubrica", telephoneBook.getPanel());
         tabbedPane.setMnemonicAt(3, KeyEvent.VK_4);
+
+        final ShoppingListGUI shoppingList = new ShoppingListGUI();
+        tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
+        tabbedPane.setMnemonicAt(4, KeyEvent.VK_5);
+
+        // final Balance
+        tabbedPane.addTab("Balance", new JPanel());
+        tabbedPane.setMnemonicAt(BALANCE, KeyEvent.VK_6);
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

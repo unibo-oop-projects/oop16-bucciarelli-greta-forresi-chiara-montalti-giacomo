@@ -3,6 +3,7 @@ package it.unibo.coinquify.roommates.model;
 import java.util.Date;
 import java.util.List;
 
+import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 
 /**
@@ -35,7 +36,7 @@ public interface RoomMate extends Person {
      * 
      * @return the RoomMate's room
      */
-    String getRoom();
+    Room getRoom();
 
     /**
      * Set RoomMate name.
@@ -75,7 +76,7 @@ public interface RoomMate extends Person {
      * @param room
      *            to set
      */
-    void setRoom(String room);
+    void setRoom(Room room);
 
     /**
      * Set RoomMate birthDay.

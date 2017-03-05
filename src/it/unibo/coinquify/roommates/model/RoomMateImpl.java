@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 
 /**
@@ -19,8 +20,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private String name;
     private String surname;
     private String fiscalCode;
-    // TODO it could be a room enum or others
-    private String room;
+    private Room room;
     private Date birthDay;
     private final List<Mansion> mansions;
     private String phoneNumber;
@@ -40,7 +40,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
      * @param birthDay
      *            of room mate
      */
-    public RoomMateImpl(final String name, final String surname, final String fiscalCode, final String room,
+    public RoomMateImpl(final String name, final String surname, final String fiscalCode, final Room room,
             final String phoneNumber, final Date birthDay) {
         this.name = name;
         this.surname = surname;
@@ -72,7 +72,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     }
 
     @Override
-    public String getRoom() {
+    public Room getRoom() {
         return this.room;
     }
 
@@ -122,12 +122,30 @@ public class RoomMateImpl implements RoomMate, Serializable {
     }
 
     @Override
-    public void setRoom(final String room) {
+    public void setRoom(final Room room) {
         this.room = room;
     }
 
     @Override
     public void setBirthDay(final Date birthDay) {
         this.birthDay = birthDay;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        return obj != null && this.getName().equals(((RoomMate) obj).getName())
+                && this.getSurname().equals(((RoomMate) obj).getSurname())
+                && this.getFiscalCode().equals(((RoomMate) obj).getFiscalCode())
+                && this.getPhoneNumber().equals(((RoomMate) obj).getPhoneNumber())
+                && this.getRoom().equals(((RoomMate) obj).getRoom())
+                //&& this.getMansions().equals(((RoomMate) obj).getMansions())
+                && this.getBirthDay().equals(((RoomMate) obj).getBirthDay());
+    }
+
+    @Override
+    public int hashCode() {
+        return this.getName().hashCode() + this.getSurname().hashCode() + this.getFiscalCode().hashCode()
+                + this.getPhoneNumber().hashCode() + this.getRoom().hashCode() + this.getBirthDay().hashCode()
+                + this.getMansions().hashCode() + 1;
     }
 }

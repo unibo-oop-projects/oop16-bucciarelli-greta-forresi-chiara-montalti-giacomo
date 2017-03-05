@@ -34,22 +34,6 @@ public interface Mansion {
     DayOfWeek getDayOfWeek();
 
     /**
-     * Set mansion start time.
-     * 
-     * @param startTime
-     *            to set
-     */
-    void setStartTime(Time startTime);
-
-    /**
-     * Set mansion end time.
-     * 
-     * @param endTime
-     *            to set.
-     */
-    void setEndTime(Time endTime);
-
-    /**
      * Text of mansion button.
      * 
      * @param roomMate

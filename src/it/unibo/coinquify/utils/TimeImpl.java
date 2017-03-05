@@ -7,6 +7,8 @@ import java.io.Serializable;
  */
 public class TimeImpl implements Time, Serializable {
     private static final int MIDNIGHT = 24;
+    private static final int MINUTES_IN_HOUR = 60;
+    // private static final int MIDNIGHT = 24;
     /**
      * 
      */
@@ -54,40 +56,17 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public boolean before(final Time time) {
-        int timeH = time.getHour();
-        if (time.getHour() == 0) {
-            timeH = MIDNIGHT;
-        }
-        int thisH = this.hour;
-        if (thisH == 0) {
-            thisH = MIDNIGHT;
-        }
-        // 00:00 is after 00:01
-        if (thisH == MIDNIGHT && timeH == MIDNIGHT && this.getMinutes() == 0) {
-            return false;
-        }
-        return thisH < timeH || (this.getHour() == time.getHour() && this.getMinutes() < time.getMinutes());
+        return this.getAllMinutes() < time.getAllMinutes();
     }
 
     @Override
     public boolean after(final Time time) {
-        int timeH = time.getHour();
-        if (time.getHour() == 0) {
-            timeH = MIDNIGHT;
-        }
-        int thisH = this.hour;
-        if (thisH == 0) {
-            thisH = MIDNIGHT;
-        }
-        // 00:00 is after 00:01
-        return (thisH == MIDNIGHT && timeH == MIDNIGHT && this.getMinutes() == 0) || (thisH > timeH)
-                || (this.getHour() == time.getHour() && this.getMinutes() > time.getMinutes());
+        return this.getAllMinutes() > time.getAllMinutes();
     }
 
     @Override
     public boolean equals(final Object obj) {
-        return obj != null && this.getHour() == ((Time) obj).getHour()
-                && this.getMinutes() == ((Time) obj).getMinutes();
+        return obj != null && this.getAllMinutes() == ((Time) obj).getAllMinutes();
     }
 
     @Override
@@ -98,5 +77,13 @@ public class TimeImpl implements Time, Serializable {
     @Override
     public String toString() {
         return this.getHour() + ":" + this.getMinutes();
+    }
+
+    @Override
+    public int getAllMinutes() {
+        if (this.getHour() == 0 && this.getMinutes() == 0) {
+            return TimeImpl.MIDNIGHT * TimeImpl.MINUTES_IN_HOUR;
+        }
+        return this.getHour() * TimeImpl.MINUTES_IN_HOUR + this.getMinutes();
     }
 }

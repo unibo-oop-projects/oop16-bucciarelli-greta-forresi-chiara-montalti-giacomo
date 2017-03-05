@@ -10,9 +10,15 @@ import it.unibo.coinquify.utils.Time;
 public interface Event {
     /**
      * 
-     * @return the date
+     * @return the start date
      */
-    Date getDate();
+    Date getStartDate();
+
+    /**
+     * 
+     * @return the end date
+     */
+    Date getEndDate();
 
     /**
      * 
@@ -45,12 +51,20 @@ public interface Event {
     String getDescription();
 
     /**
-     * Modify event date.
+     * Modify event start date.
      * 
-     * @param date
+     * @param startDate
      *            to set
      */
-    void setDate(Date date);
+    void setStartDate(Date startDate);
+
+    /**
+     * Modify event end date.
+     * 
+     * @param endDate
+     *            to set
+     */
+    void setEndDate(Date endDate);
 
     /**
      * Modify event start time.
@@ -91,4 +105,11 @@ public interface Event {
      *            to set
      */
     void setLocation(String location);
+
+    /**
+     * 
+     * @return true if event isn't passed
+     */
+    boolean isActive();
+
 }

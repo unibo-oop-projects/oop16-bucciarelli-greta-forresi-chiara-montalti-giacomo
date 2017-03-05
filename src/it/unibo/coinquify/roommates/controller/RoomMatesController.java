@@ -3,6 +3,7 @@ package it.unibo.coinquify.roommates.controller;
 import javax.naming.OperationNotSupportedException;
 
 import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 /**
  * Room mates controller interface.
@@ -27,8 +28,10 @@ public interface RoomMatesController {
      *            new room mate
      * @throws IllegalArgumentException
      *             if args aren't ok
+     * @throws PhoneNumberPresentException
+     *             if the phone number is equal to another inserted phone number
      */
-    void add(RoomMate newRoomMate) throws IllegalArgumentException;
+    void add(RoomMate newRoomMate) throws IllegalArgumentException, PhoneNumberPresentException;
 
     /**
      * 
@@ -38,7 +41,9 @@ public interface RoomMatesController {
      *            with new fields uptated
      * @throws IllegalArgumentException
      *             if args aren't ok
+     * @throws PhoneNumberPresentException
+     *             if the phone number is equal to another inserted phone number
      */
-    void update(RoomMate roomMate, RoomMate newRoomMate) throws IllegalArgumentException;
+    void update(RoomMate roomMate, RoomMate newRoomMate) throws IllegalArgumentException, PhoneNumberPresentException;
 
 }

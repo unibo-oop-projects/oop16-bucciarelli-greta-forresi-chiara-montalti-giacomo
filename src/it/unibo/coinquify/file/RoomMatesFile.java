@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import it.unibo.coinquify.roommates.model.RoomMate;
+
 /**
  * Read and write room mates.
  */

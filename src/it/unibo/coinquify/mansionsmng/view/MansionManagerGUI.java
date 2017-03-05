@@ -42,15 +42,18 @@ public class MansionManagerGUI implements PaneGUI {
     private final Set<RoomMate> roomMates;
     private final MansionMangerController controller;
     private final Map<DayOfWeek, JPanel> panelDay;
+    private final JFrame mainFrame;
 
     /**
      * Construct a new mansion manager GUI.
      * 
      * @param roomMates
      *            set
+     * @param mainFrame of home
      */
-    public MansionManagerGUI(final Set<RoomMate> roomMates) {
+    public MansionManagerGUI(final Set<RoomMate> roomMates, final JFrame mainFrame) {
         this.panelDay = new HashMap<>();
+        this.mainFrame = mainFrame;
         this.roomMates = roomMates;
         this.controller = new MansionManagerControllerImpl(roomMates);
         this.mainPanel = new JPanel(new BorderLayout());
@@ -101,14 +104,12 @@ public class MansionManagerGUI implements PaneGUI {
         saveBtn.addActionListener(e -> {
             try {
                 this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
-
                         this.controller.addMansion(
                                 new MansionImpl((MansionType) activityCb.getSelectedItem(),
                                         new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
                                         new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()),
                                         DayOfWeek.values()[dayCb.getSelectedIndex()]),
                                 (RoomMate) roomMateCb.getSelectedItem()));
-                // TODO resize panel
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
             }
@@ -155,6 +156,7 @@ public class MansionManagerGUI implements PaneGUI {
         mansionBtn.addActionListener(e -> this.displayMansion(mansion, rm, mansionBtn));
         mansionBtn.setSize(mansionBtn.getPreferredSize());
         this.panelDay.get(mansion.getDayOfWeek()).add(mansionBtn);
+        this.mainFrame.pack();
     }
 
     private void displayMansion(final Mansion mansion, final RoomMate rm, final JButton sourceBtn) {
@@ -176,9 +178,13 @@ public class MansionManagerGUI implements PaneGUI {
 
         final JButton deleteBtn = new JButton("Elimina");
         deleteBtn.addActionListener(e -> {
-            controller.deleteMansion(mansion, rm);
-            this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
-            displayMansionFrame.dispose();
+            if (JOptionPane.showConfirmDialog(null, "Sei sicuro di cancellare questa attività?", "Attenzione",
+                    JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                controller.deleteMansion(mansion, rm);
+                this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
+                this.mainFrame.pack();
+                displayMansionFrame.dispose();
+            }
         });
 
         displayMansionPanel.add(deleteBtn);
