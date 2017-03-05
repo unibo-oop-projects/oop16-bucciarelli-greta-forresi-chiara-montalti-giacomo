@@ -33,19 +33,17 @@ public class ShoppingListImpl implements ShoppingList {
 
     @Override
     public void remove(Item item) {
-       this.listItem.remove(item);
-        
+        this.listItem.remove(item);
+
     }
 
     @Override
     public void removeAll() {
         List<Item> res = new ArrayList<>(listItem);
-        for(Item i : res){
+        for (Item i : res) {
             this.listItem.remove(i);
         }
-         
-     }
-        
+
     }
 
-
+}

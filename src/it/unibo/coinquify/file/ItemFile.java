@@ -35,7 +35,6 @@ public class ItemFile implements Serializable {
 
     private ItemFile() {
     }
-    
 
     public static Map<JCheckBox, Integer> read(File file) throws IOException {
         String i = " ", q = "0";
@@ -44,19 +43,11 @@ public class ItemFile implements Serializable {
         try (BufferedReader out = new BufferedReader(new FileReader(file))) {
 
             while ((i = out.readLine()) != null) {
-
-               // if (!flag) {
-                   //flag = true;
-               // } else {
-                    q = out.readLine();
-                    //flag = false;
-                //}
-
+                q = out.readLine();
                 res.put(new JCheckBox(i, false), Integer.parseInt(q));
             }
 
         } catch (FileNotFoundException e) {
-
             e.printStackTrace();
         }
         return res;
@@ -99,7 +90,7 @@ public class ItemFile implements Serializable {
         }
         for (final Item e : items) {
             oos.writeObject(e);
-            
+
         }
         oos.writeObject(null);
         oos.close();

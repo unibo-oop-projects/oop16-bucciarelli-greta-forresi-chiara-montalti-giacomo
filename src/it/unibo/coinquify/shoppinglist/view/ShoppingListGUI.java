@@ -50,7 +50,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.strategy = new StrategyImpl();
-       
+
         this.listaSpesa = new HashMap<>();
         this.file = new File("res\\stampashoppinglist.bin");
         this.filetxt = new File("res\\shoppinglist.txt");
@@ -62,11 +62,11 @@ public class ShoppingListGUI implements PaneGUI {
         this.mainPanel.add(BorderLayout.CENTER, panel);
         this.mainPanel.add(BorderLayout.SOUTH, panelSouth);
         this.mainPanel.setVisible(true);
-        this.panelSouth.setVisible(true); 
-        
-        if(ItemFile.read(filetxt).isEmpty()){
+        this.panelSouth.setVisible(true);
+
+        if (ItemFile.read(filetxt).isEmpty()) {
             this.listaSpesa = new HashMap<>();
-        }else{
+        } else {
             this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
         }
         this.mainDisplay();
@@ -77,7 +77,7 @@ public class ShoppingListGUI implements PaneGUI {
      * Main DIsplay
      */
     private void mainDisplay() throws ClassNotFoundException, IOException {
-        JButton btRefresh = new JButton("Refresh");
+        JButton btRefresh = new JButton("Aggiorna Lista");
         JButton btAdd = new JButton("Aggiungi");
         JButton btStampa = new JButton("Salva Lista");
         JButton btReset = new JButton("Svuota Lista");
@@ -85,11 +85,10 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btRefresh);
         this.panelSouth.add(btStampa);
         this.panelSouth.add(btReset);
-
+        this.refreshbt();
         btAdd.addActionListener(e -> {
             this.displayAddItem(Optional.empty());
             this.refreshbt();
-            
 
         });
 
@@ -99,30 +98,31 @@ public class ShoppingListGUI implements PaneGUI {
             try {
                 ItemFile.writeItems(controller.getItems());
             } catch (IOException e1) {
-                
+
                 e1.printStackTrace();
             }
             this.refreshbt();
-        
+
         });
 
         btRefresh.addActionListener(e -> {
             this.refreshbt();
-           
+
         });
 
         btStampa.addActionListener(e -> {
             try {
-                this.strategy.createPDF(file);
+                this.strategy.createPDF(filetxt);
+                JOptionPane.showMessageDialog(this.panel, "FILE PDF CREATO NELLA TUA HOME");
             } catch (DocumentException e1) {
-
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - DocumentException");
+                e1.printStackTrace();
             } catch (IOException e2) {
-
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - IOException");
+                e2.printStackTrace();
             }
             this.refreshbt();
-          
+
         });
     }
 
@@ -160,13 +160,13 @@ public class ShoppingListGUI implements PaneGUI {
             try {
                 JCheckBox c = new JCheckBox(textItem.getText(), false);
                 int i = Integer.parseInt(textQuantity.getText());
-                this.listaSpesa.put(c, i);                                      //aggiunta alla mappa
+                this.listaSpesa.put(c, i); // aggiunta alla mappa
             } catch (Exception e6) {
                 JOptionPane.showMessageDialog(this.panel, "Errore: Elemento NON corretto, Riprova.");
             }
 
             try {
-                if (item.isPresent()) {                                         //aggiunta al file
+                if (item.isPresent()) { // aggiunta al file
                     this.controller.update(item.get(), textItem.getText(), textQuantity.getText());
                 } else {
                     this.controller.addItem(textItem.getText(), textQuantity.getText());
@@ -194,13 +194,13 @@ public class ShoppingListGUI implements PaneGUI {
     /*
      * refresh the Panel with the elements
      */
-    public void refreshbt() { //aggiorna il pannello secondo la mappa
+    public void refreshbt() { // aggiorna il pannello secondo la mappa
         this.panel.removeAll();
         this.strategy.refresh(listaSpesa, controller);
 
         if (this.listaSpesa.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
-            
+
         } else {
             for (JCheckBox c : listaSpesa.keySet()) {
                 this.panel.add(c);
@@ -210,10 +210,9 @@ public class ShoppingListGUI implements PaneGUI {
 
         this.panel.repaint();
         this.panel.validate();
-        
+
         ItemFile.write(listaSpesa, filetxt);
     }
-    
 
     public void saveAll() throws IOException {
         this.controller.saveAll();
