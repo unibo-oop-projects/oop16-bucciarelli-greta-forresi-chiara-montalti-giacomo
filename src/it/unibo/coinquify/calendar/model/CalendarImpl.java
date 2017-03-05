@@ -75,6 +75,7 @@ public class CalendarImpl implements Calendar {
 
     @Override
     public List<Event> getCurrentEvents() {
+        //TODO rivedi eccezioni, iterator?
         final List<Event> eventInProgress = new ArrayList<>();
 
         final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);

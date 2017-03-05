@@ -260,10 +260,14 @@ public class CalendarGUI implements PaneGUI {
                 private static final long serialVersionUID = 1L;
 
                 public void actionPerformed(final ActionEvent e) {
-                    JTable table = (JTable) e.getSource();
-                    int modelRow = Integer.valueOf(e.getActionCommand());
-                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
-                    controller.remove(events.get(modelRow));
+                    if (JOptionPane.showConfirmDialog(null,
+                            "Sei sicuro di questo evento?", "Attenzione",
+                            JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                        JTable table = (JTable) e.getSource();
+                        int modelRow = Integer.valueOf(e.getActionCommand());
+                        ((DefaultTableModel) table.getModel()).removeRow(modelRow);
+                        controller.remove(events.get(modelRow));
+                    }
                 }
             };
 

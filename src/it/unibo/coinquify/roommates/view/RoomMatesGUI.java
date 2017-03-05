@@ -247,17 +247,20 @@ public class RoomMatesGUI implements PaneGUI {
             private static final long serialVersionUID = 1L;
 
             public void actionPerformed(final ActionEvent e) {
-                int modelRow = Integer.valueOf(e.getActionCommand());
-                try {
-                    controller.remove(roomMates.get(modelRow));
-                    JXTable table = (JXTable) e.getSource();
-                    roomMates.remove(modelRow);
-                    ((DefaultTableModel) table.getModel()).removeRow(modelRow);
-                } catch (OperationNotSupportedException e1) {
-                    JOptionPane.showMessageDialog(panel, "Errore, operazione non supportata!");
-                } catch (IllegalArgumentException e2) {
-                    JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
-                    return;
+                if (JOptionPane.showConfirmDialog(null, "Sei sicuro di cancellare tutti i dati di questo coinquilino?",
+                        "Attenzione", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                    int modelRow = Integer.valueOf(e.getActionCommand());
+                    try {
+                        controller.remove(roomMates.get(modelRow));
+                        JXTable table = (JXTable) e.getSource();
+                        roomMates.remove(modelRow);
+                        ((DefaultTableModel) table.getModel()).removeRow(modelRow);
+                    } catch (OperationNotSupportedException e1) {
+                        JOptionPane.showMessageDialog(panel, "Errore, operazione non supportata!");
+                    } catch (IllegalArgumentException e2) {
+                        JOptionPane.showMessageDialog(panel, "Errore, non riesco a cancellare tutto...");
+                        return;
+                    }
                 }
             }
         };

@@ -109,6 +109,7 @@ public class MansionManagerGUI implements PaneGUI {
                                         DayOfWeek.values()[dayCb.getSelectedIndex()]),
                                 (RoomMate) roomMateCb.getSelectedItem()));
                 // TODO resize panel
+                addMansionPanel.repaint();
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
             }
@@ -176,9 +177,12 @@ public class MansionManagerGUI implements PaneGUI {
 
         final JButton deleteBtn = new JButton("Elimina");
         deleteBtn.addActionListener(e -> {
-            controller.deleteMansion(mansion, rm);
-            this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
-            displayMansionFrame.dispose();
+            if (JOptionPane.showConfirmDialog(null, "Sei sicuro di cancellare questa attività?", "Attenzione",
+                    JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                controller.deleteMansion(mansion, rm);
+                this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
+                displayMansionFrame.dispose();
+            }
         });
 
         displayMansionPanel.add(deleteBtn);
