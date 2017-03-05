@@ -1,15 +1,27 @@
 package it.unibo.coinquify.file;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.EOFException;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.Map.Entry;
+
+import javax.swing.JCheckBox;
 
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
@@ -21,7 +33,57 @@ public class ItemFile implements Serializable {
 
     private static final long serialVersionUID = 608479737266128134L;
 
-    public ItemFile() {
+    private ItemFile() {
+    }
+    
+
+    public static Map<JCheckBox, Integer> read(File file) throws IOException {
+        String i = " ", q = "0";
+        Map<JCheckBox, Integer> res = new HashMap<>();
+
+        try (BufferedReader out = new BufferedReader(new FileReader(file))) {
+
+            while ((i = out.readLine()) != null) {
+
+               // if (!flag) {
+                   //flag = true;
+               // } else {
+                    q = out.readLine();
+                    //flag = false;
+                //}
+
+                res.put(new JCheckBox(i, false), Integer.parseInt(q));
+            }
+
+        } catch (FileNotFoundException e) {
+
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    public static void write(Map<JCheckBox, Integer> tmp, File file) {
+        Set<Entry<JCheckBox, Integer>> res = new HashSet<>(tmp.entrySet());
+        boolean flag1 = false;
+        try (BufferedWriter in = new BufferedWriter(new FileWriter(file))) {
+            for (Entry<JCheckBox, Integer> i : res) {
+                for (int o = 0; o < 2; o++) {
+                    if (!flag1) {
+                        in.write(i.getKey().getText());
+                        in.newLine();
+                        flag1 = true;
+                    } else {
+                        in.write(String.valueOf(i.getValue()));
+                        in.newLine();
+                        flag1 = false;
+                    }
+                }
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
     /**
@@ -37,7 +99,7 @@ public class ItemFile implements Serializable {
         }
         for (final Item e : items) {
             oos.writeObject(e);
-            oos.writeObject("\n");
+            
         }
         oos.writeObject(null);
         oos.close();

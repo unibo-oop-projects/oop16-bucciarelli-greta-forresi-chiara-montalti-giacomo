@@ -18,5 +18,4 @@ public interface Strategy {
     void refresh(Map<JCheckBox, Integer> lCheck, ShoppingListController controller);
     void createPDF(File file) throws FileNotFoundException, DocumentException, IOException;
    // ShoppingListController refreshController(ShoppingListController cont) throws FileNotFoundException, ClassNotFoundException, IOException;
-  
 }

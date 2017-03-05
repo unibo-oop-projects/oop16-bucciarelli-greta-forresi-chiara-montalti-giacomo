@@ -36,6 +36,7 @@ public class ShoppingListGUI implements PaneGUI {
     private Map<JCheckBox, Integer> listaSpesa;
     private ShoppingListController controller;
     private File file;
+    private File filetxt;
     private Strategy strategy;
 
     /**
@@ -49,8 +50,10 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.strategy = new StrategyImpl();
+       
         this.listaSpesa = new HashMap<>();
-        this.file = new File("res\\stampashoppinglist.txt");
+        this.file = new File("res\\stampashoppinglist.bin");
+        this.filetxt = new File("res\\shoppinglist.txt");
         this.panel.setLayout(new GridLayout(10, 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
@@ -59,7 +62,13 @@ public class ShoppingListGUI implements PaneGUI {
         this.mainPanel.add(BorderLayout.CENTER, panel);
         this.mainPanel.add(BorderLayout.SOUTH, panelSouth);
         this.mainPanel.setVisible(true);
-        this.panelSouth.setVisible(true);
+        this.panelSouth.setVisible(true); 
+        
+        if(ItemFile.read(filetxt).isEmpty()){
+            this.listaSpesa = new HashMap<>();
+        }else{
+            this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
+        }
         this.mainDisplay();
 
     }
@@ -80,6 +89,7 @@ public class ShoppingListGUI implements PaneGUI {
         btAdd.addActionListener(e -> {
             this.displayAddItem(Optional.empty());
             this.refreshbt();
+            
 
         });
 
@@ -93,11 +103,12 @@ public class ShoppingListGUI implements PaneGUI {
                 e1.printStackTrace();
             }
             this.refreshbt();
-            
+        
         });
 
         btRefresh.addActionListener(e -> {
             this.refreshbt();
+           
         });
 
         btStampa.addActionListener(e -> {
@@ -111,6 +122,7 @@ public class ShoppingListGUI implements PaneGUI {
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - IOException");
             }
             this.refreshbt();
+          
         });
     }
 
@@ -198,13 +210,8 @@ public class ShoppingListGUI implements PaneGUI {
 
         this.panel.repaint();
         this.panel.validate();
-//        try {
-//            this.strategy.refreshController(controller);
-//        } catch (ClassNotFoundException | IOException e) {
-//            // TODO Auto-generated catch block
-//            e.printStackTrace();
-//        }
-//        
+        
+        ItemFile.write(listaSpesa, filetxt);
     }
     
 
