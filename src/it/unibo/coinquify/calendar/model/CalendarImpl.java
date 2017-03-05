@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
@@ -66,16 +67,17 @@ public class CalendarImpl implements Calendar {
 
     @Override
     public void deleteOldEvents() {
-        for (final Event e : this.events) {
+        // iterator for not have ConcurrentModificationException
+        for (final Iterator<Event> iterator = this.events.iterator(); iterator.hasNext();) {
+            final Event e = iterator.next();
             if (!e.isActive()) {
-                this.events.remove(e);
+                iterator.remove();
             }
         }
     }
 
     @Override
     public List<Event> getCurrentEvents() {
-        //TODO rivedi eccezioni, iterator?
         final List<Event> eventInProgress = new ArrayList<>();
 
         final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);

@@ -90,7 +90,13 @@ public class CalendarGUI implements PaneGUI {
         this.panel.add(viewTodayEvent);
 
         final JButton deleteOldEvents = new JButton("Elimina eventi passati");
-        deleteOldEvents.addActionListener(e -> this.controller.deleteOldEvents());
+        deleteOldEvents.addActionListener(e -> {
+            if (JOptionPane.showConfirmDialog(null,
+                    "Sei sicuro di eliminare tutti gli eventi passati?", "Attenzione",
+                    JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                this.controller.deleteOldEvents();
+            }
+        });
         this.panel.add(deleteOldEvents);
 
         final JButton viewCurrentEvents = new JButton("Visualizza eventi in corso");
@@ -261,7 +267,7 @@ public class CalendarGUI implements PaneGUI {
 
                 public void actionPerformed(final ActionEvent e) {
                     if (JOptionPane.showConfirmDialog(null,
-                            "Sei sicuro di questo evento?", "Attenzione",
+                            "Sei sicuro di eliminare questo evento?", "Attenzione",
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         JTable table = (JTable) e.getSource();
                         int modelRow = Integer.valueOf(e.getActionCommand());
