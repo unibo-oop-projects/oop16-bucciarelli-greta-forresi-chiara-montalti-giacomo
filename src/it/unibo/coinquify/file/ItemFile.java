@@ -29,7 +29,7 @@ import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 /**
  * Read and write Items.
  */
-public class ItemFile implements Serializable {
+public final class ItemFile implements Serializable {
 
     private static final long serialVersionUID = 608479737266128134L;
 
@@ -110,7 +110,7 @@ public class ItemFile implements Serializable {
         ObjectInputStream ois = null;
         try {
 
-            ois = new ObjectInputStream(new FileInputStream(new File("res\\shoppinglist.bin")));
+            ois = new ObjectInputStream(new FileInputStream(new File("res/shoppinglist.bin")));
         } catch (EOFException e) {
 
             writeItems(items);

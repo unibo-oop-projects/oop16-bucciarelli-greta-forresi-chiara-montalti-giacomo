@@ -20,6 +20,7 @@ import java.io.IOException;
  * The main GUI.
  */
 public class HomeGUI extends JFrame {
+    private static final int BALANCE = 5;
     /**
      * 
      */
@@ -66,15 +67,13 @@ public class HomeGUI extends JFrame {
         tabbedPane.addTab("Rubrica", telephoneBook.getPanel());
         tabbedPane.setMnemonicAt(3, KeyEvent.VK_4);
 
-        tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
-        
         final ShoppingListGUI shoppingList = new ShoppingListGUI();
         tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
-        tabbedPane.setMnemonicAt(0, KeyEvent.VK_6);
-        
-       // final Balance
+        tabbedPane.setMnemonicAt(4, KeyEvent.VK_5);
+
+        // final Balance
         tabbedPane.addTab("Balance", new JPanel());
-        tabbedPane.setMnemonicAt(0, KeyEvent.VK_7);
+        tabbedPane.setMnemonicAt(BALANCE, KeyEvent.VK_6);
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

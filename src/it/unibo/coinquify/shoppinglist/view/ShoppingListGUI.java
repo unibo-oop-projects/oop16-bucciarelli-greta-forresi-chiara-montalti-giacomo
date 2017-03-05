@@ -19,10 +19,10 @@ import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 
 import it.unibo.coinquify.file.ItemFile;
-import it.unibo.coinquify.home.PaneGUI;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.utils.PaneGUI;
 
 /**
  * GUI of ShoppingList.
