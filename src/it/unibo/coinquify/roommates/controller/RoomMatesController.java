@@ -16,10 +16,8 @@ public interface RoomMatesController {
      *            to delete
      * @throws OperationNotSupportedException
      *             can't delete last room mate
-     * @throws IllegalArgumentException
-     *             if can't remove all
      */
-    void remove(RoomMate rm) throws OperationNotSupportedException, IllegalArgumentException;
+    void remove(RoomMate rm) throws OperationNotSupportedException;
 
     /**
      * Try to add new room mate.

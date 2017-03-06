@@ -29,7 +29,8 @@ public class MansionManagerControllerImpl implements MansionMangerController {
         return mansion;
     }
 
-    private void controlFields(final Mansion mansionToControl, final RoomMate roomMate) {
+    private void controlFields(final Mansion mansionToControl, final RoomMate roomMate)
+            throws IllegalArgumentException {
 
         if (!mansionToControl.getEndTime().after(mansionToControl.getStartTime())) {
             throw new IllegalArgumentException();
@@ -38,9 +39,12 @@ public class MansionManagerControllerImpl implements MansionMangerController {
         for (final Mansion mansion : roomMate.getMansions()) {
             // TODO rivedi
             if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
-                    && ((mansionToControl.getEndTime().after(mansion.getStartTime()) && mansionToControl.getEndTime().before(mansion.getEndTime())
-                            || (mansionToControl.getEndTime().after(mansion.getStartTime()) && mansionToControl.getEndTime().equals(mansion.getEndTime()))
-                            || (mansionToControl.getStartTime().after(mansion.getStartTime()) && mansionToControl.getStartTime().before(mansion.getEndTime()))
+                    && ((mansionToControl.getEndTime().after(mansion.getStartTime())
+                            && mansionToControl.getEndTime().before(mansion.getEndTime())
+                            || (mansionToControl.getEndTime().after(mansion.getStartTime())
+                                    && mansionToControl.getEndTime().equals(mansion.getEndTime()))
+                            || (mansionToControl.getStartTime().after(mansion.getStartTime())
+                                    && mansionToControl.getStartTime().before(mansion.getEndTime()))
                             || mansionToControl.getStartTime().equals(mansion.getStartTime())))) {
                 throw new IllegalArgumentException();
             }
@@ -48,7 +52,8 @@ public class MansionManagerControllerImpl implements MansionMangerController {
         // non va se un altro coinquilino sta facendo quella mansione in giorno
         for (final RoomMate rm : this.roomMates) {
             for (final Mansion mansion : rm.getMansions()) {
-                if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek()) && mansion.getName().equals(mansionToControl.getName())) {
+                if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
+                        && mansion.getName().equals(mansionToControl.getName())) {
                     throw new IllegalArgumentException();
                 }
             }

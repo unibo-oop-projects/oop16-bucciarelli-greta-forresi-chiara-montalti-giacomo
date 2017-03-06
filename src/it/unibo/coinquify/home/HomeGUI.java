@@ -47,7 +47,7 @@ public class HomeGUI extends JFrame {
 
         this.home = new HomeImpl();
         final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
-        
+
         // TODO list di PaneGUI con tutto e funzione build per ridurre
         // costruttore troppo grande.
         final JTabbedPane tabbedPane = new JTabbedPane();

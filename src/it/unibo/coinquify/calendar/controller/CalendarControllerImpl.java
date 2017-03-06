@@ -1,6 +1,5 @@
 package it.unibo.coinquify.calendar.controller;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -25,15 +24,8 @@ public class CalendarControllerImpl implements CalendarController {
 
     /**
      * create a new calendar controller.
-     * 
-     * @throws IOException
-     *             if there's an io exception
-     * @throws ClassNotFoundException
-     *             if the class isn't found
-     * @throws FileNotFoundException
-     *             if the files isn't found
      */
-    public CalendarControllerImpl() throws FileNotFoundException, ClassNotFoundException, IOException {
+    public CalendarControllerImpl() {
         if (EventFile.readEvents().isEmpty()) {
             this.calendar = new CalendarImpl();
         } else {
@@ -47,13 +39,7 @@ public class CalendarControllerImpl implements CalendarController {
         this.calendar.addEvent(eventToAdd);
     }
 
-    /**
-     * @param title
-     * @param startTime
-     * @param endTime
-     * @param date
-     */
-    private void controlFields(final Event eventToAdd) {
+    private void controlFields(final Event eventToAdd) throws IllegalArgumentException {
         final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();

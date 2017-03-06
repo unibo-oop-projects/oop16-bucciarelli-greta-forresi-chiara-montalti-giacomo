@@ -18,6 +18,11 @@ import it.unibo.coinquify.utils.Pair;
  * Home implementation.
  */
 public class HomeImpl implements Home {
+    /**
+     * max number of room mates.
+     */
+    public static final int MAX_ROOM_MATES = 10;
+
     private final Set<RoomMate> roomMates;
     private MansionManagerGUI mansionManagerGUI;
 

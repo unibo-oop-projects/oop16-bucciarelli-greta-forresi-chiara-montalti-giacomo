@@ -26,6 +26,7 @@ import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
 import it.unibo.coinquify.home.Home;
+import it.unibo.coinquify.home.HomeImpl;
 import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
@@ -96,13 +97,31 @@ public class RoomMatesGUI implements PaneGUI {
         this.panel = new JPanel(new BorderLayout());
         this.roomMates = new ArrayList<>(home.getRoomMates());
         this.controller = new RoomMatesControllerImpl(home, contacts);
+        this.build();
+    }
+
+    /**
+     * 
+     */
+    private void build() {
         this.displayTable();
         final JButton addBtn = new JButton("Aggiungi un nuovo coinquilino");
         this.panel.add(addBtn, BorderLayout.SOUTH);
-        addBtn.addActionListener(e -> this.addRoomMateFrame(Optional.empty()));
+        addBtn.addActionListener(e -> {
+            try {
+                this.addRoomMateFrame(Optional.empty());
+            } catch (OperationNotSupportedException e1) {
+                JOptionPane.showMessageDialog(this.panel,
+                        "Attenzione, è stato raggiunto il numero massimo di coinquilini.");
+            }
+        });
     }
 
-    private void addRoomMateFrame(final Optional<RoomMate> roomMate) {
+    private void addRoomMateFrame(final Optional<RoomMate> roomMate) throws OperationNotSupportedException {
+
+        if (this.roomMates.size() > HomeImpl.MAX_ROOM_MATES) {
+            throw new OperationNotSupportedException();
+        }
         final JFrame addRoomMateFrame = new JFrame();
         final JPanel addRoomMatePanel = new JPanel();
         addRoomMatePanel.setLayout(new GridLayout(FIELDS + 1, 2, 0, 0));
@@ -235,7 +254,13 @@ public class RoomMatesGUI implements PaneGUI {
             private static final long serialVersionUID = 1L;
 
             public void actionPerformed(final ActionEvent e) {
-                addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))));
+                try {
+                    addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))));
+                } catch (OperationNotSupportedException e1) {
+                    JOptionPane.showMessageDialog(panel,
+                            "Attenzione, è stato raggiunto il numero massimo di coinquilini.");
+                    return;
+                }
             }
         };
 

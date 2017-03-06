@@ -5,7 +5,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import java.io.IOException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -123,7 +122,7 @@ public class TestEvent {
 
             assertFalse(controller.getEvents(Optional.empty()).contains(gita));
 
-        } catch (ClassNotFoundException | IOException | ParseException e) {
+        } catch (ParseException e) {
             Assert.fail(NOEXCEPTION);
         }
     }

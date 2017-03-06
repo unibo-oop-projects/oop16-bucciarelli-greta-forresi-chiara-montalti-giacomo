@@ -43,28 +43,23 @@ public class CalendarGUI implements PaneGUI {
     private static final int MODIFY_POSITION = 7;
     private static final int FIELDS = 7;
     private final JPanel panel;
-    private CalendarController controller;
+    private final CalendarController controller;
 
     /**
      * Construct a new calendar GUI.
      */
     public CalendarGUI() {
         this.panel = new JPanel();
-        try {
-            this.controller = new CalendarControllerImpl();
-        } catch (ClassNotFoundException | IOException e2) {
-            JOptionPane.showMessageDialog(this.panel, "Errore nell'apertura del calendario!");
-            return;
-        }
-
-        this.panel.setLayout(new GridLayout(3, 2, 0, 0));
-        mainDisplay();
+        this.controller = new CalendarControllerImpl();
+        this.mainDisplay();
     }
 
     /**
      * main display.
      */
     private void mainDisplay() {
+        this.panel.setLayout(new GridLayout(3, 2, 0, 0));
+
         final JButton addEvent = new JButton("Aggiungi un nuovo evento");
         addEvent.addActionListener(e -> {
             try {
@@ -91,8 +86,7 @@ public class CalendarGUI implements PaneGUI {
 
         final JButton deleteOldEvents = new JButton("Elimina eventi passati");
         deleteOldEvents.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null,
-                    "Sei sicuro di eliminare tutti gli eventi passati?", "Attenzione",
+            if (JOptionPane.showConfirmDialog(null, "Sei sicuro di eliminare tutti gli eventi passati?", "Attenzione",
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 this.controller.deleteOldEvents();
             }
@@ -266,8 +260,7 @@ public class CalendarGUI implements PaneGUI {
                 private static final long serialVersionUID = 1L;
 
                 public void actionPerformed(final ActionEvent e) {
-                    if (JOptionPane.showConfirmDialog(null,
-                            "Sei sicuro di eliminare questo evento?", "Attenzione",
+                    if (JOptionPane.showConfirmDialog(null, "Sei sicuro di eliminare questo evento?", "Attenzione",
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         JTable table = (JTable) e.getSource();
                         int modelRow = Integer.valueOf(e.getActionCommand());

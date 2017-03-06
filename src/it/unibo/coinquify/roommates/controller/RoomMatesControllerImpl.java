@@ -33,7 +33,7 @@ public class RoomMatesControllerImpl implements RoomMatesController {
     }
 
     @Override
-    public void remove(final RoomMate rm) throws OperationNotSupportedException, IllegalArgumentException {
+    public void remove(final RoomMate rm) throws OperationNotSupportedException {
         if (this.home.getRoomMates().size() <= 1) {
             throw new OperationNotSupportedException();
         }

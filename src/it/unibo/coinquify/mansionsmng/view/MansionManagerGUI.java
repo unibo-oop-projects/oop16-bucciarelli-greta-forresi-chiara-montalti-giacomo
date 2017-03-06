@@ -58,6 +58,13 @@ public class MansionManagerGUI implements PaneGUI {
         this.controller = new MansionManagerControllerImpl(roomMates);
         this.mainPanel = new JPanel(new BorderLayout());
         this.centralPanel = new JPanel();
+        this.build();
+    }
+
+    /**
+     * 
+     */
+    private void build() {
         centralPanel.setLayout(new GridLayout(0, DayOfWeek.values().length, 0, 0));
         mainPanel.add(this.centralPanel, BorderLayout.CENTER);
         final JButton addMansion = new JButton("Aggiungi attività");

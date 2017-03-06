@@ -39,25 +39,19 @@ public final class EventFile {
     /**
      * 
      * @return list of all events in the files
-     * @throws IOException
-     *             in reading
-     * @throws ClassNotFoundException
-     *             if class don't found
      */
-    public static List<Event> readEvents() throws ClassNotFoundException, IOException {
+    public static List<Event> readEvents() {
         final List<Event> events = new ArrayList<>();
 
-        final ObjectInputStream ois;
         try {
-            ois = new ObjectInputStream(new FileInputStream(new File(Constants.EVENTS)));
+            final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(Constants.EVENTS)));
+            for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
+                events.add((Event) obj);
+            }
+            ois.close();
+            return events;
         } catch (Exception e) {
             return events;
         }
-
-        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
-            events.add((Event) obj);
-        }
-        ois.close();
-        return events;
     }
 }

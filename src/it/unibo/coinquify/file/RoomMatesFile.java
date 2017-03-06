@@ -2,7 +2,6 @@ package it.unibo.coinquify.file;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -27,8 +26,7 @@ public final class RoomMatesFile {
      *             if there're problems with the file
      */
     public static void writeRoomMates(final Set<RoomMate> roomMates) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(
-                new FileOutputStream(new File(Constants.ROOM_MATE)));
+        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File(Constants.ROOM_MATE)));
 
         for (final RoomMate rm : roomMates) {
             oos.writeObject(rm);
@@ -40,26 +38,18 @@ public final class RoomMatesFile {
     /**
      * 
      * @return set of all room mates
-     * @throws FileNotFoundException
-     *             if the file isn't found
-     * @throws IOException
-     *             if there're problems with the file
-     * @throws ClassNotFoundException
-     *             if the class isn't found
      */
-    public static Set<RoomMate> readRoomMates() throws FileNotFoundException, IOException, ClassNotFoundException {
+    public static Set<RoomMate> readRoomMates() {
         final Set<RoomMate> roomMates = new HashSet<>();
-
-        ObjectInputStream ois;
         try {
-            ois = new ObjectInputStream(new FileInputStream(new File(Constants.ROOM_MATE)));
+            final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(Constants.ROOM_MATE)));
+            for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
+                roomMates.add((RoomMate) obj);
+            }
+            ois.close();
+            return roomMates;
         } catch (Exception e) {
             return roomMates;
         }
-        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
-            roomMates.add((RoomMate) obj);
-        }
-        ois.close();
-        return roomMates;
     }
 }

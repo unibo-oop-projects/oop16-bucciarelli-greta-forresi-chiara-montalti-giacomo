@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Locale;
 
 import org.junit.Assert;
@@ -69,7 +70,7 @@ public class TestRoomMate {
     public void testHome() {
         try {
             final Home home = new HomeImpl();
-            final RoomMatesController controller = new RoomMatesControllerImpl(home);
+            final RoomMatesController controller = new RoomMatesControllerImpl(home, new ArrayList<>());
             final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
             final RoomMate marioRossi = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.A, MARIO_NUMBER,
                     dateFormat.parse(DATE));
