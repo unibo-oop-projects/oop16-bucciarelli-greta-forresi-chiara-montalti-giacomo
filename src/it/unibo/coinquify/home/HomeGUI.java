@@ -10,8 +10,9 @@ import it.unibo.coinquify.file.MainFile;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
-import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
+import it.unibo.coinquify.telephonebook.TelephoneBookGUI;
+
 import java.awt.BorderLayout;
 import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;

@@ -31,7 +31,7 @@ import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
-import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
+import it.unibo.coinquify.telephonebook.TelephoneBookGUI;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;

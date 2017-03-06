@@ -1,4 +1,4 @@
-package it.unibo.coinquify.telephoneboook;
+package it.unibo.coinquify.telephonebook;
 
 import java.io.Serializable;
 

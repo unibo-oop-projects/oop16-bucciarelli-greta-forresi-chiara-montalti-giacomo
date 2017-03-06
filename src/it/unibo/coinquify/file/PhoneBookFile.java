@@ -10,7 +10,7 @@ import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-import it.unibo.coinquify.telephoneboook.Contact;
+import it.unibo.coinquify.telephonebook.Contact;
 
 public class PhoneBookFile { // TODO Renderlo Singleton
 
