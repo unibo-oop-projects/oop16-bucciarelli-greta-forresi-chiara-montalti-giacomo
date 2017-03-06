@@ -12,11 +12,14 @@ import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import it.unibo.coinquify.telephonebook.TelephoneBookGUI;
+import it.unibo.coinquify.utils.PaneGUI;
 
 import java.awt.BorderLayout;
 import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The main GUI.
@@ -32,6 +35,7 @@ public class HomeGUI extends JFrame {
      */
     public static final int LAST_TIME_CHAR = 5;
     private final Home home;
+    private final List<PaneGUI> panels;
 
     /**
      * public constructor.
@@ -46,39 +50,32 @@ public class HomeGUI extends JFrame {
     public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
 
         this.home = new HomeImpl();
-        final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
+        this.panels = new ArrayList<>();
+        this.build();
+    }
 
-        // TODO list di PaneGUI con tutto e funzione build per ridurre
-        // costruttore troppo grande.
+    /**
+     * @throws ClassNotFoundException
+     * @throws IOException
+     */
+    private void build() throws ClassNotFoundException, IOException {
+        final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
+        final CalendarGUI calendar = new CalendarGUI();
+
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
-        final RoomMatesGUI roomMates = new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null));
-        tabbedPane.addTab("Coinquilini", roomMates.getPanel());
-        tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
+        this.panels.add(new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null)));
+        this.panels.add(calendar);
+        this.panels.add(new MansionManagerGUI(this.home.getRoomMates(), this));
+        this.panels.add(telephoneBook);
+        this.panels.add(new ShoppingListGUI());
+        // TODO balance e bacheca
 
-        /* now i add a tabbed pane to home gui, with the calendar panel */
-        final CalendarGUI calendar = new CalendarGUI();
-        tabbedPane.addTab("Calendario", calendar.getPanel());
-        tabbedPane.setMnemonicAt(1, KeyEvent.VK_2);
-        /* end */
-
-        final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates(), this);
-        this.home.setMansionManagerGUI(mansionManager);
-        tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
-
-        tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
-
-        tabbedPane.addTab("Rubrica", telephoneBook.getPanel());
-        tabbedPane.setMnemonicAt(3, KeyEvent.VK_4);
-
-        final ShoppingListGUI shoppingList = new ShoppingListGUI();
-        tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
-        tabbedPane.setMnemonicAt(4, KeyEvent.VK_5);
-
-        // final Balance
-        tabbedPane.addTab("Balance", new JPanel());
-        tabbedPane.setMnemonicAt(BALANCE, KeyEvent.VK_6);
+        /*
+         * now add every panels a tab to home gui
+         */
+        this.panels.forEach(p -> tabbedPane.addTab(p.getName(), p.getPanel()));
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {
             @Override

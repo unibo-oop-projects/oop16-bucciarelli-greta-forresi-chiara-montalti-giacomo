@@ -253,4 +253,9 @@ public class TelephoneBookGUI implements PaneGUI {
         return this.panel;
     }
 
+    @Override
+    public String getName() {
+        return "Rubrica";
+    }
+
 }

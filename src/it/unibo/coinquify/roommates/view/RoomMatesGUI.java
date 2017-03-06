@@ -303,4 +303,9 @@ public class RoomMatesGUI implements PaneGUI {
         return this.panel;
     }
 
+    @Override
+    public String getName() {
+        return "Coinquilini";
+    }
+
 }

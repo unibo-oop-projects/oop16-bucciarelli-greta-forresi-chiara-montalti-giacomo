@@ -239,4 +239,9 @@ public class MansionManagerGUI implements PaneGUI {
         }
     }
 
+    @Override
+    public String getName() {
+        return "Gestione turni casalinghi";
+    }
+
 }

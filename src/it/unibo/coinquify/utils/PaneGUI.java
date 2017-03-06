@@ -11,4 +11,9 @@ public interface PaneGUI {
      * @return JPanel to add in homeGUI
      */
     JPanel getPanel();
+    /**
+     * 
+     * @return JPanel name
+     */
+    String getName();
 }

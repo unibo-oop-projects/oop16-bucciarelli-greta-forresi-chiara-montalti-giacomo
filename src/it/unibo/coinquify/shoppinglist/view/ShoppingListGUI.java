@@ -219,4 +219,9 @@ public class ShoppingListGUI implements PaneGUI {
         this.controller.saveAll();
     }
 
+    @Override
+    public String getName() {
+        return "Lista della spesa";
+    }
+
 }

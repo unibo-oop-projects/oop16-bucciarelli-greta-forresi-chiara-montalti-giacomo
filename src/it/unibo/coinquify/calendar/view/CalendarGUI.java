@@ -296,4 +296,9 @@ public class CalendarGUI implements PaneGUI {
     public void saveAll() throws IOException {
         this.controller.saveAll();
     }
+
+    @Override
+    public String getName() {
+        return "Calendario";
+    }
 }
