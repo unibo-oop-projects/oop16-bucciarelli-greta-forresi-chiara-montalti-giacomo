@@ -45,6 +45,7 @@ public class ShoppingListControllerImpl implements ShoppingListController {
 
     @Override
     public void addItem(final String item, final String quantity) throws IllegalArgumentException {
+        
         this.controlFields(item, quantity);
         this.shoppingList.addItem(new ItemImpl(item, quantity));
     }
@@ -57,7 +58,7 @@ public class ShoppingListControllerImpl implements ShoppingListController {
      *
      */
     private void controlFields(final String item, final String quantity) {
-        if (item == null || quantity == null) {
+        if (item == null || quantity == null || Integer.valueOf(quantity)<0) {
             throw new IllegalArgumentException();
         }
     }

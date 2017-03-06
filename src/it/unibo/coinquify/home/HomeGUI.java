@@ -8,6 +8,7 @@ import javax.swing.JTabbedPane;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
+import it.unibo.coinquify.roommates.view.BalanceGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
@@ -71,7 +72,7 @@ public class HomeGUI extends JFrame {
         tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
         tabbedPane.setMnemonicAt(4, KeyEvent.VK_5);
 
-        // final Balance
+        
         tabbedPane.addTab("Balance", new JPanel());
         tabbedPane.setMnemonicAt(BALANCE, KeyEvent.VK_6);
 
