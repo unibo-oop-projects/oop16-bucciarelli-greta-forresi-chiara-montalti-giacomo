@@ -2,7 +2,6 @@ package it.unibo.coinquify.home;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
@@ -61,7 +60,6 @@ public class HomeGUI extends JFrame {
         final MansionManagerGUI mansionManager = new MansionManagerGUI(this.home.getRoomMates(), this);
         this.home.setMansionManagerGUI(mansionManager);
         tabbedPane.addTab("Gestione turni casalinghi", mansionManager.getPanel());
-
         tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
 
         final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
@@ -72,7 +70,7 @@ public class HomeGUI extends JFrame {
         tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
         tabbedPane.setMnemonicAt(4, KeyEvent.VK_5);
 
-        final BalanceGUI balance = new BalanceGUI();
+        final BalanceGUI balance = new BalanceGUI(this.home.getRoomMates());
         tabbedPane.addTab("Balance", balance.getPanel());
         tabbedPane.setMnemonicAt(BALANCE, KeyEvent.VK_6);
 

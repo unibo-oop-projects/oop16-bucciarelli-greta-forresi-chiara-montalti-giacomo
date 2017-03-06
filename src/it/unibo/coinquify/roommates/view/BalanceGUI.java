@@ -4,14 +4,20 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
-import it.unibo.coinquify.home.Home;
-import it.unibo.coinquify.roommates.controller.RoomMatesController;
+import javax.swing.JTextField;
+import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.utils.Pair;
 import it.unibo.coinquify.utils.PaneGUI;
 
 public class BalanceGUI implements PaneGUI {
@@ -19,51 +25,128 @@ public class BalanceGUI implements PaneGUI {
     private JPanel southPanel;
     private JPanel centerPanel;
     private JLabel labelTitle;
-    
-    public BalanceGUI() {
+    private List<RoomMate> listRoomMate;
+    private Map<RoomMate, Set<Pair<RoomMate, Double>>> listaDebiti;
+
+    public BalanceGUI(final Set<RoomMate> roomMates) {
+        this.listaDebiti = new HashMap<>();
+        this.listRoomMate = new ArrayList<>(roomMates);
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
         this.labelTitle = new JLabel("**BILANCIO DELLA CASA**");
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
         this.southPanel.setLayout(new FlowLayout());
-        this.centerPanel.setLayout( new GridLayout(1, 2));
-        this.mainPanel.setLayout( new BorderLayout());
-        
+        this.centerPanel.setLayout(new GridLayout(1, 2));
+        this.mainPanel.setLayout(new BorderLayout());
+
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
+        
+        
+        
+//        if (ItemFile.read(filetxt).isEmpty()) {
+//            this.listaSpesa = new HashMap<>();
+//        } else {
+//            this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
+//        }
+        
         this.mainDisplay();
     }
-    
-    private void mainDisplay(){
+
+    private void mainDisplay() {
         JButton btRefresh = new JButton("Aggiorna Debiti");
         JButton btShowDebts = new JButton("Mostra i Debiti");
         JButton btAdd = new JButton("Aggiungi un Debito");
-        
-        this.southPanel.add(btRefresh);
+        JComboBox<Object> roomMateBox = new JComboBox<>(listRoomMate.toArray());
         this.southPanel.add(btAdd);
-        this.centerPanel.add(new JComboBox<>());
+        this.southPanel.add(btRefresh);
+        
+        this.centerPanel.add(roomMateBox);
         this.centerPanel.add(btShowDebts);
+
+        btAdd.addActionListener(e -> {
+            this.AddDebtDisplay();
+        });
+
+        btShowDebts.addActionListener(e -> {
+            this.ShowDebtDisplay();
+        });
+
+        btRefresh.addActionListener(e -> {
+            this.refresh();
+        });
+    }
+
+    private void AddDebtDisplay() {
+        JFrame frame = new JFrame("Aggiungi un Debito");
+        JPanel panelAdd = new JPanel();
+        JPanel centerPanelAdd = new JPanel();
+        JPanel southPanelAdd = new JPanel();
+        JTextField textDebt = new JTextField(15);
+        JButton btOk = new JButton("Ok");
+        JComboBox<Object> roomMateBox = new JComboBox<>(listRoomMate.toArray());
+        panelAdd.setLayout(new BorderLayout());
+        centerPanelAdd.setLayout(new GridLayout(2, 2));
+        southPanelAdd.setLayout(new FlowLayout());
+        panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
+        panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
+        southPanelAdd.add(btOk);
+
+        centerPanelAdd.add(new JLabel("Debitore: ", Label.RIGHT));
+        centerPanelAdd.add(BorderLayout.CENTER, roomMateBox);
+
+        centerPanelAdd.add(new JLabel("Quanto?", Label.RIGHT));
+        centerPanelAdd.add(BorderLayout.CENTER, textDebt);
+
+        btOk.addActionListener(e -> {
+
+            frame.dispose();
+        });
+
+        frame.add(panelAdd);
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        frame.setVisible(true);
+        frame.pack();
+    }
+
+    private void ShowDebtDisplay() {
+        JFrame frame = new JFrame("Debiti");
+        JPanel panelAdd = new JPanel();
+        JPanel centerPanelAdd = new JPanel();
+        JPanel southPanelAdd = new JPanel();
+        JButton btDelete = new JButton("Elimina");
+        JButton btOk = new JButton("Ok");
         
-        btAdd.addActionListener(e->{
+        panelAdd.setLayout(new BorderLayout());
+        centerPanelAdd.setLayout(new GridLayout(listaDebiti.size(), 2));
+        southPanelAdd.setLayout(new FlowLayout());
+        panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
+        panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
+        centerPanelAdd.add(new JLabel("Debitore"));
+        centerPanelAdd.add(new JLabel("Debito"));
+       
+        southPanelAdd.add(btOk);
+        southPanelAdd.add(btDelete);
+        
+        btOk.addActionListener(e->{
             
         });
         
-        btRefresh.addActionListener(e->{
+        btDelete.addActionListener(e->{
             
         });
-    }
-    
-    private void AddDebtDisplay(){
         
+        frame.add(panelAdd);
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        frame.setVisible(true);
+        frame.pack();
     }
-    
-    private void ShowDebtDisplay(){
-        
+
+    private void refresh() {
+
     }
-    
-  
 
     @Override
     public JPanel getPanel() {
