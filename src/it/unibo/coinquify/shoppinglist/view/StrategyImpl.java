@@ -49,7 +49,7 @@ public class StrategyImpl implements Strategy {
             }
 
             try {
-                FileWriter fw = new FileWriter("res\\shoppinglist.bin");
+                FileWriter fw = new FileWriter("res/shoppinglist.bin");
                 fw.close();
             } catch (IOException e) {
 

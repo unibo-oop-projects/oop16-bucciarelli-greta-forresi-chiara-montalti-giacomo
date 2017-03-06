@@ -52,8 +52,8 @@ public class ShoppingListGUI implements PaneGUI {
         this.strategy = new StrategyImpl();
 
         this.listaSpesa = new HashMap<>();
-        this.file = new File("res\\stampashoppinglist.bin");
-        this.filetxt = new File("res\\shoppinglist.txt");
+        this.file = new File("res/stampashoppinglist.bin");
+        this.filetxt = new File("res/shoppinglist.txt");
         this.panel.setLayout(new GridLayout(10, 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());

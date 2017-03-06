@@ -83,7 +83,7 @@ public final class ItemFile implements Serializable {
      *             in writing
      */
     public static void writeItems(final List<Item> items) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res\\shoppinglist.bin")));
+        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/shoppinglist.bin")));
         Item itemEmpty = new ItemImpl(" ", " ");
         if (items.isEmpty()) {
             oos.writeObject(itemEmpty);
