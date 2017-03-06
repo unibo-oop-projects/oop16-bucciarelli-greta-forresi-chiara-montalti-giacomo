@@ -14,5 +14,9 @@ public enum Room {
     /**
      * room C.
      */
-    C;
+    C,
+    /**
+     * others room.
+     */
+    ALTRO;
 }
