@@ -2,7 +2,6 @@ package it.unibo.coinquify.home;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
@@ -15,16 +14,17 @@ import it.unibo.coinquify.telephonebook.TelephoneBookGUI;
 import it.unibo.coinquify.utils.PaneGUI;
 
 import java.awt.BorderLayout;
-import java.awt.event.KeyEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
  * The main GUI.
  */
 public class HomeGUI extends JFrame {
+    //TODO serve??
     private static final int BALANCE = 5;
     /**
      * 
@@ -64,17 +64,16 @@ public class HomeGUI extends JFrame {
 
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
-
-        this.panels.add(new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null)));
-        this.panels.add(calendar);
-        this.panels.add(new MansionManagerGUI(this.home.getRoomMates(), this));
-        this.panels.add(telephoneBook);
-        this.panels.add(new ShoppingListGUI());
+        this.panels.addAll(Arrays.asList(
+                new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null)),
+                calendar,
+                new MansionManagerGUI(this.home.getRoomMates(), this),
+                telephoneBook,
+                new ShoppingListGUI()));
         // TODO balance e bacheca
 
-        /*
-         * now add every panels a tab to home gui
-         */
+        //now add every panels a tab to home gui
+        //TODO tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
         this.panels.forEach(p -> tabbedPane.addTab(p.getName(), p.getPanel()));
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {
