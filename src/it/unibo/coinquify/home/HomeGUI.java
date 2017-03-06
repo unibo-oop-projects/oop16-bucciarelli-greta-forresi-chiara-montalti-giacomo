@@ -72,8 +72,8 @@ public class HomeGUI extends JFrame {
         tabbedPane.addTab("Lista della spesa", shoppingList.getPanel());
         tabbedPane.setMnemonicAt(4, KeyEvent.VK_5);
 
-        
-        tabbedPane.addTab("Balance", new JPanel());
+        final BalanceGUI balance = new BalanceGUI();
+        tabbedPane.addTab("Balance", balance.getPanel());
         tabbedPane.setMnemonicAt(BALANCE, KeyEvent.VK_6);
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {

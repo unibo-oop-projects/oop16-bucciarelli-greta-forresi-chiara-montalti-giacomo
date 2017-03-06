@@ -5,9 +5,13 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 
+import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import it.unibo.coinquify.home.Home;
+import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.utils.PaneGUI;
 
 public class BalanceGUI implements PaneGUI {
@@ -33,10 +37,29 @@ public class BalanceGUI implements PaneGUI {
     }
     
     private void mainDisplay(){
+        JButton btRefresh = new JButton("Aggiorna Debiti");
+        JButton btShowDebts = new JButton("Mostra i Debiti");
+        JButton btAdd = new JButton("Aggiungi un Debito");
         
+        this.southPanel.add(btRefresh);
+        this.southPanel.add(btAdd);
+        this.centerPanel.add(new JComboBox<>());
+        this.centerPanel.add(btShowDebts);
+        
+        btAdd.addActionListener(e->{
+            
+        });
+        
+        btRefresh.addActionListener(e->{
+            
+        });
     }
     
     private void AddDebtDisplay(){
+        
+    }
+    
+    private void ShowDebtDisplay(){
         
     }
     
