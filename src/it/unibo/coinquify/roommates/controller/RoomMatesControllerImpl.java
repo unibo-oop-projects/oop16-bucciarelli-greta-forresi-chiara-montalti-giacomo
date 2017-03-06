@@ -1,6 +1,7 @@
 package it.unibo.coinquify.roommates.controller;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 import javax.naming.OperationNotSupportedException;
@@ -8,6 +9,7 @@ import javax.naming.OperationNotSupportedException;
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
+import it.unibo.coinquify.telephonebook.Contact;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 /**
@@ -16,14 +18,18 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 public class RoomMatesControllerImpl implements RoomMatesController {
 
     private final Home home;
+    private final List<Contact> contacts;
 
     /**
      * 
      * @param home
      *            instance
+     * @param contacts
+     *            to control, if there're contact duplicate
      */
-    public RoomMatesControllerImpl(final Home home) {
+    public RoomMatesControllerImpl(final Home home, final List<Contact> contacts) {
         this.home = home;
+        this.contacts = contacts;
     }
 
     @Override
@@ -73,7 +79,15 @@ public class RoomMatesControllerImpl implements RoomMatesController {
             }
         }
 
-        // TODO GIACOMOOOOOOOOOOOOOO guarda anche nei contatti
+        // control in the list of all contacts it there's a duplicate
+        for (final Contact c : this.contacts) {
+            if (c.getPhoneNumber().equals(roomMate.getPhoneNumber())
+                    || c.getHomePhoneNumber().equals(roomMate.getPhoneNumber())
+                    || c.getWorkPhoneNumber().equals(roomMate.getPhoneNumber())) {
+                throw new PhoneNumberPresentException();
+            }
+        }
+
         for (final RoomMate rm : this.home.getRoomMates()) {
             if (rm.getPhoneNumber().equals(roomMate.getPhoneNumber()) && !rm.equals(roomMate)) {
                 throw new PhoneNumberPresentException();

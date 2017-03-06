@@ -46,13 +46,14 @@ public class HomeGUI extends JFrame {
     public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
 
         this.home = new HomeImpl();
-
+        final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
+        
         // TODO list di PaneGUI con tutto e funzione build per ridurre
         // costruttore troppo grande.
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
-        final RoomMatesGUI roomMates = new RoomMatesGUI(this.home);
+        final RoomMatesGUI roomMates = new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null));
         tabbedPane.addTab("Coinquilini", roomMates.getPanel());
         tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
 
@@ -68,7 +69,6 @@ public class HomeGUI extends JFrame {
 
         tabbedPane.setMnemonicAt(2, KeyEvent.VK_3);
 
-        final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
         tabbedPane.addTab("Rubrica", telephoneBook.getPanel());
         tabbedPane.setMnemonicAt(3, KeyEvent.VK_4);
 

@@ -31,6 +31,7 @@ import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
+import it.unibo.coinquify.telephonebook.Contact;
 import it.unibo.coinquify.telephonebook.TelephoneBookGUI;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.JTextFieldLimit;
@@ -71,8 +72,10 @@ public class RoomMatesGUI implements PaneGUI {
      * 
      * @param home
      *            instance
+     * @param contacts
+     *            to control, if there're contact duplicate
      */
-    public RoomMatesGUI(final Home home) {
+    public RoomMatesGUI(final Home home, final List<Contact> contacts) {
 
         final String[] col = { "Nome", "Cognome", "Codice Fiscale", "Stanza", "Compleanno", "Numero di telefono",
                 "Modifica", "Elimina" };
@@ -92,7 +95,7 @@ public class RoomMatesGUI implements PaneGUI {
         this.table = new JXTable(tableModel);
         this.panel = new JPanel(new BorderLayout());
         this.roomMates = new ArrayList<>(home.getRoomMates());
-        this.controller = new RoomMatesControllerImpl(home);
+        this.controller = new RoomMatesControllerImpl(home, contacts);
         this.displayTable();
         final JButton addBtn = new JButton("Aggiungi un nuovo coinquilino");
         this.panel.add(addBtn, BorderLayout.SOUTH);
