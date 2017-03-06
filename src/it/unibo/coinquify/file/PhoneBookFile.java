@@ -1,5 +1,6 @@
 package it.unibo.coinquify.file;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -15,7 +16,7 @@ public class PhoneBookFile { // TODO Renderlo Singleton
 
     public void saveContacts(final List<Contact> listToSave) throws IOException {
 
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("res/phoneBook.txt"));) {
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(new File(Constants.PHONE_BOOK)));) {
             for (Contact contact : listToSave) {
                 out.writeObject(contact);
             }
@@ -27,14 +28,14 @@ public class PhoneBookFile { // TODO Renderlo Singleton
     public List<Contact> readContacts() throws ClassNotFoundException, IOException {
         List<Contact> list = new ArrayList<>();
         Contact contact;
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("res/phoneBook.txt"));) {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(new File(Constants.PHONE_BOOK)));) {
 
             while ((contact = (Contact) in.readObject()) != null) {
                 list.add(contact);
             }
             in.close();
             return list;
-        } catch (FileNotFoundException e) {
+        } catch (Exception e) {
             return new ArrayList<Contact>();
         }
     }

@@ -6,6 +6,7 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 import it.unibo.coinquify.calendar.view.CalendarGUI;
+import it.unibo.coinquify.file.MainFile;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
@@ -42,8 +43,11 @@ public class HomeGUI extends JFrame {
      *             ex
      */
     public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
+
         this.home = new HomeImpl();
 
+        // TODO list di PaneGUI con tutto e funzione build per ridurre
+        // costruttore troppo grande.
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
@@ -110,6 +114,7 @@ public class HomeGUI extends JFrame {
      *            of main
      */
     public static void main(final String[] args) {
+        MainFile.checkResources();
         try {
             new HomeGUI();
         } catch (ClassNotFoundException | IOException e) {
