@@ -3,6 +3,7 @@ package it.unibo.coinquify.mansionsmng.controller;
 import java.util.Set;
 
 import it.unibo.coinquify.mansionsmng.model.Mansion;
+import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
 
 /**
@@ -52,7 +53,7 @@ public class MansionManagerControllerImpl implements MansionMangerController {
         // non va se un altro coinquilino sta facendo quella mansione in giorno
         for (final RoomMate rm : this.roomMates) {
             for (final Mansion mansion : rm.getMansions()) {
-                if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
+                if (mansion.getName() != MansionType.ALTRO && mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
                         && mansion.getName().equals(mansionToControl.getName())) {
                     throw new IllegalArgumentException();
                 }

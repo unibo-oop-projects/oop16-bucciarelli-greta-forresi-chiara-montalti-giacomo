@@ -5,23 +5,27 @@ package it.unibo.coinquify.mansionsmng.model;
  */
 public enum MansionType {
     /**
-     * pulizia del bagno/i.
+     * bathroom(s) clean.
      */
     PULIZIA_BAGNO,
     /**
-     * pulizia cucina.
+     * kitchen clean.
      */
     PULIZIA_CUCINA,
     /**
-     * pulizia soggiorno.
+     * living room clean.
      */
     PULIZIA_SOGGIORNO,
     /**
-     * spesa.
+     * shopping.
      */
     SPESA,
     /**
-     * bollette.
+     * bills.
      */
-    BOLLETTE;
+    BOLLETTE,
+    /**
+     * others.
+     */
+    ALTRO;
 }
