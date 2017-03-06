@@ -27,7 +27,8 @@ public final class RoomMatesFile {
      *             if there're problems with the file
      */
     public static void writeRoomMates(final Set<RoomMate> roomMates) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File("res/roomMates.txt")));
+        final ObjectOutputStream oos = new ObjectOutputStream(
+                new FileOutputStream(new File(Constants.ROOM_MATE)));
 
         for (final RoomMate rm : roomMates) {
             oos.writeObject(rm);
@@ -49,8 +50,12 @@ public final class RoomMatesFile {
     public static Set<RoomMate> readRoomMates() throws FileNotFoundException, IOException, ClassNotFoundException {
         final Set<RoomMate> roomMates = new HashSet<>();
 
-        final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File("res/roomMates.txt")));
-
+        ObjectInputStream ois;
+        try {
+            ois = new ObjectInputStream(new FileInputStream(new File(Constants.ROOM_MATE)));
+        } catch (Exception e) {
+            return roomMates;
+        }
         for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
             roomMates.add((RoomMate) obj);
         }
