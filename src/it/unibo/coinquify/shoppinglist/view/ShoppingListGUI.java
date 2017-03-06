@@ -54,7 +54,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.listaSpesa = new HashMap<>();
         this.file = new File("res/stampashoppinglist.bin");
         this.filetxt = new File("res/shoppinglist.txt");
-        this.panel.setLayout(new GridLayout(10, 2));
+        this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
