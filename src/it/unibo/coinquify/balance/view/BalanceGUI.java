@@ -1,4 +1,4 @@
-package it.unibo.coinquify.roommates.view;
+package it.unibo.coinquify.balance.view;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -44,8 +44,8 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
         
-        
-        
+        //TODO: quando ci sarà il file
+       
 //        if (ItemFile.read(filetxt).isEmpty()) {
 //            this.listaSpesa = new HashMap<>();
 //        } else {
@@ -59,11 +59,11 @@ public class BalanceGUI implements PaneGUI {
         JButton btRefresh = new JButton("Aggiorna Debiti");
         JButton btShowDebts = new JButton("Mostra i Debiti");
         JButton btAdd = new JButton("Aggiungi un Debito");
-        JComboBox<Object> roomMateBox = new JComboBox<>(listRoomMate.toArray());
+        JComboBox<Object> roomMateBoxCreditor = new JComboBox<>(listRoomMate.toArray());
         this.southPanel.add(btAdd);
         this.southPanel.add(btRefresh);
         
-        this.centerPanel.add(roomMateBox);
+        this.centerPanel.add(roomMateBoxCreditor);
         this.centerPanel.add(btShowDebts);
 
         btAdd.addActionListener(e -> {
@@ -86,7 +86,7 @@ public class BalanceGUI implements PaneGUI {
         JPanel southPanelAdd = new JPanel();
         JTextField textDebt = new JTextField(15);
         JButton btOk = new JButton("Ok");
-        JComboBox<Object> roomMateBox = new JComboBox<>(listRoomMate.toArray());
+        JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(listRoomMate.toArray());
         panelAdd.setLayout(new BorderLayout());
         centerPanelAdd.setLayout(new GridLayout(2, 2));
         southPanelAdd.setLayout(new FlowLayout());
@@ -95,13 +95,15 @@ public class BalanceGUI implements PaneGUI {
         southPanelAdd.add(btOk);
 
         centerPanelAdd.add(new JLabel("Debitore: ", Label.RIGHT));
-        centerPanelAdd.add(BorderLayout.CENTER, roomMateBox);
+        centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
 
         centerPanelAdd.add(new JLabel("Quanto?", Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
 
         btOk.addActionListener(e -> {
-
+//            Pair<RoomMate, Double> tmp1 = new Pair<>(roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText()));
+//            Set<Pair<RoomMate, Double>> tmp = new HashSet<>(tmp1);
+//            this.listaDebiti.put((RoomMate)roomMateBoxDebitor.getSelectedItem(), tmp );
             frame.dispose();
         });
 

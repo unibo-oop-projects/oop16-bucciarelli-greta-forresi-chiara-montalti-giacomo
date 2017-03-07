@@ -4,10 +4,10 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
+import it.unibo.coinquify.balance.view.BalanceGUI;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
-import it.unibo.coinquify.roommates.view.BalanceGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.telephoneboook.TelephoneBookGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;

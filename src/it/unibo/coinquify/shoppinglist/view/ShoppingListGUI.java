@@ -86,6 +86,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btStampa);
         this.panelSouth.add(btReset);
         this.refreshbt();
+        
         btAdd.addActionListener(e -> {
             this.displayAddItem(Optional.empty());
             this.refreshbt();
