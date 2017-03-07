@@ -4,3 +4,5 @@ doc/
 *.log
 *.pdf
 #!relazione.pdf
+*.ucls
+
