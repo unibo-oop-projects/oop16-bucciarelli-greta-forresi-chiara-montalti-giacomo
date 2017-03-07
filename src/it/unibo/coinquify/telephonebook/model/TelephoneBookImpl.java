@@ -9,17 +9,15 @@ import it.unibo.coinquify.file.PhoneBookFile;
 public class TelephoneBookImpl implements TelephoneBook {
 
     private List<Contact> database;
-    private PhoneBookFile file;
 
     public TelephoneBookImpl() throws ClassNotFoundException, IOException {
-        this.file = new PhoneBookFile();
-        this.database = this.file.readContacts();
+        this.database = PhoneBookFile.readContacts();
     }
 
     @Override
     public void addContact(final Contact contact) throws IOException {
         this.database.add(contact);
-        this.file.saveContacts(this.database);
+        PhoneBookFile.saveContacts(this.database);
     }
 
     @Override
