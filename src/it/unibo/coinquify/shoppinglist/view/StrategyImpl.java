@@ -85,7 +85,7 @@ public class StrategyImpl implements Strategy {
         documentPDF.add(new Paragraph("\n"));
 
         while ((l = out.readLine()) != null) {
-            Paragraph para = new Paragraph(l + "\n", font1);
+            Paragraph para = new Paragraph(l + " " + out.readLine() + "\n", font1);
             para.setAlignment(Element.ALIGN_JUSTIFIED);
             documentPDF.add(para);
         }
