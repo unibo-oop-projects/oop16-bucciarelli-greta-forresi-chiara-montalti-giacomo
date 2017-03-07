@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 
+import it.unibo.coinquify.balance.view.BalanceGUI;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.MainFile;
 import it.unibo.coinquify.file.RoomMatesFile;
@@ -24,8 +25,6 @@ import java.util.List;
  * The main GUI.
  */
 public class HomeGUI extends JFrame {
-    //TODO serve??
-    private static final int BALANCE = 5;
     /**
      * 
      */
@@ -48,7 +47,6 @@ public class HomeGUI extends JFrame {
      *             ex
      */
     public HomeGUI() throws FileNotFoundException, ClassNotFoundException, IOException {
-
         this.home = new HomeImpl();
         this.panels = new ArrayList<>();
         this.build();
@@ -69,7 +67,8 @@ public class HomeGUI extends JFrame {
                 calendar,
                 new MansionManagerGUI(this.home.getRoomMates(), this),
                 telephoneBook,
-                new ShoppingListGUI()));
+                new ShoppingListGUI(),
+                new BalanceGUI(this.home.getRoomMates())));
         // TODO balance e bacheca
 
         //now add every panels a tab to home gui

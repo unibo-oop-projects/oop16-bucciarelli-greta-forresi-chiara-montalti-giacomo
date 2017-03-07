@@ -87,6 +87,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btStampa);
         this.panelSouth.add(btReset);
         this.refreshbt();
+        
         btAdd.addActionListener(e -> {
             this.displayAddItem(Optional.empty());
             this.refreshbt();
@@ -139,7 +140,7 @@ public class ShoppingListGUI implements PaneGUI {
         mainPanel.add(BorderLayout.CENTER, panelAdd);
         mainPanel.add(BorderLayout.SOUTH, panelSouth);
         JButton btOk = new JButton("Ok");
-        final JFrame frame = new JFrame();
+        final JFrame frame = new JFrame("Aggiungi un Elemento");
         panelAdd.setLayout(new GridLayout(2, 2));
 
         final JTextField textItem = new JTextField(15);
