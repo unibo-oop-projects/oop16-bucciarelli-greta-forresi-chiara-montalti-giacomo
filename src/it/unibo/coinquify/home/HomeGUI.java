@@ -9,9 +9,10 @@ import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.MainFile;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
+import it.unibo.coinquify.noticeboard.NoticeBoardGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
-import it.unibo.coinquify.telephonebook.TelephoneBookGUI;
+import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
 import it.unibo.coinquify.utils.PaneGUI;
 
 import java.awt.BorderLayout;
@@ -56,13 +57,14 @@ public class HomeGUI extends JFrame {
     private void build() throws ClassNotFoundException, IOException {
         final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
         final CalendarGUI calendar = new CalendarGUI();
+        final NoticeBoardGUI noticeboard = new NoticeBoardGUI();
 
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
         this.panels.addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null)),
                 calendar, new MansionManagerGUI(this.home.getRoomMates(), this), telephoneBook, new ShoppingListGUI(),
-                new BalanceGUI(this.home.getRoomMates())));
+                new BalanceGUI(this.home.getRoomMates()), noticeboard));
 
         // TODO balance e bacheca
 

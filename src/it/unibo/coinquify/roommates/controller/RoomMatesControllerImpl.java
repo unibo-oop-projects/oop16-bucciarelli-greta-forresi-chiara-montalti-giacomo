@@ -9,7 +9,7 @@ import javax.naming.OperationNotSupportedException;
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
-import it.unibo.coinquify.telephonebook.Contact;
+import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 /**

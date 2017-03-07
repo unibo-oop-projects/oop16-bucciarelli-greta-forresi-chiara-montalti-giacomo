@@ -1,4 +1,4 @@
-package it.unibo.coinquify.telephonebook;
+package it.unibo.coinquify.telephonebook.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -27,6 +27,7 @@ public class TelephoneBookImpl implements TelephoneBook {
         if (strToSearch == null) {
             return this.database; // TODO come unmodifiable list?
         } else {
+            //TODO Ricerca, nel caso PhoneNumberPresentException
             List<Contact> temp = new ArrayList<Contact>();
             for (Contact contact : this.database) {
                 if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)

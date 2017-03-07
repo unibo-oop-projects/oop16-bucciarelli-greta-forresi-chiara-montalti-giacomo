@@ -1,4 +1,4 @@
-package it.unibo.coinquify.telephonebook;
+package it.unibo.coinquify.telephonebook.view;
 
 import java.awt.BorderLayout;
 import java.awt.Font;
@@ -16,22 +16,24 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
-import javax.swing.plaf.OptionPaneUI;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.JTableHeader;
-import javax.swing.text.html.Option;
 
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
+import it.unibo.coinquify.telephonebook.model.Contact;
+import it.unibo.coinquify.telephonebook.model.ContactImpl;
+import it.unibo.coinquify.telephonebook.model.TelephoneBook;
+import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.PhoneUtils;
 
 public class TelephoneBookGUI implements PaneGUI {
     private JPanel panel;
     private TelephoneBook model;
 
-    public static final int NUMOFCHARACTER = 15;
+    public static final int NUMOFCHARACTER = 15;                //TODO da mettere in PhoneUtils?
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
@@ -74,6 +76,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
     private void addNewContact() {
         JFrame frameNewContact = new JFrame();
+        frameNewContact.setTitle("Aggiungi nuovo contatto");
         JPanel mainJp = new JPanel();
         mainJp.setLayout(new BorderLayout());
 
@@ -93,9 +96,7 @@ public class TelephoneBookGUI implements PaneGUI {
         jp.add(surname);
 
         jp.add(new JLabel("Numero telefonico: "));
-        JTextField phoneNumber = new JTextField(4);
-        phoneNumber.setDocument(new JTextFieldLimit(15)); // To limit the number
-                                                          // of characters
+        JTextField phoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jp.add(phoneNumber);
 
         jp.add(new JLabel("Indirizzo: "));
@@ -120,13 +121,11 @@ public class TelephoneBookGUI implements PaneGUI {
         jp.add(fiscalCode);
 
         jp.add(new JLabel("Numero di Casa: "));
-        JTextField homePhoneNumber = new JTextField(4);
-        // TODO impostare lunghezza massima?
+        JTextField homePhoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jp.add(homePhoneNumber);
 
         jp.add(new JLabel("Numero del Lavoro: "));
-        JTextField workPhoneNumber = new JTextField(4);
-        // TODO impostare lunghezza massima?
+        JTextField workPhoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jp.add(workPhoneNumber);
 
         JButton addContact = new JButton("Aggiungi");
