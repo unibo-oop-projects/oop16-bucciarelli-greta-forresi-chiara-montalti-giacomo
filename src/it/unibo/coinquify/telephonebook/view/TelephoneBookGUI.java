@@ -30,14 +30,15 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
 
 public class TelephoneBookGUI implements PaneGUI {
+    
     private JPanel panel;
-    private TelephoneBookController model;
+    private TelephoneBookController controller;
 
     public static final int NUMOFCHARACTER = 15;                //TODO da mettere in PhoneUtils?
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
-        this.model = new TelephoneBookControllerImpl();
+        this.controller = new TelephoneBookControllerImpl();
 
         // Setting the layout of main panel
         this.panel.setLayout(new GridLayout(2, 1));
@@ -50,7 +51,7 @@ public class TelephoneBookGUI implements PaneGUI {
         temp.add(stringToSearch);
         temp.add(search);
         search.addActionListener(e -> {
-            this.viewContacts(this.model.getContacts(stringToSearch.getText()), stringToSearch.getText());
+            this.viewContacts(this.controller.getContacts(stringToSearch.getText()), stringToSearch.getText());
         });
         this.panel.add(temp);
 
@@ -67,7 +68,7 @@ public class TelephoneBookGUI implements PaneGUI {
         // Add button to list all contacts
         JButton viewAll = new JButton("Visualizza Tutti i contatti");
         viewAll.addActionListener(e -> {
-            this.viewContacts(this.model.getContacts(null), "Tutti i contatti");
+            this.viewContacts(this.controller.getAllContacts(), "Tutti i contatti");
         });
         temp.add(viewAll);
 
@@ -131,7 +132,7 @@ public class TelephoneBookGUI implements PaneGUI {
         JButton addContact = new JButton("Aggiungi");
         addContact.addActionListener(e -> {
             try {
-                this.model.addContact(new ContactImpl(name.getText(), surname.getText(), fiscalCode.getText(),
+                this.controller.addContact(new ContactImpl(name.getText(), surname.getText(), fiscalCode.getText(),
                         phoneNumber.getText(), birthday.getDate(), address.getText(), email.getText(),
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
                 JOptionPane.showMessageDialog(frameNewContact, "Contatto inserito!");
@@ -198,7 +199,7 @@ public class TelephoneBookGUI implements PaneGUI {
             mainJPanel.add(jp, BorderLayout.SOUTH);
             JButton exportCSV = new JButton("Esporta in CSV");
             exportCSV.addActionListener(e -> {
-                this.model.saveCSV(list);
+                this.controller.saveCSV(obj, list);
             });
             jp.add(exportCSV);
 
@@ -244,7 +245,7 @@ public class TelephoneBookGUI implements PaneGUI {
     }
 
     public TelephoneBookController getModel() {
-        return this.model;
+        return this.controller;
     }
 
     @Override

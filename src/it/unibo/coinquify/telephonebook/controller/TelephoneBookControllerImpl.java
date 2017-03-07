@@ -1,47 +1,38 @@
 package it.unibo.coinquify.telephonebook.controller;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
-import it.unibo.coinquify.file.PhoneBookFile;
 import it.unibo.coinquify.telephonebook.model.Contact;
+import it.unibo.coinquify.telephonebook.model.TelephoneBook;
+import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
 
 public class TelephoneBookControllerImpl implements TelephoneBookController {
 
-    private List<Contact> database;
+    private TelephoneBook model;
 
-    public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException {
-        this.database = PhoneBookFile.readContacts();
+    public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException{
+        this.model = new TelephoneBookImpl();
+        this.model.loadAll();
     }
 
     @Override
     public void addContact(final Contact contact) throws IOException {
-        this.database.add(contact);
-        PhoneBookFile.saveContacts(this.database);
+        this.model.addContact(contact);
+        this.model.saveAll();
     }
 
     @Override
     public List<Contact> getContacts(final String strToSearch) {
-        if (strToSearch == null) {
-            return this.database; // TODO come unmodifiable list?
-        } else {
-            //TODO Ricerca, nel caso PhoneNumberPresentException
-            List<Contact> temp = new ArrayList<Contact>();
-            for (Contact contact : this.database) {
-                if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)
-                        || contact.getSurname().contains(strToSearch)
-                        || contact.getName().concat(" " + contact.getSurname()).contains(strToSearch)) {
-                    //TODO togliere differenze minuscolo maiuscolo
-                    temp.add(contact);
-                }
-            }
-            return temp;
-        }
+        return this.model.searchContacts(strToSearch);
+    }
+    
+    public List<Contact> getAllContacts(){
+        return this.model.searchContacts(null);
     }
 
     @Override
-    public void saveCSV(final List<Contact> listToSave) {
+    public void saveCSV(final String[] nameOfFields, final List<Contact> listToSave) {
         // TODO Auto-generated method stub
 
     }

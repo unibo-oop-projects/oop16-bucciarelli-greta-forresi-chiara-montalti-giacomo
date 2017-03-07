@@ -19,16 +19,16 @@ public class ContactImpl implements Contact, Serializable {
     private String workPhoneNumber;
 
     public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
-            String address, String email, String homeNumber, String workNumber) throws PhoneNumberPresentException {
+            String address, String email, String homeNumber, String workNumber) throws IllegalArgumentException, PhoneNumberPresentException {
         if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
                 || address == null || email == null || homeNumber == null || workNumber == null || name.isEmpty()
                 || surname.isEmpty() || phoneNumber.isEmpty()) {
-            throw new PhoneNumberPresentException();
+            throw new IllegalArgumentException();
         }
         this.name = name;
         this.surname = surname;
-        this.fiscalCode = fiscalCode; // TODO Controllare le cifre
-        this.phoneNumber = phoneNumber; // TODO Controllare non ci siano lettere
+        this.fiscalCode = fiscalCode;
+        this.phoneNumber = phoneNumber;
         this.birthday = birthday;
         this.address = address;
         this.email = email;
