@@ -1,7 +1,6 @@
 package it.unibo.coinquify.telephonebook.view;
 
 import java.awt.BorderLayout;
-import java.awt.Font;
 import java.awt.GridLayout;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -138,7 +137,7 @@ public class TelephoneBookGUI implements PaneGUI {
             } catch (IOException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Errore nell'inserimento della persona!");
                 e1.printStackTrace();
-            } catch (IllegalArgumentException e1){
+            } catch (IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Argomenti non validi!");
             }
             frameNewContact.dispose();
@@ -149,7 +148,7 @@ public class TelephoneBookGUI implements PaneGUI {
         frameNewContact.setVisible(true);
     }
 
-    public void viewContacts(final List<Contact> list, String title) {
+    public void viewContacts(final List<Contact> list, final String title) {
         JFrame jf = new JFrame();
         JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
