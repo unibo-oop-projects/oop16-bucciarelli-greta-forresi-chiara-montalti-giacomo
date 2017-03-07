@@ -27,6 +27,7 @@ public class TelephoneBookImpl implements TelephoneBook {
         if (strToSearch == null) {
             return this.database; // TODO come unmodifiable list?
         } else {
+            //TODO ricerca contatto
             List<Contact> temp = new ArrayList<Contact>();
             for (Contact contact : this.database) {
                 if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)
