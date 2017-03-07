@@ -56,7 +56,6 @@ public class RoomMatesGUI implements PaneGUI {
     /**
      * Phone number min lenght.
      */
-    // TODO vedi giacomo
     public static final int PHONENUMBER_MIN_LENGTH = 10;
 
     private static final int FIELDS = 6;

@@ -3,6 +3,8 @@ package it.unibo.coinquify.telephonebook.model;
 import java.io.Serializable;
 import java.util.Date;
 
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
+
 public class ContactImpl implements Contact, Serializable {
 
     private static final long serialVersionUID = -6922110221313970443L;
@@ -17,12 +19,11 @@ public class ContactImpl implements Contact, Serializable {
     private String workPhoneNumber;
 
     public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
-            String address, String email, String homePhoneNumber, String workPhoneNumber)
-            throws IllegalArgumentException {
+            String address, String email, String homeNumber, String workNumber) throws PhoneNumberPresentException {
         if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
-                || address == null || email == null || homePhoneNumber == null || workPhoneNumber == null
-                || name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()) {
-            throw new IllegalArgumentException();
+                || address == null || email == null || homeNumber == null || workNumber == null || name.isEmpty()
+                || surname.isEmpty() || phoneNumber.isEmpty()) {
+            throw new PhoneNumberPresentException();
         }
         this.name = name;
         this.surname = surname;
@@ -31,8 +32,8 @@ public class ContactImpl implements Contact, Serializable {
         this.birthday = birthday;
         this.address = address;
         this.email = email;
-        this.homePhoneNumber = homePhoneNumber; // TODO Cifre
-        this.workPhoneNumber = workPhoneNumber; // TODO Cifre
+        this.homePhoneNumber = homeNumber; // TODO Cifre
+        this.workPhoneNumber = workNumber; // TODO Cifre
     }
 
     @Override

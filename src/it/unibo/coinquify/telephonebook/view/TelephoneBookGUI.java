@@ -20,23 +20,24 @@ import javax.swing.table.DefaultTableModel;
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
+import it.unibo.coinquify.telephonebook.controller.TelephoneBookController;
+import it.unibo.coinquify.telephonebook.controller.TelephoneBookControllerImpl;
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.ContactImpl;
-import it.unibo.coinquify.telephonebook.model.TelephoneBook;
-import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
 
 public class TelephoneBookGUI implements PaneGUI {
     private JPanel panel;
-    private TelephoneBook model;
+    private TelephoneBookController model;
 
     public static final int NUMOFCHARACTER = 15;                //TODO da mettere in PhoneUtils?
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
-        this.model = new TelephoneBookImpl();
+        this.model = new TelephoneBookControllerImpl();
 
         // Setting the layout of main panel
         this.panel.setLayout(new GridLayout(2, 1));
@@ -134,13 +135,13 @@ public class TelephoneBookGUI implements PaneGUI {
                         phoneNumber.getText(), birthday.getDate(), address.getText(), email.getText(),
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
                 JOptionPane.showMessageDialog(frameNewContact, "Contatto inserito!");
+                frameNewContact.dispose();
             } catch (IOException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Errore nell'inserimento della persona!");
-                e1.printStackTrace();
-            } catch (IllegalArgumentException e1) {
+                e1.printStackTrace();           //TODO Da tenere?
+            } catch (PhoneNumberPresentException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Argomenti non validi!");
             }
-            frameNewContact.dispose();
         });
 
         mainJp.add(addContact, BorderLayout.SOUTH);
@@ -242,7 +243,7 @@ public class TelephoneBookGUI implements PaneGUI {
         jp.setVisible(true);
     }
 
-    public TelephoneBook getModel() {
+    public TelephoneBookController getModel() {
         return this.model;
     }
 
