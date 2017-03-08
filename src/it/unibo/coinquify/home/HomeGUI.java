@@ -104,19 +104,25 @@ public class HomeGUI extends JFrame {
     private static void selectLanguage() {
         final String[] languages = { "English", "Italian" };
 
-        final JFrame frame = new JFrame("Input Dialog Example 3");
+        final JFrame frame = new JFrame("Language");
         final String locale = (String) JOptionPane.showInputDialog(frame, "Select language", "Language",
                 JOptionPane.QUESTION_MESSAGE, null, languages, languages[0]);
+
+        if (locale == null || "".equals(locale)) {
+            System.exit(0);
+        }
+
         switch (locale) {
         case "English":
-            Messages.setCurrentLocale(new Locale("en", "EN"));
+            Messages.setCurrentLocale(Locale.US);
             break;
         case "Italian":
-            Messages.setCurrentLocale(new Locale("it", "IT"));
+            Messages.setCurrentLocale(Locale.ITALY);
             break;
         default:
             System.exit(0);
         }
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
     /**
