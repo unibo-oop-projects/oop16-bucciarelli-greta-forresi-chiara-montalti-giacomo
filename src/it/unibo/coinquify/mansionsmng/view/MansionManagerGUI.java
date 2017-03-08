@@ -20,6 +20,7 @@ import it.unibo.coinquify.mansionsmng.model.Mansion;
 import it.unibo.coinquify.mansionsmng.model.MansionImpl;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.utils.LanguageConstants;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
 import lu.tudor.santec.jtimechooser.JTimeChooser;
@@ -68,7 +69,7 @@ public class MansionManagerGUI implements PaneGUI {
     private void build() {
         centralPanel.setLayout(new GridLayout(0, DayOfWeek.values().length, 0, 0));
         mainPanel.add(this.centralPanel, BorderLayout.CENTER);
-        final JButton addMansion = new JButton("Aggiungi attività");
+        final JButton addMansion = new JButton(LanguageConstants.ADD_MANSION);
         addMansion.setSize(addMansion.getPreferredSize());
         addMansion.addActionListener(e -> this.addMansion());
         this.mainPanel.add(addMansion, BorderLayout.SOUTH);
@@ -81,7 +82,7 @@ public class MansionManagerGUI implements PaneGUI {
         addMansionFrame.add(addMansionPanel);
         addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
-        addMansionPanel.add(new JLabel("Giorno"));
+        addMansionPanel.add(new JLabel(LanguageConstants.DAY));
         final JComboBox<Object> dayCb = new JComboBox<>();
         for (int i = 0; i < DayOfWeek.values().length; i++) {
             // italian translation for each value
@@ -90,25 +91,25 @@ public class MansionManagerGUI implements PaneGUI {
         dayCb.setLocale(Locale.getDefault());
         addMansionPanel.add(dayCb);
 
-        addMansionPanel.add(new JLabel("Ora inizio"));
+        addMansionPanel.add(new JLabel(LanguageConstants.START_TIME));
         final JTimeChooser startTimeC = new JTimeChooser();
         startTimeC.setShowSeconds(false);
         addMansionPanel.add(startTimeC);
 
-        addMansionPanel.add(new JLabel("Ora fine"));
+        addMansionPanel.add(new JLabel(LanguageConstants.END_TIME));
         final JTimeChooser endTimeC = new JTimeChooser();
         endTimeC.setShowSeconds(false);
         addMansionPanel.add(endTimeC);
 
-        addMansionPanel.add(new JLabel("Attività"));
+        addMansionPanel.add(new JLabel(LanguageConstants.MANSION));
         final JComboBox<Object> activityCb = new JComboBox<>(MansionType.values());
         addMansionPanel.add(activityCb);
 
-        addMansionPanel.add(new JLabel("Coinquilino"));
+        addMansionPanel.add(new JLabel(LanguageConstants.ROOM_MATE));
         final JComboBox<Object> roomMateCb = new JComboBox<>(roomMates.toArray());
         addMansionPanel.add(roomMateCb);
 
-        final JButton saveBtn = new JButton("Salva");
+        final JButton saveBtn = new JButton(LanguageConstants.SAVE);
         saveBtn.addActionListener(e -> {
             try {
                 this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
@@ -119,9 +120,9 @@ public class MansionManagerGUI implements PaneGUI {
                                         DayOfWeek.values()[dayCb.getSelectedIndex()]),
                                 (RoomMate) roomMateCb.getSelectedItem()));
             } catch (final IllegalArgumentException e1) {
-                JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
+                JOptionPane.showMessageDialog(this.mainPanel, LanguageConstants.ERROR_IN_MANSION_ARGS);
             } catch (OperationNotSupportedException e1) {
-                JOptionPane.showMessageDialog(this.mainPanel, "Non è possibile aggiungere questa attività per problemi di sovrapposizione!");
+                JOptionPane.showMessageDialog(this.mainPanel, LanguageConstants.MANSION_OVERLAP);
             }
             addMansionFrame.dispose();
         });
@@ -175,20 +176,20 @@ public class MansionManagerGUI implements PaneGUI {
         displayMansionFrame.add(displayMansionPanel);
         displayMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
-        displayMansionPanel.add(new JLabel("Giorno = "
+        displayMansionPanel.add(new JLabel(LanguageConstants.DAY + LanguageConstants.EQUAL_SEPARATOR
                 + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()).toUpperCase()));
 
-        displayMansionPanel.add(new JLabel("Ora inizio = " + mansion.getStartTime()));
+        displayMansionPanel.add(new JLabel(LanguageConstants.START_TIME + LanguageConstants.EQUAL_SEPARATOR + mansion.getStartTime()));
 
-        displayMansionPanel.add(new JLabel("Ora fine = " + mansion.getEndTime()));
+        displayMansionPanel.add(new JLabel(LanguageConstants.END_TIME + LanguageConstants.EQUAL_SEPARATOR + mansion.getEndTime()));
 
-        displayMansionPanel.add(new JLabel("Attività = " + mansion.getName()));
+        displayMansionPanel.add(new JLabel(LanguageConstants.MANSION + LanguageConstants.EQUAL_SEPARATOR + mansion.getName()));
 
-        displayMansionPanel.add(new JLabel("Coinquilino = " + rm.toString()));
+        displayMansionPanel.add(new JLabel(LanguageConstants.ROOM_MATE + LanguageConstants.EQUAL_SEPARATOR + rm.toString()));
 
-        final JButton deleteBtn = new JButton("Elimina");
+        final JButton deleteBtn = new JButton(LanguageConstants.DELETE);
         deleteBtn.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null, "Sei sicuro di cancellare questa attività?", "Attenzione",
+            if (JOptionPane.showConfirmDialog(null, LanguageConstants.SURE_TO_DELETE_MANSION, LanguageConstants.WARNING,
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 controller.deleteMansion(mansion, rm);
                 this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
@@ -244,7 +245,7 @@ public class MansionManagerGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Gestione turni casalinghi";
+        return LanguageConstants.MANSION_MANAGER;
     }
 
 }

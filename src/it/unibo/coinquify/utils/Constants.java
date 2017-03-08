@@ -20,6 +20,10 @@ public final class Constants {
      * Phone number min lenght.
      */
     public static final int PHONENUMBER_MIN_LENGTH = 10;
+    /**
+     * Component's per rows in display.
+     */
+    public static final int COMPONENTS_FOR_ROW = 2;
 
     private Constants() {
     }
