@@ -10,8 +10,8 @@ import java.util.ResourceBundle;
 public final class Messages {
     private static final String BUNDLE_NAME = "it.unibo.coinquify.utils.MessagesBundle"; //$NON-NLS-1$
 
-    private static Locale currentLocale = new Locale("en", "US");
-    private static ResourceBundle resourceBoundle = ResourceBundle.getBundle(BUNDLE_NAME, currentLocale);
+    private static Locale currentLocale;
+    private static ResourceBundle resourceBoundle;
 
     private Messages() {
     }
