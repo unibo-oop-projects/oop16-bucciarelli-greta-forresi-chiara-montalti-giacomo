@@ -36,7 +36,7 @@ public class MansionManagerControllerImpl implements MansionMangerController {
     private void controlFields(final Mansion mansionToControl, final RoomMate roomMate)
             throws IllegalArgumentException, OperationNotSupportedException {
 
-        if (!mansionToControl.getEndTime().after(mansionToControl.getStartTime())) {
+        if (!mansionToControl.getEndTime().after(mansionToControl.getStartTime()) || roomMate == null) {
             throw new IllegalArgumentException();
         }
         // don't work if room mate is already done something in that day and
