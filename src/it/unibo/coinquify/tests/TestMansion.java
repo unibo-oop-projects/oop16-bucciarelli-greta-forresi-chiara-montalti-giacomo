@@ -62,7 +62,7 @@ public class TestMansion {
             try {
                 controller.addMansion(bollette, marioRossi);
             } catch (Exception e) {
-                Assert.fail("Shouldn't have thrown an exception");
+                Assert.fail(TestRoomMate.NOEXCEPTION);
             }
 
             /* Try to insert mansion incorrect, illegal argument exception */
@@ -70,7 +70,7 @@ public class TestMansion {
                 controller.addMansion(
                         new MansionImpl(MansionType.SPESA, new TimeImpl(10, 0), new TimeImpl(1, 0), DayOfWeek.FRIDAY),
                         marioRossi);
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -83,7 +83,7 @@ public class TestMansion {
                 controller.addMansion(
                         new MansionImpl(MansionType.SPESA, new TimeImpl(10, 0), new TimeImpl(10, 10), DayOfWeek.MONDAY),
                         marioRossi);
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -94,7 +94,7 @@ public class TestMansion {
             controller.deleteMansion(bollette, marioRossi);
             assertNotEquals(marioRossi.getMansions().size(), 1);
         } catch (ParseException e) {
-            Assert.fail("Shouldn't have thrown an exception");
+            Assert.fail(TestRoomMate.NOEXCEPTION);
         }
 
     }

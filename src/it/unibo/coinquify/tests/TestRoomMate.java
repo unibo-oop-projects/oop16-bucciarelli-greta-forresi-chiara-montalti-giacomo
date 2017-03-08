@@ -28,11 +28,18 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
  */
 public class TestRoomMate {
 
-    private static final String NO_EXCEPTION = "Shouldn't have thrown an exception";
     private static final String ROSSI = "Rossi";
     private static final String MARIO_NUMBER = "3332343359";
     private static final String DATE = "01/01/1990";
     private static final String MARIO = "Mario";
+    /**
+     * exception messsage.
+     */
+    protected static final String EXCEPTION = "Should have thrown an exception";
+    /**
+     * no exception messsage.
+     */
+    protected static final String NOEXCEPTION = "Shouldn't have thrown an exception";
 
     /**
      * test a single room mate options.
@@ -59,7 +66,7 @@ public class TestRoomMate {
             marioRossi.setPhoneNumber("3332343353");
             assertNotEquals(marioRossi.getPhoneNumber().length(), 2);
         } catch (ParseException e) {
-            Assert.fail(NO_EXCEPTION);
+            Assert.fail(TestRoomMate.NOEXCEPTION);
         }
     }
 
@@ -77,7 +84,7 @@ public class TestRoomMate {
             try {
                 controller.add(marioRossi);
             } catch (Exception e) {
-                Assert.fail(NO_EXCEPTION);
+                Assert.fail(TestRoomMate.NOEXCEPTION);
             }
             assertTrue(home.getRoomMates().contains(marioRossi));
             assertTrue(home.getNames().contains(MARIO));
@@ -85,7 +92,7 @@ public class TestRoomMate {
             // try to add mario rossi another time, illegal arguement exception
             try {
                 controller.add(marioRossi);
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -93,7 +100,7 @@ public class TestRoomMate {
             // try to insert with inconsistent data, illegal arguement exception
             try {
                 controller.add(new RoomMateImpl(MARIO, "", "A01H501B", Room.A, "32343359", dateFormat.parse(DATE)));
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -106,7 +113,7 @@ public class TestRoomMate {
                     dateFormat.parse(DATE));
             try {
                 controller.add(giorgio);
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(PhoneNumberPresentException.class));
             }
@@ -121,12 +128,12 @@ public class TestRoomMate {
             try {
                 controller.update(marioRossi, marioRossi2);
             } catch (IllegalArgumentException | PhoneNumberPresentException e) {
-                Assert.fail(NO_EXCEPTION);
+                Assert.fail(TestRoomMate.NOEXCEPTION);
             }
             home.deleteRoomMate(marioRossi);
             assertFalse(home.getRoomMates().contains(marioRossi));
         } catch (ClassNotFoundException | IOException | ParseException e) {
-            Assert.fail(NO_EXCEPTION);
+            Assert.fail(TestRoomMate.NOEXCEPTION);
         }
     }
 }
