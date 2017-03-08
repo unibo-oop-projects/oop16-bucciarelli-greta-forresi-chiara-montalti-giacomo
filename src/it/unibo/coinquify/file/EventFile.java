@@ -27,7 +27,7 @@ public final class EventFile {
      *             if there're problems
      */
     public static void writeEvents(final List<Event> events) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File(Constants.EVENTS)));
+        final ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(new File(FilePathsConstants.EVENTS)));
 
         for (final Event e : events) {
             oos.writeObject(e);
@@ -44,7 +44,7 @@ public final class EventFile {
         final List<Event> events = new ArrayList<>();
 
         try {
-            final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(Constants.EVENTS)));
+            final ObjectInputStream ois = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.EVENTS)));
             for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
                 events.add((Event) obj);
             }

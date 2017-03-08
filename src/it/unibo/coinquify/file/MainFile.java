@@ -14,8 +14,8 @@ public final class MainFile {
      * Check resources and creates them.
      */
     public static void checkResources() {
-        createDirIfNotExist(Constants.DIR_PATH);
-        Constants.getFiles().forEach(MainFile::createFileIfNotExist);
+        createDirIfNotExist(FilePathsConstants.DIR_PATH);
+        FilePathsConstants.getFiles().forEach(MainFile::createFileIfNotExist);
 
     }
 

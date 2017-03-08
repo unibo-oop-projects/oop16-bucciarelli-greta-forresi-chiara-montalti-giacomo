@@ -7,8 +7,6 @@ import java.util.Locale;
 import javax.swing.JFormattedTextField;
 import javax.swing.JTextField;
 
-import it.unibo.coinquify.roommates.view.RoomMatesGUI;
-
 /**
  * Phone util class.
  */
@@ -26,8 +24,8 @@ public final class PhoneUtils {
         final DecimalFormat decimalFormat = (DecimalFormat) numberFormat;
         decimalFormat.setGroupingUsed(false);
         phoneNumberF = new JFormattedTextField(decimalFormat);
-        phoneNumberF.setColumns(RoomMatesGUI.PHONENUMBER_MAX_LENGTH);
-        phoneNumberF.setDocument(new JTextFieldLimit(RoomMatesGUI.PHONENUMBER_MAX_LENGTH));
+        phoneNumberF.setColumns(Constants.PHONENUMBER_MAX_LENGTH);
+        phoneNumberF.setDocument(new JTextFieldLimit(Constants.PHONENUMBER_MAX_LENGTH));
         return phoneNumberF;
     }
 }

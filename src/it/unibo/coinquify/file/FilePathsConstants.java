@@ -4,9 +4,9 @@ import java.io.File;
 import java.util.stream.Stream;
 
 /**
- * Constants file paths.
+ * FilePathsConstants file paths.
  */
-public final class Constants {
+public final class FilePathsConstants {
     private static final String SEPARATOR = File.separator;
     /**
      * Directory path.
@@ -35,7 +35,7 @@ public final class Constants {
     public static final String SHOPPING_LIST1 = DIR_PATH + SEPARATOR + "shoppingList.bin";
     // TODO notice board
 
-    private Constants() {
+    private FilePathsConstants() {
     }
 
     /**

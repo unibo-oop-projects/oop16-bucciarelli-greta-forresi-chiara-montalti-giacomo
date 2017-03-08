@@ -26,15 +26,14 @@ import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
 import it.unibo.coinquify.home.Home;
-import it.unibo.coinquify.home.HomeImpl;
 import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.roommates.controller.RoomMatesController;
 import it.unibo.coinquify.roommates.controller.RoomMatesControllerImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
 import it.unibo.coinquify.telephonebook.model.Contact;
-import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
 import it.unibo.coinquify.utils.ButtonColumn;
+import it.unibo.coinquify.utils.Constants;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
@@ -44,21 +43,6 @@ import it.unibo.coinquify.utils.PhoneUtils;
  * Room mates gui implementation.
  */
 public class RoomMatesGUI implements PaneGUI {
-
-    /**
-     * Chars of fiscal code.
-     */
-    public static final int FISCALCODE_LENGTH = 16;
-    /**
-     * Phone number max lenght.
-     */
-    public static final int PHONENUMBER_MAX_LENGTH = TelephoneBookGUI.NUMOFCHARACTER;
-    /**
-     * Phone number min lenght.
-     */
-    // TODO vedi giacomo
-    public static final int PHONENUMBER_MIN_LENGTH = 10;
-
     private static final int FIELDS = 6;
     private static final int MODIFY_POSITION = FIELDS;
     private static final int DELETE_POSITION = FIELDS + 1;
@@ -119,7 +103,7 @@ public class RoomMatesGUI implements PaneGUI {
 
     private void addRoomMateFrame(final Optional<RoomMate> roomMate) throws OperationNotSupportedException {
 
-        if (this.roomMates.size() > HomeImpl.MAX_ROOM_MATES) {
+        if (this.roomMates.size() > Constants.MAX_ROOM_MATES) {
             throw new OperationNotSupportedException();
         }
         final JFrame addRoomMateFrame = new JFrame();
@@ -141,8 +125,8 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel("Cognome"));
         addRoomMatePanel.add(surnameF);
 
-        final JTextField fiscalCodeF = new JTextField(RoomMatesGUI.FISCALCODE_LENGTH);
-        fiscalCodeF.setDocument(new JTextFieldLimit(RoomMatesGUI.FISCALCODE_LENGTH));
+        final JTextField fiscalCodeF = new JTextField(Constants.FISCALCODE_LENGTH);
+        fiscalCodeF.setDocument(new JTextFieldLimit(Constants.FISCALCODE_LENGTH));
 
         if (roomMate.isPresent()) {
             fiscalCodeF.setText(roomMate.get().getFiscalCode());

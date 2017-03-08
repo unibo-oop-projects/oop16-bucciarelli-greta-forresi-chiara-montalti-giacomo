@@ -21,7 +21,7 @@ import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 
-import it.unibo.coinquify.file.Constants;
+import it.unibo.coinquify.file.FilePathsConstants;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
@@ -50,7 +50,7 @@ public class StrategyImpl implements Strategy {
             }
 
             try {
-                FileWriter fw = new FileWriter(Constants.SHOPPING_LIST1);
+                FileWriter fw = new FileWriter(FilePathsConstants.SHOPPING_LIST1);
                 fw.close();
             } catch (IOException e) {
 

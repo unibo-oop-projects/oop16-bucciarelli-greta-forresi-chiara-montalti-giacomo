@@ -16,7 +16,7 @@ public class PhoneBookFile { // TODO Renderlo Singleton
 
     public void saveContacts(final List<Contact> listToSave) throws IOException {
 
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(new File(Constants.PHONE_BOOK)));) {
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
             for (Contact contact : listToSave) {
                 out.writeObject(contact);
             }
@@ -28,7 +28,7 @@ public class PhoneBookFile { // TODO Renderlo Singleton
     public List<Contact> readContacts() throws ClassNotFoundException, IOException {
         List<Contact> list = new ArrayList<>();
         Contact contact;
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(new File(Constants.PHONE_BOOK)));) {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
 
             while ((contact = (Contact) in.readObject()) != null) {
                 list.add(contact);
