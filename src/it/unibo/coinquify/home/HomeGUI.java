@@ -103,7 +103,7 @@ public class HomeGUI extends JFrame {
 
     private static void selectLanguage() {
         final String[] languages = { "English", "Italian" };
-
+        Locale.setDefault(Locale.US);
         final JFrame frame = new JFrame("Language");
         final String locale = (String) JOptionPane.showInputDialog(frame, "Select language", "Language",
                 JOptionPane.QUESTION_MESSAGE, null, languages, languages[0]);
