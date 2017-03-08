@@ -13,6 +13,7 @@ import it.unibo.coinquify.noticeboard.NoticeBoardGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
+import it.unibo.coinquify.utils.LanguageConstants;
 import it.unibo.coinquify.utils.PaneGUI;
 
 import java.awt.BorderLayout;
@@ -79,14 +80,15 @@ public class HomeGUI extends JFrame {
                     // save all room mates
                     RoomMatesFile.writeRoomMates(home.getRoomMates());
                 } catch (IOException e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio dei coinquilini!");
+                    JOptionPane.showMessageDialog(calendar.getPanel(), LanguageConstants.ERROR_IN_ROOM_MATES_SAVING);
                 }
+
 
                 try {
                     // save all events
                     calendar.saveAll();
                 } catch (final Exception e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio calendario!");
+                    JOptionPane.showMessageDialog(calendar.getPanel(), LanguageConstants.ERROR_IN_CALENDAR_SAVING);
                 }
                 System.exit(0);
             }

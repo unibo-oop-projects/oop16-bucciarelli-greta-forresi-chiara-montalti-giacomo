@@ -67,7 +67,10 @@ public final class LanguageConstants {
     public static final String NOT_SUPPORTED_OPERATION = Messages.getString("LanguageConstants.43"); //$NON-NLS-1$
     public static final String CANT_DELETE_ALL = Messages.getString("LanguageConstants.44"); //$NON-NLS-1$
     public static final String ROOM_MATES = Messages.getString("LanguageConstants.45"); //$NON-NLS-1$
+    public static final String ERROR_IN_ROOM_MATES_SAVING = Messages.getString("LanguageConstants.46"); //$NON-NLS-1$
+    public static final String ERROR_IN_CALENDAR_SAVING = Messages.getString("LanguageConstants.47"); //$NON-NLS-1$
 
+    
     private LanguageConstants() {
     }
 }
