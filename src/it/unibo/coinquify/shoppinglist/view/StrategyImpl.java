@@ -6,11 +6,8 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
 import javax.swing.JCheckBox;
 import com.itextpdf.text.Document;
@@ -22,33 +19,26 @@ import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 
 import it.unibo.coinquify.file.Constants;
-import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
-import it.unibo.coinquify.shoppinglist.model.Item;
-import it.unibo.coinquify.shoppinglist.model.ItemImpl;
+
 
 public class StrategyImpl implements Strategy {
     private String l = " ";
     
-    List<Item> tmp = new ArrayList<>();
 
     public StrategyImpl() {
     }
 
-    public void refresh(Map<JCheckBox, Integer> lCheck, ShoppingListController controller) {
+    public void refresh(Map<JCheckBox, Integer> lCheck) {
 
         Set<JCheckBox> res = new HashSet<>(lCheck.keySet());
 
         for (JCheckBox c : res) {
 
             if (c.isSelected()) {
-                lCheck.remove(c); // rimuovo l'elemento dalla mappa
+                lCheck.remove(c); 
 
             }
-            Set<Entry<JCheckBox, Integer>> res1 = new HashSet<>(lCheck.entrySet());
-            for (Entry<JCheckBox, Integer> i : res1) {
-                tmp.add(new ItemImpl(i.getKey().getText(), String.valueOf(i.getValue())));
-            }
-
+            
             try {
                 FileWriter fw = new FileWriter(Constants.SHOPPING_LIST1);
                 fw.close();
@@ -56,7 +46,7 @@ public class StrategyImpl implements Strategy {
 
                 e.printStackTrace();
             }
-            controller.refresh(tmp);
+          
 
         }
 
