@@ -1,4 +1,4 @@
-package it.unibo.coinquify.noticeboard;
+package it.unibo.coinquify.noticeboard.model;
 
 /**
  * postit interface.

@@ -37,4 +37,16 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     }
 
+    @Override
+    public void removeContact(Contact cntctToRemove) {
+        // TODO Auto-generated method stub
+        
+    }
+
+    @Override
+    public void editContact(Contact cntctToEdit) {
+        // TODO Auto-generated method stub
+        
+    }
+
 }

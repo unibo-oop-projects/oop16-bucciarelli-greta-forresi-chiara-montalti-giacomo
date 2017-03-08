@@ -17,9 +17,13 @@ public interface TelephoneBookController {
     void addContact(Contact contact) throws IOException;
 
     List<Contact> getContacts(String strToSearch);
-    
+
     List<Contact> getAllContacts();
 
     void saveCSV(String[]nameOfFields, List<Contact> listToSave);
-    //TODO metodo per esportare in CSV, + Da aggiungere nell'uml oppure solo le cose più importanti?
+    
+    void removeContact(Contact cntctToRemove);
+    
+    void editContact(Contact cntctToEdit);
+
 }
