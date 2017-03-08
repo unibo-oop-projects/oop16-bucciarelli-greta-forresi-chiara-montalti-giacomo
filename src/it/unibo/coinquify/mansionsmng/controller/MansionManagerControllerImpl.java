@@ -2,6 +2,8 @@ package it.unibo.coinquify.mansionsmng.controller;
 
 import java.util.Set;
 
+import javax.naming.OperationNotSupportedException;
+
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
@@ -24,21 +26,22 @@ public class MansionManagerControllerImpl implements MansionMangerController {
     }
 
     @Override
-    public Mansion addMansion(final Mansion mansion, final RoomMate roomMate) throws IllegalArgumentException {
+    public Mansion addMansion(final Mansion mansion, final RoomMate roomMate)
+            throws IllegalArgumentException, OperationNotSupportedException {
         this.controlFields(mansion, roomMate);
         roomMate.addMansion(mansion);
         return mansion;
     }
 
     private void controlFields(final Mansion mansionToControl, final RoomMate roomMate)
-            throws IllegalArgumentException {
+            throws IllegalArgumentException, OperationNotSupportedException {
 
         if (!mansionToControl.getEndTime().after(mansionToControl.getStartTime())) {
             throw new IllegalArgumentException();
         }
-        // non va se il coinquilino è già impegnato in quel giorno e orario
+        // don't work if room mate is already done something in that day and
+        // hours
         for (final Mansion mansion : roomMate.getMansions()) {
-            // TODO rivedi
             if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
                     && ((mansionToControl.getEndTime().after(mansion.getStartTime())
                             && mansionToControl.getEndTime().before(mansion.getEndTime())
@@ -47,15 +50,18 @@ public class MansionManagerControllerImpl implements MansionMangerController {
                             || (mansionToControl.getStartTime().after(mansion.getStartTime())
                                     && mansionToControl.getStartTime().before(mansion.getEndTime()))
                             || mansionToControl.getStartTime().equals(mansion.getStartTime())))) {
-                throw new IllegalArgumentException();
+                throw new OperationNotSupportedException();
             }
         }
-        // non va se un altro coinquilino sta facendo quella mansione in giorno
-        for (final RoomMate rm : this.roomMates) {
-            for (final Mansion mansion : rm.getMansions()) {
-                if (mansion.getName() != MansionType.ALTRO && mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
-                        && mansion.getName().equals(mansionToControl.getName())) {
-                    throw new IllegalArgumentException();
+        // don't work if other room mate is doing that mansion it that day (not
+        // for OTHERS mansion)
+        if (mansionToControl.getName() != MansionType.ALTRO) {
+            for (final RoomMate rm : this.roomMates) {
+                for (final Mansion mansion : rm.getMansions()) {
+                    if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())
+                            && mansion.getName().equals(mansionToControl.getName())) {
+                        throw new OperationNotSupportedException();
+                    }
                 }
             }
         }

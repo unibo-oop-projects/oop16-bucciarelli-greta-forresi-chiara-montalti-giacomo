@@ -24,6 +24,7 @@ import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
 import lu.tudor.santec.jtimechooser.JTimeChooser;
 
+import javax.naming.OperationNotSupportedException;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -119,6 +120,8 @@ public class MansionManagerGUI implements PaneGUI {
                                 (RoomMate) roomMateCb.getSelectedItem()));
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.mainPanel, "Errore negli argomenti dell'attività!");
+            } catch (OperationNotSupportedException e1) {
+                JOptionPane.showMessageDialog(this.mainPanel, "Non è possibile aggiungere questa attività per problemi di sovrapposizione!");
             }
             addMansionFrame.dispose();
         });

@@ -33,15 +33,16 @@ public final class Constants {
      * Shopping list 1 path.
      */
     public static final String SHOPPING_LIST1 = DIR_PATH + SEPARATOR + "shoppingList.bin";
+    // TODO notice board
 
     private Constants() {
-
     }
 
     /**
      * @return files path as stream.
      */
     public static Stream<String> getFiles() {
+        // TODO notice board
         return Stream.of(ROOM_MATE, EVENTS, PHONE_BOOK, SHOPPING_LIST, SHOPPING_LIST1);
     }
 }
