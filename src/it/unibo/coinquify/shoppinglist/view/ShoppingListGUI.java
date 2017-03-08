@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 
-import it.unibo.coinquify.file.Constants;
+import it.unibo.coinquify.file.FilePathsConstants;
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
@@ -54,7 +54,7 @@ public class ShoppingListGUI implements PaneGUI {
 
         this.listaSpesa = new HashMap<>();
         this.file = new File("");
-        this.filetxt = new File(Constants.SHOPPING_LIST);
+        this.filetxt = new File(FilePathsConstants.SHOPPING_LIST);
         this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());

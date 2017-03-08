@@ -8,8 +8,8 @@ import javax.naming.OperationNotSupportedException;
 
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.telephonebook.model.Contact;
+import it.unibo.coinquify.utils.Constants;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 /**
@@ -61,9 +61,9 @@ public class RoomMatesControllerImpl implements RoomMatesController {
     private void controlFields(final RoomMate roomMate, final Optional<RoomMate> roomMateToUpdate)
             throws IllegalArgumentException, PhoneNumberPresentException {
         if (roomMate.getName().isEmpty() || roomMate.getSurname().isEmpty() || roomMate.getFiscalCode().isEmpty()
-                || roomMate.getFiscalCode().length() != RoomMatesGUI.FISCALCODE_LENGTH
-                || roomMate.getPhoneNumber().length() > RoomMatesGUI.PHONENUMBER_MAX_LENGTH
-                || roomMate.getPhoneNumber().length() < RoomMatesGUI.PHONENUMBER_MIN_LENGTH
+                || roomMate.getFiscalCode().length() != Constants.FISCALCODE_LENGTH
+                || roomMate.getPhoneNumber().length() > Constants.PHONENUMBER_MAX_LENGTH
+                || roomMate.getPhoneNumber().length() < Constants.PHONENUMBER_MIN_LENGTH
                 || roomMate.getBirthDay().after(new Date())) {
             throw new IllegalArgumentException();
         }

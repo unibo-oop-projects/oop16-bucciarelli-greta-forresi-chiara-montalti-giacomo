@@ -40,7 +40,7 @@ public final class ItemFile implements Serializable {
         String i = " ", q = "0";
         Map<JCheckBox, Integer> res = new HashMap<>();
 
-        try (BufferedReader out = new BufferedReader(new FileReader(Constants.SHOPPING_LIST))) {
+        try (BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST))) {
 
             while ((i = out.readLine()) != null) {
                 q = out.readLine();
@@ -57,7 +57,7 @@ public final class ItemFile implements Serializable {
     public static void write(Map<JCheckBox, Integer> tmp, File file) {
         Set<Entry<JCheckBox, Integer>> res = new HashSet<>(tmp.entrySet());
         boolean flag1 = false;
-        try (BufferedWriter in = new BufferedWriter(new FileWriter(Constants.SHOPPING_LIST))) {
+        try (BufferedWriter in = new BufferedWriter(new FileWriter(FilePathsConstants.SHOPPING_LIST))) {
             for (Entry<JCheckBox, Integer> i : res) {
                 for (int o = 0; o < 2; o++) {
                     if (!flag1) {
@@ -85,7 +85,7 @@ public final class ItemFile implements Serializable {
      */
     public static void writeItems(final List<Item> items) throws IOException {
         final ObjectOutputStream oos = new ObjectOutputStream(
-                new FileOutputStream(new File(Constants.SHOPPING_LIST1)));
+                new FileOutputStream(new File(FilePathsConstants.SHOPPING_LIST1)));
         Item itemEmpty = new ItemImpl(" ", " ");
         if (items.isEmpty()) {
             oos.writeObject(itemEmpty);
@@ -112,7 +112,7 @@ public final class ItemFile implements Serializable {
         ObjectInputStream ois = null;
         try {
 
-            ois = new ObjectInputStream(new FileInputStream(new File(Constants.SHOPPING_LIST1)));
+            ois = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.SHOPPING_LIST1)));
         } catch (EOFException e) {
 
             writeItems(items);

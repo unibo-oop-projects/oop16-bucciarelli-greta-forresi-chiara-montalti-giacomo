@@ -13,6 +13,7 @@ import it.unibo.coinquify.noticeboard.NoticeBoardGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 
 import java.awt.BorderLayout;
@@ -21,6 +22,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The main GUI.
@@ -79,14 +81,15 @@ public class HomeGUI extends JFrame {
                     // save all room mates
                     RoomMatesFile.writeRoomMates(home.getRoomMates());
                 } catch (IOException e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio dei coinquilini!");
+                    JOptionPane.showMessageDialog(calendar.getPanel(),
+                            Messages.getString("ERROR_IN_ROOM_MATES_SAVING"));
                 }
 
                 try {
                     // save all events
                     calendar.saveAll();
                 } catch (final Exception e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(), "Errore nel salvataggio calendario!");
+                    JOptionPane.showMessageDialog(calendar.getPanel(), Messages.getString("ERROR_IN_CALENDAR_SAVING"));
                 }
                 System.exit(0);
             }
@@ -96,8 +99,24 @@ public class HomeGUI extends JFrame {
         this.getContentPane().setLayout(new BorderLayout());
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.add(tabbedPane, BorderLayout.CENTER);
-        this.setVisible(true);
-        this.pack();
+    }
+
+    private static void selectLanguage() {
+        final String[] languages = { "English", "Italian" };
+
+        final JFrame frame = new JFrame("Input Dialog Example 3");
+        final String locale = (String) JOptionPane.showInputDialog(frame, "Select language", "Language",
+                JOptionPane.QUESTION_MESSAGE, null, languages, languages[0]);
+        switch (locale) {
+        case "English":
+            Messages.setCurrentLocale(new Locale("en", "EN"));
+            break;
+        case "Italian":
+            Messages.setCurrentLocale(new Locale("it", "IT"));
+            break;
+        default:
+            System.exit(0);
+        }
     }
 
     /**
@@ -109,8 +128,11 @@ public class HomeGUI extends JFrame {
     public static void main(final String[] args) {
         MainFile.checkResources();
         try {
-            new HomeGUI();
-        } catch (ClassNotFoundException | IOException e) {
+            selectLanguage();
+            final HomeGUI homeGUI = new HomeGUI();
+            homeGUI.pack();
+            homeGUI.setVisible(true);
+        } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }
     }

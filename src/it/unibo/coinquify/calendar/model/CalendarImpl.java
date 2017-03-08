@@ -8,9 +8,9 @@ import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Locale;
 import java.util.stream.Collectors;
 
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
 
@@ -80,7 +80,7 @@ public class CalendarImpl implements Calendar {
     public List<Event> getCurrentEvents() {
         final List<Event> eventInProgress = new ArrayList<>();
 
-        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getCurrentLocale());
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();
         final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),

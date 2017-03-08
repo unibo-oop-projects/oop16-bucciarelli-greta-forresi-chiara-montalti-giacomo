@@ -29,8 +29,6 @@ public class TestEvent {
     private static final int T14 = 14;
     private static final int T20 = 20;
     private static final int T30 = 30;
-    private static final String EXCEPTION = "Should have thrown an exception";
-    private static final String NOEXCEPTION = "Shouldn't have thrown an exception";
 
     /**
      * TEST single event.
@@ -53,7 +51,7 @@ public class TestEvent {
             assertEquals(gita.getEndTime(), new TimeImpl(T14, T30));
             assertNotEquals(gita.getStartTime(), new TimeImpl(T14, T30));
         } catch (ParseException e) {
-            Assert.fail(NOEXCEPTION);
+            Assert.fail(TestRoomMate.NOEXCEPTION);
         }
     }
 
@@ -70,14 +68,14 @@ public class TestEvent {
             try {
                 controller.addEvent(gita);
             } catch (Exception e) {
-                Assert.fail(NOEXCEPTION);
+                Assert.fail(TestRoomMate.NOEXCEPTION);
             }
 
             // try to insert invalid events
             try {
                 controller.addEvent(new EventImpl(dateFormat.parse("10/03/2018"), dateFormat.parse("9/03/2018"),
                         new TimeImpl(10, T20), new TimeImpl(T14, T30), "Gita in collina", "", ""));
-                Assert.fail(EXCEPTION);
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -85,7 +83,7 @@ public class TestEvent {
             try {
                 controller.addEvent(new EventImpl(dateFormat.parse(D10_03_2017), dateFormat.parse(D10_03_2017),
                         new TimeImpl(10, T20), new TimeImpl(3, T30), "Gita al mare", "", ""));
-                Assert.fail(EXCEPTION);
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -93,7 +91,7 @@ public class TestEvent {
             try {
                 controller.addEvent(new EventImpl(dateFormat.parse("4/03/2017"), dateFormat.parse(D10_03_2017),
                         new TimeImpl(10, T20), new TimeImpl(3, T30), "Gita in barca", "", ""));
-                Assert.fail(EXCEPTION);
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -104,7 +102,7 @@ public class TestEvent {
             try {
                 controller.update(gita, new EventImpl(dateFormat.parse("10/03/2016"), dateFormat.parse("20/03/2018"),
                         new TimeImpl(10, T20), new TimeImpl(3, T30), MONTAGNA, "", ""));
-                Assert.fail(EXCEPTION);
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -115,7 +113,7 @@ public class TestEvent {
             try {
                 controller.update(gita, gita2);
             } catch (Exception e) {
-                Assert.fail(NOEXCEPTION);
+                Assert.fail(TestRoomMate.NOEXCEPTION);
             }
 
             assertTrue(controller.getEvents(Optional.empty()).contains(gita2));
@@ -123,7 +121,7 @@ public class TestEvent {
             assertFalse(controller.getEvents(Optional.empty()).contains(gita));
 
         } catch (ParseException e) {
-            Assert.fail(NOEXCEPTION);
+            Assert.fail(TestRoomMate.NOEXCEPTION);
         }
     }
 }

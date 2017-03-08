@@ -34,10 +34,10 @@ public class TestMansion {
      */
     @org.junit.Test
     public void testSingleMansion() {
-        final Mansion spesa = new MansionImpl(MansionType.SPESA, new TimeImpl(9, 0), new TimeImpl(10, 2),
+        final Mansion spesa = new MansionImpl(MansionType.SHOPPING, new TimeImpl(9, 0), new TimeImpl(10, 2),
                 DayOfWeek.FRIDAY);
         assertTrue(spesa.getDayOfWeek().equals(DayOfWeek.FRIDAY));
-        assertFalse(spesa.getName().equals(MansionType.BOLLETTE));
+        assertFalse(spesa.getName().equals(MansionType.BILLS));
         assertEquals(spesa.getEndTime(), new TimeImpl(10, 2));
         assertNotEquals(spesa.getStartTime(), new TimeImpl(10, 3));
     }
@@ -56,21 +56,21 @@ public class TestMansion {
             assertTrue(marioRossi.getMansions().isEmpty());
             final Set<RoomMate> roomMateSet = new HashSet<>();
             roomMateSet.add(marioRossi);
-            final Mansion bollette = new MansionImpl(MansionType.BOLLETTE, new TimeImpl(10, 0), new TimeImpl(10, 10),
+            final Mansion bollette = new MansionImpl(MansionType.BILLS, new TimeImpl(10, 0), new TimeImpl(10, 10),
                     DayOfWeek.MONDAY);
             final MansionMangerController controller = new MansionManagerControllerImpl(roomMateSet);
             try {
                 controller.addMansion(bollette, marioRossi);
             } catch (Exception e) {
-                Assert.fail("Shouldn't have thrown an exception");
+                Assert.fail(TestRoomMate.NOEXCEPTION);
             }
 
             /* Try to insert mansion incorrect, illegal argument exception */
             try {
                 controller.addMansion(
-                        new MansionImpl(MansionType.SPESA, new TimeImpl(10, 0), new TimeImpl(1, 0), DayOfWeek.FRIDAY),
+                        new MansionImpl(MansionType.SHOPPING, new TimeImpl(10, 0), new TimeImpl(1, 0), DayOfWeek.FRIDAY),
                         marioRossi);
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
@@ -81,20 +81,20 @@ public class TestMansion {
              */
             try {
                 controller.addMansion(
-                        new MansionImpl(MansionType.SPESA, new TimeImpl(10, 0), new TimeImpl(10, 10), DayOfWeek.MONDAY),
+                        new MansionImpl(MansionType.SHOPPING, new TimeImpl(10, 0), new TimeImpl(10, 10), DayOfWeek.MONDAY),
                         marioRossi);
-                Assert.fail("Should have thrown an exception");
+                Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
             }
 
             assertEquals(marioRossi.getMansions().size(), 1);
-            assertFalse(marioRossi.getMansions().contains(new MansionImpl(MansionType.PULIZIA_BAGNO, new TimeImpl(10, 0),
+            assertFalse(marioRossi.getMansions().contains(new MansionImpl(MansionType.BATHROOM_CLEAN, new TimeImpl(10, 0),
                     new TimeImpl(10, 10), DayOfWeek.SATURDAY)));
             controller.deleteMansion(bollette, marioRossi);
             assertNotEquals(marioRossi.getMansions().size(), 1);
         } catch (ParseException e) {
-            Assert.fail("Shouldn't have thrown an exception");
+            Assert.fail(TestRoomMate.NOEXCEPTION);
         }
 
     }
