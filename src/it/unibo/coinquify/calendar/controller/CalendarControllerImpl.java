@@ -6,13 +6,13 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 
 import it.unibo.coinquify.calendar.model.Calendar;
 import it.unibo.coinquify.calendar.model.CalendarImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.file.EventFile;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
 
@@ -40,7 +40,7 @@ public class CalendarControllerImpl implements CalendarController {
     }
 
     private void controlFields(final Event eventToAdd) throws IllegalArgumentException {
-        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getCurrentLocale());
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();
         final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),

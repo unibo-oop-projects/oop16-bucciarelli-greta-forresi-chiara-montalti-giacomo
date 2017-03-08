@@ -2,7 +2,6 @@ package it.unibo.coinquify.utils;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
-import java.util.Locale;
 
 import javax.swing.JFormattedTextField;
 import javax.swing.JTextField;
@@ -20,7 +19,7 @@ public final class PhoneUtils {
      */
     public static JTextField getPhoneNumberJTextField() {
         final JTextField phoneNumberF;
-        final NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.getDefault());
+        final NumberFormat numberFormat = NumberFormat.getNumberInstance(Messages.getCurrentLocale());
         final DecimalFormat decimalFormat = (DecimalFormat) numberFormat;
         decimalFormat.setGroupingUsed(false);
         phoneNumberF = new JFormattedTextField(decimalFormat);

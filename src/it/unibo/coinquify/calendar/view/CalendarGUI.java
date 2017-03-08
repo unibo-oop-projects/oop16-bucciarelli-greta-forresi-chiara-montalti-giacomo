@@ -24,7 +24,7 @@ import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.Constants;
-import it.unibo.coinquify.utils.LanguageConstants;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
 import lu.tudor.santec.jtimechooser.JTimeChooser;
@@ -63,7 +63,7 @@ public class CalendarGUI implements PaneGUI {
     private void mainDisplay() {
         this.panel.setLayout(new GridLayout(3, 2, 0, 0));
 
-        final JButton addEvent = new JButton(LanguageConstants.ADD_EVENT);
+        final JButton addEvent = new JButton(Messages.getString("ADD_EVENT"));
         addEvent.addActionListener(e -> {
             try {
                 this.displayAddEventFrame(Optional.empty());
@@ -73,30 +73,32 @@ public class CalendarGUI implements PaneGUI {
         });
         this.panel.add(addEvent);
 
-        final JButton viewAllEvent = new JButton(LanguageConstants.VIEW_ALL_EVENTS);
+        final JButton viewAllEvent = new JButton(Messages.getString("VIEW_ALL_EVENTS"));
         viewAllEvent.addActionListener(e -> this.displayEvents(this.controller.getEvents(Optional.empty())));
         this.panel.add(viewAllEvent);
 
         final JXDatePicker picker = new JXDatePicker();
-        picker.getEditor().setText(LanguageConstants.NEW_LINE);
+        picker.setLocale(Messages.getCurrentLocale());
+        picker.getEditor().setText(Messages.getString("NEW_LINE"));
         picker.setDate(Calendar.getInstance().getTime());
         this.panel.add(picker);
 
-        final JButton viewTodayEvent = new JButton(LanguageConstants.VIEW_DAY_EVENTS);
+        final JButton viewTodayEvent = new JButton(Messages.getString("VIEW_DAY_EVENTS"));
         viewTodayEvent
                 .addActionListener(e -> this.displayEvents(this.controller.getEvents(Optional.of(picker.getDate()))));
         this.panel.add(viewTodayEvent);
 
-        final JButton deleteOldEvents = new JButton(LanguageConstants.DELETE_OLD_EVENTS);
+        final JButton deleteOldEvents = new JButton(Messages.getString("DELETE_OLD_EVENTS"));
         deleteOldEvents.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null, LanguageConstants.SURE_TO_DELETE_OLD_EVENTS, LanguageConstants.WARNING,
+            if (JOptionPane.showConfirmDialog(null, Messages.getString("SURE_TO_DELETE_OLD_EVENTS"),
+                    Messages.getString("WARNING"),
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 this.controller.deleteOldEvents();
             }
         });
         this.panel.add(deleteOldEvents);
 
-        final JButton viewCurrentEvents = new JButton(LanguageConstants.VIEW_CURRENT_EVENTS);
+        final JButton viewCurrentEvents = new JButton(Messages.getString("VIEW_CURRENT_EVENTS"));
         viewCurrentEvents.addActionListener(e -> this.displayEvents(this.controller.getCurrentEvents()));
         this.panel.add(viewCurrentEvents);
 
@@ -110,35 +112,37 @@ public class CalendarGUI implements PaneGUI {
         addEvent.add(panelEvent);
 
         final JXDatePicker pickerStartDate = new JXDatePicker();
-        pickerStartDate.getEditor().setText(LanguageConstants.NEW_LINE);
+        pickerStartDate.setLocale(Messages.getCurrentLocale());
+        pickerStartDate.getEditor().setText(Messages.getString("NEW_LINE"));
         pickerStartDate.setDate(Calendar.getInstance().getTime());
         if (event.isPresent()) {
             pickerStartDate.setDate(event.get().getStartDate());
         }
-        panelEvent.add(new JLabel(LanguageConstants.START_DATE));
+        panelEvent.add(new JLabel(Messages.getString("START_DATE")));
         panelEvent.add(pickerStartDate);
 
         final JXDatePicker pickerEndDate = new JXDatePicker();
-        pickerEndDate.getEditor().setText(LanguageConstants.NEW_LINE);
+        pickerEndDate.setLocale(Messages.getCurrentLocale());
+        pickerEndDate.getEditor().setText(Messages.getString("NEW_LINE"));
         pickerEndDate.setDate(Calendar.getInstance().getTime());
         if (event.isPresent()) {
             pickerEndDate.setDate(event.get().getEndDate());
         }
-        panelEvent.add(new JLabel(LanguageConstants.END_DATE));
+        panelEvent.add(new JLabel(Messages.getString("END_DATE")));
         panelEvent.add(pickerEndDate);
 
         final JTextField titleF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             titleF.setText(event.get().getTitle());
         }
-        panelEvent.add(new JLabel(LanguageConstants.TITLE));
+        panelEvent.add(new JLabel(Messages.getString("TITLE")));
         panelEvent.add(titleF);
 
         final JTextField descritpionF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             descritpionF.setText(event.get().getDescription());
         }
-        panelEvent.add(new JLabel(LanguageConstants.DESCRIPTION));
+        panelEvent.add(new JLabel(Messages.getString("DESCRIPTION")));
         panelEvent.add(descritpionF);
 
         final JTimeChooser startTimeC = new JTimeChooser();
@@ -151,7 +155,7 @@ public class CalendarGUI implements PaneGUI {
             calendar.set(Calendar.SECOND, 0);
             startTimeC.setTime(calendar.getTime());
         }
-        panelEvent.add(new JLabel(LanguageConstants.START_TIME));
+        panelEvent.add(new JLabel(Messages.getString("START_TIME")));
         panelEvent.add(startTimeC);
 
         final JTimeChooser endTimeC = new JTimeChooser();
@@ -164,16 +168,16 @@ public class CalendarGUI implements PaneGUI {
             calendar.set(Calendar.SECOND, 0);
             endTimeC.setTime(calendar.getTime());
         }
-        panelEvent.add(new JLabel(LanguageConstants.END_TIME));
+        panelEvent.add(new JLabel(Messages.getString("END_TIME")));
         panelEvent.add(endTimeC);
 
         final JTextField locationF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             locationF.setText(event.get().getLocation());
         }
-        panelEvent.add(new JLabel(LanguageConstants.LOCATION));
+        panelEvent.add(new JLabel(Messages.getString("LOCATION")));
         panelEvent.add(locationF);
-        final JButton addBtn = new JButton(LanguageConstants.SAVE);
+        final JButton addBtn = new JButton(Messages.getString("SAVE"));
         panelEvent.add(addBtn);
         addBtn.addActionListener(e -> {
             try {
@@ -190,7 +194,7 @@ public class CalendarGUI implements PaneGUI {
                             descritpionF.getText(), locationF.getText()));
                 }
             } catch (final IllegalArgumentException e1) {
-                JOptionPane.showMessageDialog(this.panel, LanguageConstants.ERROR_IN_EVENT_ARGS);
+                JOptionPane.showMessageDialog(this.panel, Messages.getString("ERROR_IN_EVENT_ARGS"));
             }
             addEvent.dispose();
         });
@@ -201,15 +205,18 @@ public class CalendarGUI implements PaneGUI {
 
     private void displayEvents(final List<Event> events) {
         if (events.isEmpty()) {
-            JOptionPane.showMessageDialog(this.panel, LanguageConstants.ERROR_NO_EVENTS);
+            JOptionPane.showMessageDialog(this.panel, Messages.getString("ERROR_NO_EVENTS"));
             return;
         }
         final JFrame eventFrame = new JFrame();
         final JPanel eventPanel = new JPanel(new BorderLayout());
         eventFrame.add(eventPanel);
-        eventFrame.setTitle(LanguageConstants.EVENT);
-        final String[] col = { LanguageConstants.START_DATE, LanguageConstants.START_TIME, LanguageConstants.END_DATE, LanguageConstants.END_DATE, LanguageConstants.TITLE, LanguageConstants.LOCATION,
-               LanguageConstants.DESCRIPTION, LanguageConstants.UPDATE, LanguageConstants.DELETE };
+        eventFrame.setTitle(Messages.getString("EVENT"));
+        final String[] col = { Messages.getString("START_DATE"), Messages.getString("START_TIME"),
+                Messages.getString("END_DATE"), Messages.getString("END_DATE"),
+                Messages.getString("TITLE"), Messages.getString("LOCATION"),
+                Messages.getString("DESCRIPTION"), Messages.getString("UPDATE"),
+                Messages.getString("DELETE") };
 
         // The 0 argument is number rows.
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0) {
@@ -232,7 +239,7 @@ public class CalendarGUI implements PaneGUI {
                     event.getStartTime().toString(),
                     DateFormat.getDateInstance(DateFormat.SHORT).format(event.getEndDate()),
                     event.getEndTime().toString(), event.getTitle(), event.getLocation(), event.getDescription(),
-                    LanguageConstants.UPDATE, LanguageConstants.DELETE };
+                    Messages.getString("UPDATE"), Messages.getString("DELETE") };
 
             final Action modify = new AbstractAction() {
                 /**
@@ -263,7 +270,9 @@ public class CalendarGUI implements PaneGUI {
                 private static final long serialVersionUID = 1L;
 
                 public void actionPerformed(final ActionEvent e) {
-                    if (JOptionPane.showConfirmDialog(null, LanguageConstants.SURE_TO_DELETE_EVENT, LanguageConstants.WARNING,
+                    if (JOptionPane.showConfirmDialog(null,
+                            Messages.getString("SURE_TO_DELETE_EVENT"),
+                            Messages.getString("WARNING"),
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         JTable table = (JTable) e.getSource();
                         int modelRow = Integer.valueOf(e.getActionCommand());
@@ -302,6 +311,6 @@ public class CalendarGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return LanguageConstants.CALENDAR;
+        return Messages.getString("CALENDAR");
     }
 }

@@ -5,8 +5,8 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.GregorianCalendar;
-import java.util.Locale;
 
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
 
@@ -135,7 +135,7 @@ public class EventImpl implements Event, Serializable {
 
     @Override
     public boolean isActive() {
-        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Locale.ITALIAN);
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getCurrentLocale());
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();
         final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),

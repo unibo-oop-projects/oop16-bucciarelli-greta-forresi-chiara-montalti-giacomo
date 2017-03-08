@@ -4,28 +4,29 @@ package it.unibo.coinquify.mansionsmng.model;
  * MansionType of home.
  */
 public enum MansionType {
+    //TODO SET TEXT LOCALE
     /**
      * bathroom(s) clean.
      */
-    PULIZIA_BAGNO,
+    BATHROOM_CLEAN,
     /**
      * kitchen clean.
      */
-    PULIZIA_CUCINA,
+    KITCHEN_CLEAN,
     /**
      * living room clean.
      */
-    PULIZIA_SOGGIORNO,
+    LIVING_ROOM_CLEAN,
     /**
      * shopping.
      */
-    SPESA,
+    SHOPPING,
     /**
      * bills.
      */
-    BOLLETTE,
+    BILLS,
     /**
      * others.
      */
-    ALTRO;
+    OTHERS;
 }
