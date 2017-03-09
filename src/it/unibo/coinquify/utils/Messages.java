@@ -10,8 +10,12 @@ import java.util.ResourceBundle;
 public final class Messages {
     private static final String BUNDLE_NAME = "it.unibo.coinquify.utils.MessagesBundle"; //$NON-NLS-1$
 
-    private static Locale currentLocale;
-    private static ResourceBundle resourceBoundle;
+    private Locale currentLocale;
+    private ResourceBundle resourceBoundle;
+
+    private static class MessagesLazy {
+        private static final Messages SINGLETON = new Messages();
+    }
 
     private Messages() {
     }
@@ -22,7 +26,7 @@ public final class Messages {
      *            of resource
      * @return string in this key
      */
-    public static String getString(final String key) {
+    public String getString(final String key) {
         try {
             return resourceBoundle.getString(key);
         } catch (MissingResourceException e) {
@@ -35,16 +39,24 @@ public final class Messages {
      * @param l
      *            to set.
      */
-    public static void setCurrentLocale(final Locale l) {
-        currentLocale = l;
-        resourceBoundle = ResourceBundle.getBundle(BUNDLE_NAME, l);
+    public void setCurrentLocale(final Locale l) {
+        this.currentLocale = l;
+        this.resourceBoundle = ResourceBundle.getBundle(BUNDLE_NAME, l);
     }
 
     /**
      * 
      * @return current locale
      */
-    public static Locale getCurrentLocale() {
+    public Locale getCurrentLocale() {
         return currentLocale;
+    }
+
+    /**
+     * 
+     * @return Singleton of messages
+     */
+    public static Messages getMessages() {
+        return MessagesLazy.SINGLETON;
     }
 }

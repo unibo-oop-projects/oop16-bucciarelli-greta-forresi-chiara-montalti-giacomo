@@ -80,7 +80,7 @@ public class CalendarImpl implements Calendar {
     public List<Event> getCurrentEvents() {
         final List<Event> eventInProgress = new ArrayList<>();
 
-        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getCurrentLocale());
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getMessages().getCurrentLocale());
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();
         final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),

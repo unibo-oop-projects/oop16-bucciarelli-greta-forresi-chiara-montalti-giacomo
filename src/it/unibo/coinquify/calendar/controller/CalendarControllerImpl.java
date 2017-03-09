@@ -40,7 +40,7 @@ public class CalendarControllerImpl implements CalendarController {
     }
 
     private void controlFields(final Event eventToAdd) throws IllegalArgumentException {
-        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getCurrentLocale());
+        final DateFormat dateFormat = new SimpleDateFormat("yyyy/MM/dd", Messages.getMessages().getCurrentLocale());
         final Date d = new Date();
         final java.util.Calendar calendar = GregorianCalendar.getInstance();
         final Time actualTime = new TimeImpl(calendar.get(java.util.Calendar.HOUR_OF_DAY),

@@ -19,7 +19,7 @@ public final class PhoneUtils {
      */
     public static JTextField getPhoneNumberJTextField() {
         final JTextField phoneNumberF;
-        final NumberFormat numberFormat = NumberFormat.getNumberInstance(Messages.getCurrentLocale());
+        final NumberFormat numberFormat = NumberFormat.getNumberInstance(Messages.getMessages().getCurrentLocale());
         final DecimalFormat decimalFormat = (DecimalFormat) numberFormat;
         decimalFormat.setGroupingUsed(false);
         phoneNumberF = new JFormattedTextField(decimalFormat);

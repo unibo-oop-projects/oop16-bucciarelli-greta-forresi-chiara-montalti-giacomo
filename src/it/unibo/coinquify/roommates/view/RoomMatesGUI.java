@@ -64,9 +64,9 @@ public class RoomMatesGUI implements PaneGUI {
      */
     public RoomMatesGUI(final Home home, final List<Contact> contacts) {
 
-        final String[] col = { Messages.getString("NAME"), Messages.getString("SURNAME"),
-                Messages.getString("FISCAL_CODE"), Messages.getString("ROOM"), Messages.getString("BIRTHDAY"),
-                Messages.getString("PHONE_NUMBER"), Messages.getString("UPDATE"), Messages.getString("DELETE") };
+        final String[] col = { Messages.getMessages().getString("NAME"), Messages.getMessages().getString("SURNAME"),
+                Messages.getMessages().getString("FISCAL_CODE"), Messages.getMessages().getString("ROOM"), Messages.getMessages().getString("BIRTHDAY"),
+                Messages.getMessages().getString("PHONE_NUMBER"), Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE") };
         // The 0 argument is number rows.
         this.tableModel = new DefaultTableModel(col, 0) {
             /**
@@ -92,13 +92,13 @@ public class RoomMatesGUI implements PaneGUI {
      */
     private void build() {
         this.displayTable();
-        final JButton addBtn = new JButton(Messages.getString("ADD_ROOM_MATE"));
+        final JButton addBtn = new JButton(Messages.getMessages().getString("ADD_ROOM_MATE"));
         this.panel.add(addBtn, BorderLayout.SOUTH);
         addBtn.addActionListener(e -> {
             try {
                 this.addRoomMateFrame(Optional.empty());
             } catch (OperationNotSupportedException e1) {
-                JOptionPane.showMessageDialog(this.panel, Messages.getString("WARNING_MAX_ROOM_MATES"));
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("WARNING_MAX_ROOM_MATES"));
             }
         });
     }
@@ -117,14 +117,14 @@ public class RoomMatesGUI implements PaneGUI {
         if (roomMate.isPresent()) {
             nameF.setText(roomMate.get().getName());
         }
-        addRoomMatePanel.add(new JLabel(Messages.getString("NAME")));
+        addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("NAME")));
         addRoomMatePanel.add(nameF);
 
         final JTextField surnameF = new JTextField(5);
         if (roomMate.isPresent()) {
             surnameF.setText(roomMate.get().getSurname());
         }
-        addRoomMatePanel.add(new JLabel(Messages.getString("SURNAME")));
+        addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("SURNAME")));
         addRoomMatePanel.add(surnameF);
 
         final JTextField fiscalCodeF = new JTextField(Constants.FISCALCODE_LENGTH);
@@ -133,14 +133,14 @@ public class RoomMatesGUI implements PaneGUI {
         if (roomMate.isPresent()) {
             fiscalCodeF.setText(roomMate.get().getFiscalCode());
         }
-        addRoomMatePanel.add(new JLabel(Messages.getString("FISCAL_CODE")));
+        addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("FISCAL_CODE")));
         addRoomMatePanel.add(fiscalCodeF);
 
         final JComboBox<Room> roomCb = new JComboBox<>(Room.values());
         if (roomMate.isPresent()) {
             roomCb.setSelectedItem(roomMate.get().getRoom());
         }
-        addRoomMatePanel.add(new JLabel(Messages.getString("ROOM")));
+        addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("ROOM")));
         addRoomMatePanel.add(roomCb);
 
         final JTextField phoneNumberF = PhoneUtils.getPhoneNumberJTextField();
@@ -148,20 +148,20 @@ public class RoomMatesGUI implements PaneGUI {
         if (roomMate.isPresent()) {
             phoneNumberF.setText(roomMate.get().getPhoneNumber());
         }
-        addRoomMatePanel.add(new JLabel(Messages.getString("PHONE_NUMBER")));
+        addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("PHONE_NUMBER")));
         addRoomMatePanel.add(phoneNumberF);
 
         final JXDatePicker picker = new JXDatePicker();
-        picker.setLocale(Messages.getCurrentLocale());
-        picker.getEditor().setText(Messages.getString("NEW_LINE"));
+        picker.setLocale(Messages.getMessages().getCurrentLocale());
+        picker.getEditor().setText(Messages.getMessages().getString("NEW_LINE"));
         if (!roomMate.isPresent()) {
             picker.setDate(Calendar.getInstance().getTime());
         } else {
             picker.setDate(roomMate.get().getBirthDay());
         }
-        addRoomMatePanel.add(new JLabel(Messages.getString("BIRTHDAY")));
+        addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("BIRTHDAY")));
         addRoomMatePanel.add(picker);
-        final JButton addBtn = new JButton(Messages.getString("SAVE"));
+        final JButton addBtn = new JButton(Messages.getMessages().getString("SAVE"));
         addRoomMatePanel.add(addBtn);
 
         addBtn.addActionListener(e -> {
@@ -171,10 +171,10 @@ public class RoomMatesGUI implements PaneGUI {
                             new RoomMateImpl(nameF.getText(), surnameF.getText(), fiscalCodeF.getText().toUpperCase(),
                                     (Room) roomCb.getSelectedItem(), phoneNumberF.getText(), picker.getDate()));
                 } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(this.panel, Messages.getString("ERROR_IN_ROOM_MATE_ARGS"));
+                    JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_IN_ROOM_MATE_ARGS"));
                     return;
                 } catch (PhoneNumberPresentException e1) {
-                    JOptionPane.showMessageDialog(this.panel, Messages.getString("NUMBER_ALREADY_PRESENT"));
+                    JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("NUMBER_ALREADY_PRESENT"));
                 }
                 this.refresh();
             } else {
@@ -184,10 +184,10 @@ public class RoomMatesGUI implements PaneGUI {
                 try {
                     this.controller.add(newRoomMate);
                 } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(this.panel, Messages.getString("ERROR_IN_ROOM_MATE_ARGS"));
+                    JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_IN_ROOM_MATE_ARGS"));
                     return;
                 } catch (PhoneNumberPresentException e1) {
-                    JOptionPane.showMessageDialog(this.panel, Messages.getString("NUMBER_ALREADY_PRESENT"));
+                    JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("NUMBER_ALREADY_PRESENT"));
                 }
                 this.roomMates.add(this.roomMates.size(), newRoomMate);
                 this.addRoomMateRow(newRoomMate);
@@ -232,7 +232,7 @@ public class RoomMatesGUI implements PaneGUI {
     private void addRoomMateRow(final RoomMate rm) {
         final Object[] objs = { rm.getName(), rm.getSurname(), rm.getFiscalCode(), rm.getRoom(),
                 DateFormat.getDateInstance(DateFormat.SHORT).format(rm.getBirthDay()), rm.getPhoneNumber(),
-                Messages.getString("UPDATE"), Messages.getString("DELETE") };
+                Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE") };
 
         final Action modify = new AbstractAction() {
             /**
@@ -244,7 +244,7 @@ public class RoomMatesGUI implements PaneGUI {
                 try {
                     addRoomMateFrame(Optional.of(roomMates.get(Integer.valueOf(e.getActionCommand()))));
                 } catch (OperationNotSupportedException e1) {
-                    JOptionPane.showMessageDialog(panel, Messages.getString("WARNING_MAX_ROOM_MATES"));
+                    JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("WARNING_MAX_ROOM_MATES"));
                     return;
                 }
             }
@@ -261,8 +261,8 @@ public class RoomMatesGUI implements PaneGUI {
             private static final long serialVersionUID = 1L;
 
             public void actionPerformed(final ActionEvent e) {
-                if (JOptionPane.showConfirmDialog(null, Messages.getString("SURE_TO_DELETE_ROOM_MATE"),
-                        Messages.getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE_ROOM_MATE"),
+                        Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                     int modelRow = Integer.valueOf(e.getActionCommand());
                     try {
                         controller.remove(roomMates.get(modelRow));
@@ -270,9 +270,9 @@ public class RoomMatesGUI implements PaneGUI {
                         roomMates.remove(modelRow);
                         ((DefaultTableModel) table.getModel()).removeRow(modelRow);
                     } catch (OperationNotSupportedException e1) {
-                        JOptionPane.showMessageDialog(panel, Messages.getString("NOT_SUPPORTED_OPERATION"));
+                        JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("NOT_SUPPORTED_OPERATION"));
                     } catch (IllegalArgumentException e2) {
-                        JOptionPane.showMessageDialog(panel, Messages.getString("CANT_DELETE_ALL"));
+                        JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("CANT_DELETE_ALL"));
                         return;
                     }
                 }
@@ -291,7 +291,7 @@ public class RoomMatesGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return Messages.getString("ROOM_MATES");
+        return Messages.getMessages().getString("ROOM_MATES");
     }
 
 }

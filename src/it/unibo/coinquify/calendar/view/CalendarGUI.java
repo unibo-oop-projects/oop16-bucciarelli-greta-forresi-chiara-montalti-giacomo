@@ -63,7 +63,7 @@ public class CalendarGUI implements PaneGUI {
     private void mainDisplay() {
         this.panel.setLayout(new GridLayout(3, 2, 0, 0));
 
-        final JButton addEvent = new JButton(Messages.getString("ADD_EVENT"));
+        final JButton addEvent = new JButton(Messages.getMessages().getString("ADD_EVENT"));
         addEvent.addActionListener(e -> {
             try {
                 this.displayAddEventFrame(Optional.empty());
@@ -73,32 +73,32 @@ public class CalendarGUI implements PaneGUI {
         });
         this.panel.add(addEvent);
 
-        final JButton viewAllEvent = new JButton(Messages.getString("VIEW_ALL_EVENTS"));
+        final JButton viewAllEvent = new JButton(Messages.getMessages().getString("VIEW_ALL_EVENTS"));
         viewAllEvent.addActionListener(e -> this.displayEvents(this.controller.getEvents(Optional.empty())));
         this.panel.add(viewAllEvent);
 
         final JXDatePicker picker = new JXDatePicker();
-        picker.setLocale(Messages.getCurrentLocale());
-        picker.getEditor().setText(Messages.getString("NEW_LINE"));
+        picker.setLocale(Messages.getMessages().getCurrentLocale());
+        picker.getEditor().setText(Messages.getMessages().getString("NEW_LINE"));
         picker.setDate(Calendar.getInstance().getTime());
         this.panel.add(picker);
 
-        final JButton viewTodayEvent = new JButton(Messages.getString("VIEW_DAY_EVENTS"));
+        final JButton viewTodayEvent = new JButton(Messages.getMessages().getString("VIEW_DAY_EVENTS"));
         viewTodayEvent
                 .addActionListener(e -> this.displayEvents(this.controller.getEvents(Optional.of(picker.getDate()))));
         this.panel.add(viewTodayEvent);
 
-        final JButton deleteOldEvents = new JButton(Messages.getString("DELETE_OLD_EVENTS"));
+        final JButton deleteOldEvents = new JButton(Messages.getMessages().getString("DELETE_OLD_EVENTS"));
         deleteOldEvents.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null, Messages.getString("SURE_TO_DELETE_OLD_EVENTS"),
-                    Messages.getString("WARNING"),
+            if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE_OLD_EVENTS"),
+                    Messages.getMessages().getString("WARNING"),
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 this.controller.deleteOldEvents();
             }
         });
         this.panel.add(deleteOldEvents);
 
-        final JButton viewCurrentEvents = new JButton(Messages.getString("VIEW_CURRENT_EVENTS"));
+        final JButton viewCurrentEvents = new JButton(Messages.getMessages().getString("VIEW_CURRENT_EVENTS"));
         viewCurrentEvents.addActionListener(e -> this.displayEvents(this.controller.getCurrentEvents()));
         this.panel.add(viewCurrentEvents);
 
@@ -112,37 +112,37 @@ public class CalendarGUI implements PaneGUI {
         addEvent.add(panelEvent);
 
         final JXDatePicker pickerStartDate = new JXDatePicker();
-        pickerStartDate.setLocale(Messages.getCurrentLocale());
-        pickerStartDate.getEditor().setText(Messages.getString("NEW_LINE"));
+        pickerStartDate.setLocale(Messages.getMessages().getCurrentLocale());
+        pickerStartDate.getEditor().setText(Messages.getMessages().getString("NEW_LINE"));
         pickerStartDate.setDate(Calendar.getInstance().getTime());
         if (event.isPresent()) {
             pickerStartDate.setDate(event.get().getStartDate());
         }
-        panelEvent.add(new JLabel(Messages.getString("START_DATE")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("START_DATE")));
         panelEvent.add(pickerStartDate);
 
         final JXDatePicker pickerEndDate = new JXDatePicker();
-        pickerEndDate.setLocale(Messages.getCurrentLocale());
-        pickerEndDate.getEditor().setText(Messages.getString("NEW_LINE"));
+        pickerEndDate.setLocale(Messages.getMessages().getCurrentLocale());
+        pickerEndDate.getEditor().setText(Messages.getMessages().getString("NEW_LINE"));
         pickerEndDate.setDate(Calendar.getInstance().getTime());
         if (event.isPresent()) {
             pickerEndDate.setDate(event.get().getEndDate());
         }
-        panelEvent.add(new JLabel(Messages.getString("END_DATE")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("END_DATE")));
         panelEvent.add(pickerEndDate);
 
         final JTextField titleF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             titleF.setText(event.get().getTitle());
         }
-        panelEvent.add(new JLabel(Messages.getString("TITLE")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("TITLE")));
         panelEvent.add(titleF);
 
         final JTextField descritpionF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             descritpionF.setText(event.get().getDescription());
         }
-        panelEvent.add(new JLabel(Messages.getString("DESCRIPTION")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("DESCRIPTION")));
         panelEvent.add(descritpionF);
 
         final JTimeChooser startTimeC = new JTimeChooser();
@@ -155,7 +155,7 @@ public class CalendarGUI implements PaneGUI {
             calendar.set(Calendar.SECOND, 0);
             startTimeC.setTime(calendar.getTime());
         }
-        panelEvent.add(new JLabel(Messages.getString("START_TIME")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("START_TIME")));
         panelEvent.add(startTimeC);
 
         final JTimeChooser endTimeC = new JTimeChooser();
@@ -168,16 +168,16 @@ public class CalendarGUI implements PaneGUI {
             calendar.set(Calendar.SECOND, 0);
             endTimeC.setTime(calendar.getTime());
         }
-        panelEvent.add(new JLabel(Messages.getString("END_TIME")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("END_TIME")));
         panelEvent.add(endTimeC);
 
         final JTextField locationF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             locationF.setText(event.get().getLocation());
         }
-        panelEvent.add(new JLabel(Messages.getString("LOCATION")));
+        panelEvent.add(new JLabel(Messages.getMessages().getString("LOCATION")));
         panelEvent.add(locationF);
-        final JButton addBtn = new JButton(Messages.getString("SAVE"));
+        final JButton addBtn = new JButton(Messages.getMessages().getString("SAVE"));
         panelEvent.add(addBtn);
         addBtn.addActionListener(e -> {
             try {
@@ -194,7 +194,7 @@ public class CalendarGUI implements PaneGUI {
                             descritpionF.getText(), locationF.getText()));
                 }
             } catch (final IllegalArgumentException e1) {
-                JOptionPane.showMessageDialog(this.panel, Messages.getString("ERROR_IN_EVENT_ARGS"));
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_IN_EVENT_ARGS"));
             }
             addEvent.dispose();
         });
@@ -205,18 +205,18 @@ public class CalendarGUI implements PaneGUI {
 
     private void displayEvents(final List<Event> events) {
         if (events.isEmpty()) {
-            JOptionPane.showMessageDialog(this.panel, Messages.getString("ERROR_NO_EVENTS"));
+            JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_NO_EVENTS"));
             return;
         }
         final JFrame eventFrame = new JFrame();
         final JPanel eventPanel = new JPanel(new BorderLayout());
         eventFrame.add(eventPanel);
-        eventFrame.setTitle(Messages.getString("EVENT"));
-        final String[] col = { Messages.getString("START_DATE"), Messages.getString("START_TIME"),
-                Messages.getString("END_DATE"), Messages.getString("END_DATE"),
-                Messages.getString("TITLE"), Messages.getString("LOCATION"),
-                Messages.getString("DESCRIPTION"), Messages.getString("UPDATE"),
-                Messages.getString("DELETE") };
+        eventFrame.setTitle(Messages.getMessages().getString("EVENT"));
+        final String[] col = { Messages.getMessages().getString("START_DATE"), Messages.getMessages().getString("START_TIME"),
+                Messages.getMessages().getString("END_DATE"), Messages.getMessages().getString("END_DATE"),
+                Messages.getMessages().getString("TITLE"), Messages.getMessages().getString("LOCATION"),
+                Messages.getMessages().getString("DESCRIPTION"), Messages.getMessages().getString("UPDATE"),
+                Messages.getMessages().getString("DELETE") };
 
         // The 0 argument is number rows.
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0) {
@@ -239,7 +239,7 @@ public class CalendarGUI implements PaneGUI {
                     event.getStartTime().toString(),
                     DateFormat.getDateInstance(DateFormat.SHORT).format(event.getEndDate()),
                     event.getEndTime().toString(), event.getTitle(), event.getLocation(), event.getDescription(),
-                    Messages.getString("UPDATE"), Messages.getString("DELETE") };
+                    Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE") };
 
             final Action modify = new AbstractAction() {
                 /**
@@ -271,8 +271,8 @@ public class CalendarGUI implements PaneGUI {
 
                 public void actionPerformed(final ActionEvent e) {
                     if (JOptionPane.showConfirmDialog(null,
-                            Messages.getString("SURE_TO_DELETE_EVENT"),
-                            Messages.getString("WARNING"),
+                            Messages.getMessages().getString("SURE_TO_DELETE_EVENT"),
+                            Messages.getMessages().getString("WARNING"),
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         JTable table = (JTable) e.getSource();
                         int modelRow = Integer.valueOf(e.getActionCommand());
@@ -311,6 +311,6 @@ public class CalendarGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return Messages.getString("CALENDAR");
+        return Messages.getMessages().getString("CALENDAR");
     }
 }

@@ -37,7 +37,7 @@ import javax.swing.JOptionPane;
  * GUI of mansion manager.
  */
 public class MansionManagerGUI implements PaneGUI {
-    private static final String EQUAL = Messages.getString("EQUAL_SEPARATOR");
+    private static final String EQUAL = Messages.getMessages().getString("EQUAL_SEPARATOR");
     private static final int FIELDS = 6;
     private final JPanel centralPanel;
     private final JPanel mainPanel;
@@ -70,7 +70,7 @@ public class MansionManagerGUI implements PaneGUI {
     private void build() {
         centralPanel.setLayout(new GridLayout(0, DayOfWeek.values().length, 0, 0));
         mainPanel.add(this.centralPanel, BorderLayout.CENTER);
-        final JButton addMansion = new JButton(Messages.getString("ADD_MANSION"));
+        final JButton addMansion = new JButton(Messages.getMessages().getString("ADD_MANSION"));
         addMansion.setSize(addMansion.getPreferredSize());
         addMansion.addActionListener(e -> this.addMansion());
         this.mainPanel.add(addMansion, BorderLayout.SOUTH);
@@ -83,34 +83,34 @@ public class MansionManagerGUI implements PaneGUI {
         addMansionFrame.add(addMansionPanel);
         addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
-        addMansionPanel.add(new JLabel(Messages.getString("DAY")));
+        addMansionPanel.add(new JLabel(Messages.getMessages().getString("DAY")));
         final JComboBox<Object> dayCb = new JComboBox<>();
         for (int i = 0; i < DayOfWeek.values().length; i++) {
             // locale translation for each value
-            dayCb.addItem(DayOfWeek.values()[i].getDisplayName(TextStyle.FULL, Messages.getCurrentLocale()).toUpperCase());
+            dayCb.addItem(DayOfWeek.values()[i].getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase());
         }
-        dayCb.setLocale(Messages.getCurrentLocale());
+        dayCb.setLocale(Messages.getMessages().getCurrentLocale());
         addMansionPanel.add(dayCb);
 
-        addMansionPanel.add(new JLabel(Messages.getString("START_TIME")));
+        addMansionPanel.add(new JLabel(Messages.getMessages().getString("START_TIME")));
         final JTimeChooser startTimeC = new JTimeChooser();
         startTimeC.setShowSeconds(false);
         addMansionPanel.add(startTimeC);
 
-        addMansionPanel.add(new JLabel(Messages.getString("END_TIME")));
+        addMansionPanel.add(new JLabel(Messages.getMessages().getString("END_TIME")));
         final JTimeChooser endTimeC = new JTimeChooser();
         endTimeC.setShowSeconds(false);
         addMansionPanel.add(endTimeC);
 
-        addMansionPanel.add(new JLabel(Messages.getString("MANSION")));
+        addMansionPanel.add(new JLabel(Messages.getMessages().getString("MANSION")));
         final JComboBox<Object> activityCb = new JComboBox<>(MansionType.values());
         addMansionPanel.add(activityCb);
 
-        addMansionPanel.add(new JLabel(Messages.getString("ROOM_MATE")));
+        addMansionPanel.add(new JLabel(Messages.getMessages().getString("ROOM_MATE")));
         final JComboBox<Object> roomMateCb = new JComboBox<>(roomMates.toArray());
         addMansionPanel.add(roomMateCb);
 
-        final JButton saveBtn = new JButton(Messages.getString("SAVE"));
+        final JButton saveBtn = new JButton(Messages.getMessages().getString("SAVE"));
         saveBtn.addActionListener(e -> {
             try {
                 this.addMansionBtn((RoomMate) roomMateCb.getSelectedItem(),
@@ -122,9 +122,9 @@ public class MansionManagerGUI implements PaneGUI {
                                 (RoomMate) roomMateCb.getSelectedItem()));
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.mainPanel,
-                        Messages.getString("ERROR_IN_MANSION_ARGS"));
+                        Messages.getMessages().getString("ERROR_IN_MANSION_ARGS"));
             } catch (OperationNotSupportedException e1) {
-                JOptionPane.showMessageDialog(this.mainPanel, Messages.getString("MANSION_OVERLAP"));
+                JOptionPane.showMessageDialog(this.mainPanel, Messages.getMessages().getString("MANSION_OVERLAP"));
             }
             addMansionFrame.dispose();
         });
@@ -138,7 +138,7 @@ public class MansionManagerGUI implements PaneGUI {
     private void displayTable() {
         for (final DayOfWeek d : DayOfWeek.values()) {
             // translate day of week in italian
-            final JLabel label = new JLabel(d.getDisplayName(TextStyle.FULL, Messages.getCurrentLocale()).toUpperCase(),
+            final JLabel label = new JLabel(d.getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase(),
                     SwingConstants.CENTER);
             this.centralPanel.add(label);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -179,25 +179,25 @@ public class MansionManagerGUI implements PaneGUI {
         displayMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
         displayMansionPanel.add(new JLabel(
-                Messages.getString("DAY") + EQUAL
-                        + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Messages.getCurrentLocale()).toUpperCase()));
+                Messages.getMessages().getString("DAY") + EQUAL
+                        + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase()));
 
-        displayMansionPanel.add(new JLabel(Messages.getString("START_TIME")
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("START_TIME")
                 + EQUAL + mansion.getStartTime()));
 
-        displayMansionPanel.add(new JLabel(Messages.getString("END_TIME")
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("END_TIME")
                 + EQUAL + mansion.getEndTime()));
 
-        displayMansionPanel.add(new JLabel(Messages.getString("MANSION")
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("MANSION")
                 + EQUAL + mansion.getName()));
 
-        displayMansionPanel.add(new JLabel(Messages.getString("ROOM_MATE")
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("ROOM_MATE")
                 + EQUAL + rm.toString()));
 
-        final JButton deleteBtn = new JButton(Messages.getString("DELETE"));
+        final JButton deleteBtn = new JButton(Messages.getMessages().getString("DELETE"));
         deleteBtn.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null, Messages.getString("SURE_TO_DELETE_MANSION"),
-                    Messages.getString("WARNING"),
+            if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE_MANSION"),
+                    Messages.getMessages().getString("WARNING"),
                     JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 controller.deleteMansion(mansion, rm);
                 this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
@@ -253,7 +253,7 @@ public class MansionManagerGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return Messages.getString("MANSION_MANAGER");
+        return Messages.getMessages().getString("MANSION_MANAGER");
     }
 
 }

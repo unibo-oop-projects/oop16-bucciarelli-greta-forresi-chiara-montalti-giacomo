@@ -82,14 +82,14 @@ public class HomeGUI extends JFrame {
                     RoomMatesFile.writeRoomMates(home.getRoomMates());
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(calendar.getPanel(),
-                            Messages.getString("ERROR_IN_ROOM_MATES_SAVING"));
+                            Messages.getMessages().getString("ERROR_IN_ROOM_MATES_SAVING"));
                 }
 
                 try {
                     // save all events
                     calendar.saveAll();
                 } catch (final Exception e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(), Messages.getString("ERROR_IN_CALENDAR_SAVING"));
+                    JOptionPane.showMessageDialog(calendar.getPanel(), Messages.getMessages().getString("ERROR_IN_CALENDAR_SAVING"));
                 }
                 System.exit(0);
             }
@@ -114,10 +114,10 @@ public class HomeGUI extends JFrame {
 
         switch (locale) {
         case "English":
-            Messages.setCurrentLocale(Locale.US);
+            Messages.getMessages().setCurrentLocale(Locale.US);
             break;
         case "Italian":
-            Messages.setCurrentLocale(Locale.ITALY);
+            Messages.getMessages().setCurrentLocale(Locale.ITALY);
             break;
         default:
             System.exit(0);
