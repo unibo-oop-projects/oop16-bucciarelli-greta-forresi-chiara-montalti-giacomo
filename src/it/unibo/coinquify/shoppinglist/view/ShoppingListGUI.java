@@ -85,6 +85,7 @@ public class ShoppingListGUI implements PaneGUI {
      * Main Display
      */
     private void mainDisplay() throws ClassNotFoundException, IOException {
+        
         JButton btRefresh = new JButton("Aggiorna Lista");
         JButton btAdd = new JButton("Aggiungi");
         JButton btStampa = new JButton("Salva Lista");
@@ -160,17 +161,16 @@ public class ShoppingListGUI implements PaneGUI {
                 JCheckBox c = new JCheckBox(textItem.getText(), false);
                 Set<JCheckBox> tmp = new HashSet<>(this.listaSpesa.keySet());
                 for (JCheckBox o : tmp) {
-                    if (o.getText() == c.getText()) {
+                    if (o.getText().equals(c.getText())) {
                         flag = true;
                     }
                 }
 
                 if (Integer.parseInt(textQuantity.getText()) < 0) {
-                    JOptionPane.showMessageDialog(this.panel,
-                            "Errore: l'elemento è già presente nella lista, Riprova.");
+                    JOptionPane.showMessageDialog(this.panel, "Errore: Quantità minore di zero, Riprova.");
                     frame.dispose();
                 } else if (flag) {
-                    JOptionPane.showMessageDialog(this.panel, "Errore: Quantità minore di zero, Riprova.");
+                    JOptionPane.showMessageDialog(this.panel,"Errore: l'elemento è già presente nella lista, Riprova.");
                     frame.dispose();
                 } else {
                     // JCheckBox c = new JCheckBox(textItem.getText(), false);
