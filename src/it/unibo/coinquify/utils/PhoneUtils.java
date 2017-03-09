@@ -6,8 +6,6 @@ import java.text.NumberFormat;
 import javax.swing.JFormattedTextField;
 import javax.swing.JTextField;
 
-import it.unibo.coinquify.utils.Constants;
-
 /**
  * Phone util class.
  */
