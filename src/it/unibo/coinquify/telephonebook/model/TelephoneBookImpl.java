@@ -7,23 +7,15 @@ import java.util.List;
 import it.unibo.coinquify.file.PhoneBookFile;
 
 public class TelephoneBookImpl implements TelephoneBook {
-
     private List<Contact> database;
-    private PhoneBookFile file;
-
-    public TelephoneBookImpl() throws ClassNotFoundException, IOException {
-        this.file = new PhoneBookFile();
-        this.database = this.file.readContacts();
-    }
 
     @Override
     public void addContact(final Contact contact) throws IOException {
         this.database.add(contact);
-        this.file.saveContacts(this.database);
     }
 
     @Override
-    public List<Contact> getContacts(final String strToSearch) {
+    public List<Contact> searchContacts(final String strToSearch) {
         if (strToSearch == null) {
             return this.database; // TODO come unmodifiable list?
         } else {
@@ -42,21 +34,12 @@ public class TelephoneBookImpl implements TelephoneBook {
     }
 
     @Override
-    public List<Contact> findDuplicates() {
-        // TODO Auto-generated method stub
-        return null;
+    public void saveAll() throws IOException {
+        PhoneBookFile.saveContacts(this.database);
     }
 
     @Override
-    public List<Contact> getUtils() {
-        // TODO Auto-generated method stub
-        return null;
+    public void loadAll() throws ClassNotFoundException, IOException {
+        this.database = PhoneBookFile.readContacts();
     }
-
-    @Override
-    public void saveCSV(List<Contact> listToSave) {
-        // TODO Auto-generated method stub
-
-    }
-
 }

@@ -2,7 +2,6 @@ package it.unibo.coinquify.file;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -12,9 +11,12 @@ import java.util.List;
 
 import it.unibo.coinquify.telephonebook.model.Contact;
 
-public class PhoneBookFile { // TODO Renderlo Singleton
+public final class PhoneBookFile {
 
-    public void saveContacts(final List<Contact> listToSave) throws IOException {
+    private PhoneBookFile() {
+    }
+
+    public static void saveContacts(final List<Contact> listToSave) throws IOException {
 
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
             for (Contact contact : listToSave) {
@@ -25,7 +27,7 @@ public class PhoneBookFile { // TODO Renderlo Singleton
         }
     }
 
-    public List<Contact> readContacts() throws ClassNotFoundException, IOException {
+    public static List<Contact> readContacts() throws ClassNotFoundException, IOException {
         List<Contact> list = new ArrayList<>();
         Contact contact;
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.PHONE_BOOK)));) {

@@ -44,6 +44,7 @@ import it.unibo.coinquify.utils.PhoneUtils;
  * Room mates gui implementation.
  */
 public class RoomMatesGUI implements PaneGUI {
+
     private static final int FIELDS = 6;
     private static final int MODIFY_POSITION = FIELDS;
     private static final int DELETE_POSITION = FIELDS + 1;

@@ -9,7 +9,7 @@ import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.MainFile;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
-import it.unibo.coinquify.noticeboard.NoticeBoardGUI;
+import it.unibo.coinquify.noticeboard.view.NoticeBoardGUI;
 import it.unibo.coinquify.roommates.view.RoomMatesGUI;
 import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
@@ -67,8 +67,6 @@ public class HomeGUI extends JFrame {
         this.panels.addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null)),
                 calendar, new MansionManagerGUI(this.home.getRoomMates(), this), telephoneBook, new ShoppingListGUI(),
                 new BalanceGUI(this.home.getRoomMates()), noticeboard));
-
-        // TODO balance e bacheca
 
         // now add every panels a tab to home gui
         // TODO tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
