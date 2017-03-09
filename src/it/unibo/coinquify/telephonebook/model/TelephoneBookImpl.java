@@ -19,13 +19,14 @@ public class TelephoneBookImpl implements TelephoneBook {
         if (strToSearch == null) {
             return this.database; // TODO come unmodifiable list?
         } else {
-            //TODO Ricerca, nel caso PhoneNumberPresentException
+            final String str = strToSearch.toLowerCase();
+            // TODO Ricerca, nel caso PhoneNumberPresentException
             List<Contact> temp = new ArrayList<Contact>();
             for (Contact contact : this.database) {
-                if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)
-                        || contact.getSurname().contains(strToSearch)
-                        || contact.getName().concat(" " + contact.getSurname()).contains(strToSearch)) {
-                    //TODO togliere differenze minuscolo maiuscolo
+                if (contact.getPhoneNumber().toLowerCase().contains(str)
+                        || contact.getName().toLowerCase().contains(str)
+                        || contact.getSurname().toLowerCase().contains(str) || contact.getName().toLowerCase()
+                                .concat(" " + contact.getSurname().toLowerCase()).contains(str)) {
                     temp.add(contact);
                 }
             }

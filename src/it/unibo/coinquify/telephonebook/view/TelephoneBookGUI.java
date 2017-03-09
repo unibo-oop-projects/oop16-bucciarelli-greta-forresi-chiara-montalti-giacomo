@@ -142,6 +142,11 @@ public class TelephoneBookGUI implements PaneGUI {
                 JOptionPane.showMessageDialog(frameNewContact, "Argomenti non validi!");
             }
         });
+        
+        JButton clearTextBox = new JButton("Resetta");
+        clearTextBox.addActionListener(e->{
+            
+        });
 
         mainJp.add(addContact, BorderLayout.SOUTH);
         frameNewContact.pack();
