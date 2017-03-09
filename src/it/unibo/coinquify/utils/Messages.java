@@ -13,6 +13,7 @@ public final class Messages {
     private Locale currentLocale;
     private ResourceBundle resourceBoundle;
 
+    // TODO @SuppressWarnings("")
     private static class MessagesLazy {
         private static final Messages SINGLETON = new Messages();
     }
