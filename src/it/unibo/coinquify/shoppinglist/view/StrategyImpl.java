@@ -1,7 +1,6 @@
 package it.unibo.coinquify.shoppinglist.view;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -49,7 +48,7 @@ public class StrategyImpl implements Strategy {
             }
 
             try {
-                FileWriter fw = new FileWriter(Constants.SHOPPING_LIST1);
+                FileWriter fw = new FileWriter(Constants.SHOPPING_LIST);
                 fw.close();
             } catch (IOException e) {
 
@@ -65,7 +64,7 @@ public class StrategyImpl implements Strategy {
         PdfWriter.getInstance(documentPDF, new FileOutputStream(
                 System.getProperty("user.home") + System.getProperty("file.separator") + "shoppinglist.pdf"));
 
-        BufferedReader out = new BufferedReader(new FileReader(Constants.SHOPPING_LIST1));
+        BufferedReader out = new BufferedReader(new FileReader(Constants.SHOPPING_LIST));
         documentPDF.open();
 
         Font font1 = new Font();

@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -21,9 +20,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
-
-import it.unibo.coinquify.calendar.controller.CalendarController;
-import it.unibo.coinquify.file.Constants;
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
@@ -43,8 +39,6 @@ public class ShoppingListGUI implements PaneGUI {
     private boolean flag;
     private Map<JCheckBox, Integer> listaSpesa;
     private List<Item> listaSpesaItem;
-
-    private File filetxt;
     private Strategy strategy;
     private final ShoppingListController controller;
 
@@ -61,8 +55,6 @@ public class ShoppingListGUI implements PaneGUI {
         this.strategy = new StrategyImpl();
         this.flag = false;
         this.controller = new ShoppingListControllerImpl();
-
-        this.filetxt = new File(Constants.SHOPPING_LIST);
         this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
         this.panel.setSize(800, 400);
         this.panelSouth.setLayout(new FlowLayout());
