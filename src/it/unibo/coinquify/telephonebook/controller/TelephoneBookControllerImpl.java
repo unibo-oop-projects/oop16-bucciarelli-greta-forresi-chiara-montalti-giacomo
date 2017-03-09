@@ -6,6 +6,7 @@ import java.util.List;
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.TelephoneBook;
 import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public class TelephoneBookControllerImpl implements TelephoneBookController {
 
@@ -17,7 +18,10 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
-    public void addContact(final Contact contact) throws IOException {
+    public void addContact(final Contact contact) throws IOException, PhoneNumberPresentException {
+        if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
+            throw new PhoneNumberPresentException();
+        }
         this.model.addContact(contact);
         this.model.saveAll();
     }
@@ -26,7 +30,7 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     public List<Contact> getContacts(final String strToSearch) {
         return this.model.searchContacts(strToSearch);
     }
-    
+
     public List<Contact> getAllContacts(){
         return this.model.searchContacts(null);
     }

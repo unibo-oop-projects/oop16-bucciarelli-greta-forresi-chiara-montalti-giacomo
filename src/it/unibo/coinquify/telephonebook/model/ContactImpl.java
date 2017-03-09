@@ -3,6 +3,7 @@ package it.unibo.coinquify.telephonebook.model;
 import java.io.Serializable;
 import java.util.Date;
 
+import it.unibo.coinquify.utils.Constants;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public class ContactImpl implements Contact, Serializable {
@@ -19,10 +20,15 @@ public class ContactImpl implements Contact, Serializable {
     private String workPhoneNumber;
 
     public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
-            String address, String email, String homeNumber, String workNumber) throws IllegalArgumentException, PhoneNumberPresentException {
+            String address, String email, String homeNumber, String workNumber)
+            throws IllegalArgumentException, PhoneNumberPresentException {
         if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
                 || address == null || email == null || homeNumber == null || workNumber == null || name.isEmpty()
-                || surname.isEmpty() || phoneNumber.isEmpty()) {
+                || surname.isEmpty() || phoneNumber.isEmpty()
+                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (homeNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (workNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (fiscalCode.length() > Constants.FISCALCODE_LENGTH)) {
             throw new IllegalArgumentException();
         }
         this.name = name;

@@ -1,6 +1,7 @@
 package it.unibo.coinquify.telephonebook.view;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -30,7 +31,7 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
 
 public class TelephoneBookGUI implements PaneGUI {
-    
+
     private JPanel panel;
     private TelephoneBookController controller;
 
@@ -45,16 +46,21 @@ public class TelephoneBookGUI implements PaneGUI {
         JPanel temp = new JPanel();
         JButton search = new JButton("Cerca");
         JTextField stringToSearch = new JTextField(20);
+        JButton clearTextBox = new JButton("Resetta");
         temp.add(new JLabel("Omnisearch:"));
         temp.add(stringToSearch);
         temp.add(search);
+        temp.add(clearTextBox);
         search.addActionListener(e -> {
             this.viewContacts(this.controller.getContacts(stringToSearch.getText()), stringToSearch.getText());
+        });
+        clearTextBox.addActionListener(e -> { 
+            stringToSearch.setText("");
         });
         this.panel.add(temp);
 
         // Create new Panel for buttons
-        temp = new JPanel(new GridLayout(1, 2));
+        temp = new JPanel(new FlowLayout());
 
         // Add Button to create a new contact
         JButton addNew = new JButton("Aggiungi Nuovo Contatto");
@@ -135,17 +141,13 @@ public class TelephoneBookGUI implements PaneGUI {
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
                 JOptionPane.showMessageDialog(frameNewContact, "Contatto inserito!");
                 frameNewContact.dispose();
+            } catch (PhoneNumberPresentException e1) {
+                JOptionPane.showMessageDialog(frameNewContact, "Attenzione, questo numero è già presente in rubrica!");
+            } catch (IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(frameNewContact, "Inserisci almeno nome, cognome e numero di telefono!");
             } catch (IOException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Errore nell'inserimento della persona!");
-                e1.printStackTrace();           //TODO Da tenere?
-            } catch (PhoneNumberPresentException e1) {
-                JOptionPane.showMessageDialog(frameNewContact, "Argomenti non validi!");
             }
-        });
-        
-        JButton clearTextBox = new JButton("Resetta");
-        clearTextBox.addActionListener(e->{
-            
         });
 
         mainJp.add(addContact, BorderLayout.SOUTH);

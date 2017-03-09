@@ -20,7 +20,6 @@ public class TelephoneBookImpl implements TelephoneBook {
             return this.database; // TODO come unmodifiable list?
         } else {
             final String str = strToSearch.toLowerCase();
-            // TODO Ricerca, nel caso PhoneNumberPresentException
             List<Contact> temp = new ArrayList<Contact>();
             for (Contact contact : this.database) {
                 if (contact.getPhoneNumber().toLowerCase().contains(str)
@@ -42,5 +41,15 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public void loadAll() throws ClassNotFoundException, IOException {
         this.database = PhoneBookFile.readContacts();
+    }
+
+    @Override
+    public boolean isNumberAlreadyInserted(final String phoneNumber) {
+        for (Contact contact : database) {
+            if(phoneNumber.equals(contact.getPhoneNumber())){
+                return true;
+            }
+        };
+        return false;
     }
 }
