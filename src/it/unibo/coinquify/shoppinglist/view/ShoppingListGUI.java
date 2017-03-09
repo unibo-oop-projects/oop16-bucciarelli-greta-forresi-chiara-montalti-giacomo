@@ -6,8 +6,13 @@ import java.awt.GridLayout;
 import java.awt.Label;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -17,8 +22,13 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 
+import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.file.Constants;
 import it.unibo.coinquify.file.ItemFile;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
+import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -30,10 +40,13 @@ public class ShoppingListGUI implements PaneGUI {
     private final JPanel mainPanel;
     private final JPanel panelSouth;
     private final JLabel labelTitle;
+    private boolean flag;
     private Map<JCheckBox, Integer> listaSpesa;
- 
+    private List<Item> listaSpesaItem;
+
     private File filetxt;
     private Strategy strategy;
+    private final ShoppingListController controller;
 
     /**
      * new ShoppingList GUI.
@@ -44,9 +57,11 @@ public class ShoppingListGUI implements PaneGUI {
         this.labelTitle = new JLabel("**LISTA DELLA SPESA**");
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
-        this.strategy = new StrategyImpl();
-
         this.listaSpesa = new HashMap<>();
+        this.strategy = new StrategyImpl();
+        this.flag = false;
+        this.controller = new ShoppingListControllerImpl();
+
         this.filetxt = new File(Constants.SHOPPING_LIST);
         this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
         this.panel.setSize(800, 400);
@@ -59,11 +74,17 @@ public class ShoppingListGUI implements PaneGUI {
         this.mainPanel.setVisible(true);
         this.panelSouth.setVisible(true);
 
-        if (ItemFile.read(filetxt).isEmpty()) {
-            this.listaSpesa = new HashMap<>();
+        if (ItemFile.read().isEmpty()) {
+            this.listaSpesaItem = new ArrayList<>();
+
         } else {
-            this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
+            this.listaSpesaItem = new ArrayList<>(ItemFile.read());
+            this.listaSpesa = new HashMap<>();
+            for (Item i : listaSpesaItem) {
+                this.listaSpesa.put(new JCheckBox(i.getItem()), Integer.parseInt(i.getQuantity()));
+            }
         }
+
         this.mainDisplay();
 
     }
@@ -81,7 +102,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.add(btStampa);
         this.panelSouth.add(btReset);
         this.refreshbt();
-        
+
         btAdd.addActionListener(e -> {
             this.displayAddItem();
             this.refreshbt();
@@ -101,7 +122,7 @@ public class ShoppingListGUI implements PaneGUI {
 
         btStampa.addActionListener(e -> {
             try {
-                this.strategy.createPDF(filetxt);
+                this.strategy.createPDF();
                 JOptionPane.showMessageDialog(this.panel, "FILE PDF CREATO NELLA TUA HOME");
             } catch (DocumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - DocumentException");
@@ -113,8 +134,7 @@ public class ShoppingListGUI implements PaneGUI {
             this.refreshbt();
 
         });
-        
-        
+
     }
 
     /*
@@ -142,18 +162,32 @@ public class ShoppingListGUI implements PaneGUI {
         panelSouth.add(btOk);
 
         btOk.addActionListener(e -> {
+
             try {
                 int i = 0;
-          
-                if(Integer.parseInt(textQuantity.getText())<0 || this.listaSpesa.containsKey(textItem)){
-                    JOptionPane.showMessageDialog(this.panel, "Errore: l'elemento è già presente nella lista o hai messo la quantità minore di zero, Riprova.");
-                    frame.dispose();
-                }else{
-                   JCheckBox c = new JCheckBox(textItem.getText(), false);
-                   i = Integer.parseInt(textQuantity.getText()); 
-                   this.listaSpesa.put(c, i); 
+                JCheckBox c = new JCheckBox(textItem.getText(), false);
+                Set<JCheckBox> tmp = new HashSet<>(this.listaSpesa.keySet());
+                for (JCheckBox o : tmp) {
+                    if (o.getText() == c.getText()) {
+                        flag = true;
+                    }
                 }
-               
+
+                if (Integer.parseInt(textQuantity.getText()) < 0) {
+                    JOptionPane.showMessageDialog(this.panel,
+                            "Errore: l'elemento è già presente nella lista, Riprova.");
+                    frame.dispose();
+                } else if (flag) {
+                    JOptionPane.showMessageDialog(this.panel, "Errore: Quantità minore di zero, Riprova.");
+                    frame.dispose();
+                } else {
+                    // JCheckBox c = new JCheckBox(textItem.getText(), false);
+                    i = Integer.parseInt(textQuantity.getText());
+                    this.listaSpesa.put(c, i);
+                    this.listaSpesaItem.add(new ItemImpl(textItem.getText(), textQuantity.getText()));
+                    System.out.println(listaSpesa.toString());
+                }
+
             } catch (Exception e6) {
                 JOptionPane.showMessageDialog(this.panel, "Errore: Elemento NON corretto, Riprova.");
             }
@@ -177,9 +211,10 @@ public class ShoppingListGUI implements PaneGUI {
     /*
      * refresh the Panel with the elements
      */
-    public void refreshbt() { // aggiorna il pannello secondo la mappa
+    public void refreshbt() {
+
         this.panel.removeAll();
-        this.strategy.refresh(listaSpesa);
+        this.strategy.refresh(listaSpesa, listaSpesaItem);
 
         if (this.listaSpesa.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
@@ -194,9 +229,12 @@ public class ShoppingListGUI implements PaneGUI {
         this.panel.repaint();
         this.panel.validate();
 
-        ItemFile.write(listaSpesa, filetxt);
+        ItemFile.write(listaSpesaItem);
     }
-
+    
+    public void saveAll() throws IOException {
+        this.controller.saveAll();
+    }
 
     @Override
     public String getName() {

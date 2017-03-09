@@ -2,19 +2,17 @@ package it.unibo.coinquify.file;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Serializable;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-import java.util.Map.Entry;
+import java.util.ArrayList;
 
-import javax.swing.JCheckBox;
+import java.util.List;
+
+import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 
 
 
@@ -28,15 +26,16 @@ public final class ItemFile implements Serializable {
     private ItemFile() {
     }
 
-    public static Map<JCheckBox, Integer> read(File file) throws IOException {
+    public static /*Map<JCheckBox, Integer>*/ List<Item> read() throws IOException {
         String i = " ", q = "0";
-        Map<JCheckBox, Integer> res = new HashMap<>();
+        List<Item> res = new ArrayList<>();
+      //  Map<JCheckBox, Integer> res = new HashMap<>();
 
         try (BufferedReader out = new BufferedReader(new FileReader(Constants.SHOPPING_LIST))) {
 
             while ((i = out.readLine()) != null) {
                 q = out.readLine();
-                res.put(new JCheckBox(i, false), Integer.parseInt(q));
+                res.add(new ItemImpl(i, q));
             }
 
         } catch (FileNotFoundException e) {
@@ -46,28 +45,17 @@ public final class ItemFile implements Serializable {
         return res;
     }
 
-    public static void write(Map<JCheckBox, Integer> tmp, File file) {
-        Set<Entry<JCheckBox, Integer>> res = new HashSet<>(tmp.entrySet());
-        boolean flag1 = false;
+    public static void write(List<Item> listItem) {
+       
         try (BufferedWriter in = new BufferedWriter(new FileWriter(Constants.SHOPPING_LIST))) {
-            for (Entry<JCheckBox, Integer> i : res) {
-                for (int o = 0; o < 2; o++) {
-                    if (!flag1) {
-                        in.write(i.getKey().getText());
-                        in.newLine();
-                        flag1 = true;
-                    } else {
-                        in.write(String.valueOf(i.getValue()));
-                        in.newLine();
-                        flag1 = false;
-                    }
-                }
+            for(Item i : listItem){
+               in.write(i.toString());
+               in.newLine();
             }
 
         } catch (IOException e) {
-            e.printStackTrace();
+           e.printStackTrace();
         }
-
     }
 
 }
