@@ -53,30 +53,19 @@ public final class ItemFile implements Serializable {
     }
 
     /**
-     * @param tmp
+     * @param listItem
      */
-    public static void write(final Map<JCheckBox, Integer> tmp){
-        Set<Entry<JCheckBox, Integer>> res = new HashSet<>(tmp.entrySet());
-        boolean flag1 = false;
+    public static void write(final List<Item> listItem) {
         try (BufferedWriter in = new BufferedWriter(new FileWriter(FilePathsConstants.SHOPPING_LIST))) {
-            for (Entry<JCheckBox, Integer> i : res) {
-                for (int o = 0; o < 2; o++) {
-                    if (!flag1) {
-                        in.write(i.getKey().getText());
-                        in.newLine();
-                        flag1 = true;
-                    } else {
-                        in.write(String.valueOf(i.getValue()));
-                        in.newLine();
-                        flag1 = false;
-                    }
-                }
+
+            for (Item i : listItem) {
+                in.write(i.toString());
+                in.newLine();
             }
 
         } catch (IOException e) {
+
             e.printStackTrace();
         }
-
     }
-
 }

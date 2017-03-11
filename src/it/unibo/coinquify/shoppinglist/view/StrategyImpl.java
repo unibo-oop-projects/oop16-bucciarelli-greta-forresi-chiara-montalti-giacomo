@@ -18,21 +18,28 @@ import com.itextpdf.text.Font;
 import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
-
-<<<<<<< HEAD
 import it.unibo.coinquify.file.FilePathsConstants;
-import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
-=======
-import it.unibo.coinquify.file.Constants;
->>>>>>> feature/shoppinglist
 import it.unibo.coinquify.shoppinglist.model.Item;
 
+/**
+ * @author Greta
+ *
+ */
 public class StrategyImpl implements Strategy {
     private String l = " ";
+    private static int FONT_1 = 11;
+    private static int FONT_2 = 14;
 
+    /**
+     * 
+     */
     public StrategyImpl() {
     }
 
+  
+    /* (non-Javadoc)
+     * @see it.unibo.coinquify.shoppinglist.view.Strategy#refresh(java.util.Map, java.util.List)
+     */
     public void refresh(final Map<JCheckBox, Integer> lCheck, final List<Item> lItem) {
 
         Set<JCheckBox> res = new HashSet<>(lCheck.keySet());
@@ -53,11 +60,9 @@ public class StrategyImpl implements Strategy {
             }
 
             try {
-<<<<<<< HEAD
-                FileWriter fw = new FileWriter(FilePathsConstants.SHOPPING_LIST1);
-=======
-                FileWriter fw = new FileWriter(Constants.SHOPPING_LIST);
->>>>>>> feature/shoppinglist
+
+                FileWriter fw = new FileWriter(FilePathsConstants.SHOPPING_LIST);
+
                 fw.close();
             } catch (IOException e) {
 
@@ -68,21 +73,25 @@ public class StrategyImpl implements Strategy {
 
     }
 
+    /* (non-Javadoc)
+     * @see it.unibo.coinquify.shoppinglist.view.Strategy#createPDF()
+     *
+     */
     public void createPDF() throws DocumentException, IOException {
         Document documentPDF = new Document(PageSize.A4);
         PdfWriter.getInstance(documentPDF, new FileOutputStream(
-                System.getProperty("user.home") + System.getProperty("file.separator") + "shoppinglist.pdf"));
+        System.getProperty("user.home") + System.getProperty("file.separator") + "shoppinglist.pdf"));
 
-        BufferedReader out = new BufferedReader(new FileReader(Constants.SHOPPING_LIST));
+        BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST));
         documentPDF.open();
 
         Font font1 = new Font();
         font1.setStyle(Font.NORMAL);
-        font1.setSize(11);
+        font1.setSize(FONT_1);
 
         Font font2 = new Font();
         font2.setStyle(Font.BOLD);
-        font2.setSize(14);
+        font2.setSize(FONT_2);
 
         documentPDF.add(new Paragraph("\n"));
         Paragraph title = new Paragraph("LISTA DELLA SPESA", font2);

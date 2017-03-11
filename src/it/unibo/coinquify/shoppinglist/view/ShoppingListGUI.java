@@ -16,12 +16,9 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import com.itextpdf.text.DocumentException;
-<<<<<<< HEAD
 
-import it.unibo.coinquify.file.FilePathsConstants;
-=======
->>>>>>> feature/shoppinglist
+import com.itextpdf.text.DocumentException;
+
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
@@ -32,10 +29,7 @@ import it.unibo.coinquify.utils.PaneGUI;
 /**
  * GUI of ShoppingList.
  */
-/**
- * @author Greta
- *
- */
+
 public class ShoppingListGUI implements PaneGUI {
 
     private final JPanel panel;
@@ -60,17 +54,9 @@ public class ShoppingListGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.mapShoppingList = new HashMap<>();
         this.strategy = new StrategyImpl();
-<<<<<<< HEAD
 
-        this.listaSpesa = new HashMap<>();
-        this.file = new File("");
-        this.filetxt = new File(FilePathsConstants.SHOPPING_LIST);
-        this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
-=======
         this.flag = false;
         this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 2));
-        // this.panel.setSize(800, 400);
->>>>>>> feature/shoppinglist
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
