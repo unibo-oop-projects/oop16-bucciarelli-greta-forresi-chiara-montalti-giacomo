@@ -28,7 +28,7 @@ public final class FilePathsConstants {
      * Shopping list path.
      */
     public static final String SHOPPING_LIST = DIR_PATH + SEPARATOR + "shoppingList.txt";
-
+    // TODO noticeboard
 
     private FilePathsConstants() {
     }
