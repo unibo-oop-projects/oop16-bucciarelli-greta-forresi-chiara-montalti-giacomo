@@ -27,6 +27,10 @@ import it.unibo.coinquify.utils.PaneGUI;
 /**
  * GUI of ShoppingList.
  */
+/**
+ * @author Greta
+ *
+ */
 public class ShoppingListGUI implements PaneGUI {
 
     private final JPanel panel;
@@ -39,7 +43,9 @@ public class ShoppingListGUI implements PaneGUI {
     private Strategy strategy;
 
     /**
-     * new ShoppingList GUI.
+     * New ShoppingListGUI
+     * @throws ClassNotFoundException
+     * @throws IOException
      */
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
 
@@ -51,7 +57,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.strategy = new StrategyImpl();
         this.flag = false;
         this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 2));
-        this.panel.setSize(800, 400);
+        // this.panel.setSize(800, 400);
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
@@ -200,7 +206,7 @@ public class ShoppingListGUI implements PaneGUI {
     }
 
     /*
-     * refresh the Panel with the elements
+     * Refresh the panel with the Updates
      */
     public void refreshbt() {
 
