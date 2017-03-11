@@ -34,8 +34,8 @@ public class ShoppingListGUI implements PaneGUI {
     private final JPanel panelSouth;
     private final JLabel labelTitle;
     private boolean flag;
-    private Map<JCheckBox, Integer> listaSpesa;
-    private ShoppingList listaShoppingItem;
+    private Map<JCheckBox, Integer> mapShoppingList;
+    private ShoppingList listShoppingItem;
     private Strategy strategy;
 
     /**
@@ -47,10 +47,10 @@ public class ShoppingListGUI implements PaneGUI {
         this.labelTitle = new JLabel("**LISTA DELLA SPESA**");
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
-        this.listaSpesa = new HashMap<>();
+        this.mapShoppingList = new HashMap<>();
         this.strategy = new StrategyImpl();
         this.flag = false;
-        this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
+        this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 2));
         this.panel.setSize(800, 400);
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
@@ -62,14 +62,14 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.setVisible(true);
 
         if (ItemFile.read().isEmpty()) {
-            this.listaShoppingItem = new ShoppingListImpl();
+            this.listShoppingItem = new ShoppingListImpl();
 
         } else {
-            this.listaShoppingItem = new ShoppingListImpl(ItemFile.read());
+            this.listShoppingItem = new ShoppingListImpl(ItemFile.read());
 
-            this.listaSpesa = new HashMap<>();
-            for (Item i : listaShoppingItem.getItems()) {
-                this.listaSpesa.put(new JCheckBox(i.getItem()), Integer.parseInt(i.getQuantity()));
+            this.mapShoppingList = new HashMap<>();
+            for (Item i : this.listShoppingItem.getItems()) {
+                this.mapShoppingList.put(new JCheckBox(i.getItem()), Integer.parseInt(i.getQuantity()));
             }
         }
 
@@ -99,7 +99,8 @@ public class ShoppingListGUI implements PaneGUI {
         });
 
         btReset.addActionListener(e -> {
-            this.listaSpesa.clear();
+            this.mapShoppingList.clear();
+            this.listShoppingItem.getItems().clear();
             this.refreshbt();
 
         });
@@ -155,7 +156,7 @@ public class ShoppingListGUI implements PaneGUI {
             try {
                 int i = 0;
                 JCheckBox c = new JCheckBox(textItem.getText(), false);
-                Set<JCheckBox> tmp = new HashSet<>(this.listaSpesa.keySet());
+                Set<JCheckBox> tmp = new HashSet<>(this.mapShoppingList.keySet());
                 for (JCheckBox o : tmp) {
                     if (o.getText().equals(c.getText())) {
                         flag = true;
@@ -173,8 +174,8 @@ public class ShoppingListGUI implements PaneGUI {
                 } else {
 
                     i = Integer.parseInt(textQuantity.getText());
-                    this.listaSpesa.put(c, i);
-                    this.listaShoppingItem.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()));
+                    this.mapShoppingList.put(c, i);
+                    this.listShoppingItem.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()));
 
                 }
 
@@ -204,22 +205,22 @@ public class ShoppingListGUI implements PaneGUI {
     public void refreshbt() {
 
         this.panel.removeAll();
-        this.strategy.refresh(listaSpesa, listaShoppingItem.getItems());
+        this.strategy.refresh(this.mapShoppingList, this.listShoppingItem.getItems());
 
-        if (this.listaSpesa.isEmpty()) {
+        if (this.mapShoppingList.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
 
         } else {
-            for (JCheckBox c : listaSpesa.keySet()) {
+            for (JCheckBox c : this.mapShoppingList.keySet()) {
                 this.panel.add(c);
-                this.panel.add(new Label(String.valueOf(listaSpesa.get(c)), Label.LEFT));
+                this.panel.add(new Label(String.valueOf(this.mapShoppingList.get(c)), Label.LEFT));
             }
         }
 
         this.panel.repaint();
         this.panel.validate();
 
-        ItemFile.write(listaShoppingItem.getItems());
+        ItemFile.write(listShoppingItem.getItems());
     }
 
     @Override
