@@ -45,11 +45,6 @@ public class HomeImpl implements Home {
     }
 
     @Override
-    public List<String> getNames() {
-        return this.roomMates.stream().map(rm -> rm.getName()).collect(Collectors.toList());
-    }
-
-    @Override
     public boolean deleteRoomMate(final RoomMate roomMate) {
         if (!roomMate.getMansions().isEmpty()) {
             this.mansionManagerGUI.deleteMansionOfRoomMates(roomMate);

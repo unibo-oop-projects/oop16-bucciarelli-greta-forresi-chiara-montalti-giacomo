@@ -64,7 +64,7 @@ public class HomeGUI extends JFrame {
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
-        this.panels.addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getModel().getContacts(null)),
+        this.panels.addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getModel().getAllContacts()),
                 calendar, new MansionManagerGUI(this.home.getRoomMates(), this), telephoneBook, new ShoppingListGUI(),
                 new BalanceGUI(this.home.getRoomMates()), noticeboard));
 

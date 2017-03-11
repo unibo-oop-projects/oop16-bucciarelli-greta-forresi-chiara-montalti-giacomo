@@ -87,7 +87,6 @@ public class TestRoomMate {
                 Assert.fail(TestRoomMate.NOEXCEPTION);
             }
             assertTrue(home.getRoomMates().contains(marioRossi));
-            assertTrue(home.getNames().contains(MARIO));
 
             // try to add mario rossi another time, illegal arguement exception
             try {
