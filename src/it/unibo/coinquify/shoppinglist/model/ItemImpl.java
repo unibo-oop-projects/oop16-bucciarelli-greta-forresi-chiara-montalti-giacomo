@@ -1,14 +1,16 @@
 package it.unibo.coinquify.shoppinglist.model;
 
 import java.io.Serializable;
+
 /**
- Item Class
+ * Item Class
  */
 public class ItemImpl implements Item, Serializable {
 
     private static final long serialVersionUID = -3021894064825965958L;
     private String item;
     private String quantity;
+
     /**
      * Constructor of event.
      * 
@@ -44,7 +46,7 @@ public class ItemImpl implements Item, Serializable {
     }
 
     public String toString() {
-        return "Prodotto = " + this.getItem() + "\nQuantità = " + this.getQuantity();
+        return this.getItem() + "\n" + this.getQuantity();
     }
 
 }

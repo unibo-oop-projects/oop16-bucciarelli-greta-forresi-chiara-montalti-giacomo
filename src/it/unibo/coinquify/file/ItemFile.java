@@ -2,24 +2,17 @@ package it.unibo.coinquify.file;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.EOFException;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.Map.Entry;
+import java.util.Set;
 
 import javax.swing.JCheckBox;
 
@@ -36,15 +29,20 @@ public final class ItemFile implements Serializable {
     private ItemFile() {
     }
 
-    public static Map<JCheckBox, Integer> read(File file) throws IOException {
+    /**
+     * @return List<Item>
+     * @throws IOException
+     */
+    public static List<Item> read() throws IOException {
         String i = " ", q = "0";
-        Map<JCheckBox, Integer> res = new HashMap<>();
+        List<Item> res = new ArrayList<>();
+        // Map<JCheckBox, Integer> res = new HashMap<>();
 
         try (BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST))) {
 
             while ((i = out.readLine()) != null) {
                 q = out.readLine();
-                res.put(new JCheckBox(i, false), Integer.parseInt(q));
+                res.add(new ItemImpl(i, q));
             }
 
         } catch (FileNotFoundException e) {
@@ -54,7 +52,10 @@ public final class ItemFile implements Serializable {
         return res;
     }
 
-    public static void write(Map<JCheckBox, Integer> tmp, File file) {
+    /**
+     * @param tmp
+     */
+    public static void write(final Map<JCheckBox, Integer> tmp){
         Set<Entry<JCheckBox, Integer>> res = new HashSet<>(tmp.entrySet());
         boolean flag1 = false;
         try (BufferedWriter in = new BufferedWriter(new FileWriter(FilePathsConstants.SHOPPING_LIST))) {
@@ -78,55 +79,4 @@ public final class ItemFile implements Serializable {
 
     }
 
-    /**
-     * 
-     * @throws IOException
-     *             in writing
-     */
-    public static void writeItems(final List<Item> items) throws IOException {
-        final ObjectOutputStream oos = new ObjectOutputStream(
-                new FileOutputStream(new File(FilePathsConstants.SHOPPING_LIST1)));
-        Item itemEmpty = new ItemImpl(" ", " ");
-        if (items.isEmpty()) {
-            oos.writeObject(itemEmpty);
-        }
-        for (final Item e : items) {
-            oos.writeObject(e);
-
-        }
-        oos.writeObject(null);
-        oos.close();
-    }
-
-    /**
-     * 
-     * @return list of all items in the files
-     * @throws IOException
-     *             in reading
-     * @throws ClassNotFoundException
-     *             if class don't found
-     */
-    public static List<Item> readItems() throws ClassNotFoundException, EOFException, IOException {
-        final List<Item> items = new ArrayList<>();
-
-        ObjectInputStream ois = null;
-        try {
-
-            ois = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.SHOPPING_LIST1)));
-        } catch (EOFException e) {
-
-            writeItems(items);
-            return items;
-        } catch (IOException e2) {
-
-            e2.printStackTrace();
-            return items;
-        }
-
-        for (Object obj = ois.readObject(); obj != null; obj = ois.readObject()) {
-            items.add((Item) obj);
-        }
-        ois.close();
-        return items;
-    }
 }

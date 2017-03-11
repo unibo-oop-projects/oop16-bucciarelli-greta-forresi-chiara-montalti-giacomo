@@ -28,12 +28,7 @@ public final class FilePathsConstants {
      * Shopping list path.
      */
     public static final String SHOPPING_LIST = DIR_PATH + SEPARATOR + "shoppingList.txt";
-    // TODO delete
-    /**
-     * Shopping list 1 path.
-     */
-    public static final String SHOPPING_LIST1 = DIR_PATH + SEPARATOR + "shoppingList.bin";
-    // TODO notice board
+
 
     private FilePathsConstants() {
     }
@@ -42,7 +37,8 @@ public final class FilePathsConstants {
      * @return files path as stream.
      */
     public static Stream<String> getFiles() {
-        // TODO notice board
-        return Stream.of(ROOM_MATE, EVENTS, PHONE_BOOK, SHOPPING_LIST, SHOPPING_LIST1);
+
+        return Stream.of(ROOM_MATE, EVENTS, PHONE_BOOK, SHOPPING_LIST);
+
     }
 }
