@@ -2,12 +2,20 @@ package it.unibo.coinquify.telephonebook.model;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import it.unibo.coinquify.file.PhoneBookFile;
 
 public class TelephoneBookImpl implements TelephoneBook {
     private List<Contact> database;
+    private Map<String, Boolean> databaseForQuickSearch;
+
+    public TelephoneBookImpl() {
+        this.databaseForQuickSearch = new HashMap<>();
+    }
 
     @Override
     public void addContact(final Contact contact) throws IOException {
@@ -17,15 +25,17 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public List<Contact> searchContacts(final String strToSearch) {
         if (strToSearch == null) {
-            return this.database; // TODO come unmodifiable list?
+            return Collections.unmodifiableList(this.database); // TODO come
+                                                                // unmodifiable
+                                                                // list?
         } else {
-            //TODO Ricerca, nel caso PhoneNumberPresentException
+            final String str = strToSearch.toLowerCase();
             List<Contact> temp = new ArrayList<Contact>();
             for (Contact contact : this.database) {
-                if (contact.getPhoneNumber().contains(strToSearch) || contact.getName().contains(strToSearch)
-                        || contact.getSurname().contains(strToSearch)
-                        || contact.getName().concat(" " + contact.getSurname()).contains(strToSearch)) {
-                    //TODO togliere differenze minuscolo maiuscolo
+                if (contact.getPhoneNumber().toLowerCase().contains(str)
+                        || contact.getName().toLowerCase().contains(str)
+                        || contact.getSurname().toLowerCase().contains(str) || contact.getName().toLowerCase()
+                                .concat(" " + contact.getSurname().toLowerCase()).contains(str)) {
                     temp.add(contact);
                 }
             }
@@ -41,5 +51,18 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public void loadAll() throws ClassNotFoundException, IOException {
         this.database = PhoneBookFile.readContacts();
+        for (Contact contact : database) {
+            this.databaseForQuickSearch.put(contact.getPhoneNumber(), true);
+        }
+    }
+
+    @Override
+    public boolean isNumberAlreadyInserted(final String phoneNumber) {
+        return this.databaseForQuickSearch.containsKey(phoneNumber);
+    }
+
+    @Override
+    public void saveToCSV(final String path, final String[] nameOfColumns, final List<Contact> contactToSave) {
+        // TODO Auto-generated method stub
     }
 }

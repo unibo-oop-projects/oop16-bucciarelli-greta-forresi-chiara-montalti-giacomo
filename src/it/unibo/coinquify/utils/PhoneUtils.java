@@ -2,7 +2,6 @@ package it.unibo.coinquify.utils;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
-
 import javax.swing.JFormattedTextField;
 import javax.swing.JTextField;
 

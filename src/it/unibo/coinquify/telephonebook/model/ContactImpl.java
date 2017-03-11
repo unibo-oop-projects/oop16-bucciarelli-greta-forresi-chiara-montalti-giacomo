@@ -2,7 +2,9 @@ package it.unibo.coinquify.telephonebook.model;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Optional;
 
+import it.unibo.coinquify.utils.Constants;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public class ContactImpl implements Contact, Serializable {
@@ -18,22 +20,31 @@ public class ContactImpl implements Contact, Serializable {
     private String homePhoneNumber;
     private String workPhoneNumber;
 
-    public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Date birthday,
-            String address, String email, String homeNumber, String workNumber) throws IllegalArgumentException, PhoneNumberPresentException {
+    public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Optional<Date> birthday,
+            String address, String email, String homeNumber, String workNumber)
+            throws IllegalArgumentException, PhoneNumberPresentException {
         if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
                 || address == null || email == null || homeNumber == null || workNumber == null || name.isEmpty()
-                || surname.isEmpty() || phoneNumber.isEmpty()) {
+                || surname.isEmpty() || phoneNumber.isEmpty()
+                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (homeNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (workNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (fiscalCode.length() > Constants.FISCALCODE_LENGTH)) {
             throw new IllegalArgumentException();
         }
         this.name = name;
         this.surname = surname;
         this.fiscalCode = fiscalCode;
         this.phoneNumber = phoneNumber;
-        this.birthday = birthday;
+        if (birthday.isPresent()) {
+            this.birthday = birthday.get();
+        } else {
+            this.birthday = null;
+        }
         this.address = address;
         this.email = email;
-        this.homePhoneNumber = homeNumber; // TODO Cifre
-        this.workPhoneNumber = workNumber; // TODO Cifre
+        this.homePhoneNumber = homeNumber;
+        this.workPhoneNumber = workNumber;
     }
 
     @Override
@@ -57,8 +68,12 @@ public class ContactImpl implements Contact, Serializable {
     }
 
     @Override
-    public Date getBirthDay() {
-        return this.birthday;
+    public Optional<Date> getBirthday() {
+        if (this.birthday == null) {
+            return Optional.empty();
+        } else {
+            return Optional.of(this.birthday);
+        }
     }
 
     @Override

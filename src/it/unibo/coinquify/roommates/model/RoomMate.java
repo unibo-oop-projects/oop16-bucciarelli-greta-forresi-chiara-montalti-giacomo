@@ -85,4 +85,6 @@ public interface RoomMate extends Person {
      *            to set
      */
     void setBirthDay(Date birthDay);
+
+    Date getBirthDay();
 }

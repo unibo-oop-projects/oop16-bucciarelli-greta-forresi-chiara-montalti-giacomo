@@ -3,13 +3,19 @@ package it.unibo.coinquify.telephonebook.model;
 import java.io.IOException;
 import java.util.List;
 
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
+
 public interface TelephoneBook {
 
-    public void addContact(final Contact contact) throws IOException;
-    
-    public List<Contact> searchContacts(String strToSearch);
-            
-    public void saveAll() throws IOException;
+    void addContact(Contact contact) throws IOException, PhoneNumberPresentException;
 
-    public void loadAll() throws ClassNotFoundException, IOException;
+    List<Contact> searchContacts(String strToSearch);
+
+    boolean isNumberAlreadyInserted(String phoneNumber);
+
+    void saveAll() throws IOException;
+
+    void loadAll() throws ClassNotFoundException, IOException;
+
+    void saveToCSV(String path, String[] nameOfColumns, List<Contact> contactToSave);
 }

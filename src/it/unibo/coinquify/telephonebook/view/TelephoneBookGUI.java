@@ -1,14 +1,19 @@
 package it.unibo.coinquify.telephonebook.view;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.io.IOException;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
+import java.util.Properties;
 
 import javax.swing.JButton;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -16,7 +21,12 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.text.DateFormatter;
 
+import org.jdatepicker.impl.DateComponentFormatter;
+import org.jdatepicker.impl.JDatePanelImpl;
+import org.jdatepicker.impl.JDatePickerImpl;
+import org.jdatepicker.impl.UtilDateModel;
 import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
@@ -24,13 +34,16 @@ import it.unibo.coinquify.telephonebook.controller.TelephoneBookController;
 import it.unibo.coinquify.telephonebook.controller.TelephoneBookControllerImpl;
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.ContactImpl;
+import it.unibo.coinquify.utils.DateLabelFormatter;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
 
+import org.jdatepicker.*;
+
 public class TelephoneBookGUI implements PaneGUI {
-    
+
     private JPanel panel;
     private TelephoneBookController controller;
 
@@ -45,16 +58,27 @@ public class TelephoneBookGUI implements PaneGUI {
         JPanel temp = new JPanel();
         JButton search = new JButton("Cerca");
         JTextField stringToSearch = new JTextField(20);
+        JButton clearTextBox = new JButton("Resetta");
         temp.add(new JLabel("Omnisearch:"));
         temp.add(stringToSearch);
         temp.add(search);
+        temp.add(clearTextBox);
         search.addActionListener(e -> {
-            this.viewContacts(this.controller.getContacts(stringToSearch.getText()), stringToSearch.getText());
+            try {
+                this.viewContacts(this.controller.getContacts(stringToSearch.getText()), stringToSearch.getText());
+            } catch (ParseException e1) {
+                // TODO Auto-generated catch block
+                JOptionPane.showMessageDialog(panel, "Problema con la data!");
+            }
         });
+        clearTextBox.addActionListener(e -> {
+            stringToSearch.setText("");
+        });
+
         this.panel.add(temp);
 
         // Create new Panel for buttons
-        temp = new JPanel(new GridLayout(1, 2));
+        temp = new JPanel(new FlowLayout());
 
         // Add Button to create a new contact
         JButton addNew = new JButton("Aggiungi Nuovo Contatto");
@@ -66,13 +90,21 @@ public class TelephoneBookGUI implements PaneGUI {
         // Add button to list all contacts
         JButton viewAll = new JButton("Visualizza Tutti i contatti");
         viewAll.addActionListener(e -> {
-            this.viewContacts(this.controller.getAllContacts(), "Tutti i contatti");
+            try {
+                this.viewContacts(this.controller.getAllContacts(), "Tutti i contatti");
+            } catch (ParseException e1) {
+                // TODO Auto-generated catch block
+                JOptionPane.showMessageDialog(panel, "Problema con la data!");
+            }
         });
         temp.add(viewAll);
 
         this.panel.add(temp);
     }
 
+    /**
+     * 
+     */
     private void addNewContact() {
         JFrame frameNewContact = new JFrame();
         frameNewContact.setTitle("Aggiungi nuovo contatto");
@@ -102,10 +134,14 @@ public class TelephoneBookGUI implements PaneGUI {
         JTextField address = new JTextField(4);
         jp.add(address);
 
-        final JXDatePicker birthday = new JXDatePicker();
-        birthday.getEditor().setText("\n");
-        birthday.setDate(Calendar.getInstance().getTime()); // TODO Cambiare
-                                                            // picker
+        UtilDateModel model = new UtilDateModel();
+        Properties p = new Properties();
+        p.put("text.today", "Oggi");
+        p.put("text.month", "Mese");
+        p.put("text.year", "Anno");
+        JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
+
+        JDatePickerImpl birthday = new JDatePickerImpl(datePanel, new DateLabelFormatter());
         jp.add(new JLabel("Data di Nascita: "));
         jp.add(birthday);
 
@@ -130,16 +166,21 @@ public class TelephoneBookGUI implements PaneGUI {
         JButton addContact = new JButton("Aggiungi");
         addContact.addActionListener(e -> {
             try {
+                Optional<Date> birthdayDate = this.controller.makeDate(birthday.getJFormattedTextField().getText());
                 this.controller.addContact(new ContactImpl(name.getText(), surname.getText(), fiscalCode.getText(),
-                        phoneNumber.getText(), birthday.getDate(), address.getText(), email.getText(),
+                        phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
+                // TODO QUI LANCIA ECCEZIONE SE DATA NON E' PRESENTE
                 JOptionPane.showMessageDialog(frameNewContact, "Contatto inserito!");
                 frameNewContact.dispose();
+            } catch (PhoneNumberPresentException e1) {
+                JOptionPane.showMessageDialog(frameNewContact, "Attenzione, questo numero è già presente in rubrica!");
+            } catch (IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(frameNewContact, "Inserisci almeno nome, cognome e numero di telefono!");
             } catch (IOException e1) {
                 JOptionPane.showMessageDialog(frameNewContact, "Errore nell'inserimento della persona!");
-                e1.printStackTrace();           //TODO Da tenere?
-            } catch (PhoneNumberPresentException e1) {
-                JOptionPane.showMessageDialog(frameNewContact, "Argomenti non validi!");
+            } catch (ParseException e1) {
+                JOptionPane.showMessageDialog(frameNewContact, "Errore nella la data inserita!");
             }
         });
 
@@ -148,7 +189,7 @@ public class TelephoneBookGUI implements PaneGUI {
         frameNewContact.setVisible(true);
     }
 
-    public void viewContacts(final List<Contact> list, final String title) {
+    public void viewContacts(final List<Contact> list, final String title) throws ParseException {
         JFrame jf = new JFrame();
         JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
@@ -183,9 +224,13 @@ public class TelephoneBookGUI implements PaneGUI {
                 edit.addActionListener(e -> {
                     editContact(contact);
                 });
+                // TODO QUI ATTENZIONE ALLA DATA
                 Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
-                        contact.getPhoneNumber(), this.adjustDate(contact.getBirthDay()), contact.getAddress(),
-                        contact.getEmail(), contact.getHomePhoneNumber(), contact.getWorkPhoneNumber() };
+                        contact.getPhoneNumber(),
+                        (contact.getBirthday().isPresent()
+                                ? this.controller.makeStringFromDate(contact.getBirthday().get()) : ""),
+                        contact.getAddress(), contact.getEmail(), contact.getHomePhoneNumber(),
+                        contact.getWorkPhoneNumber() };
                 // TODO Aggiungi modifica ed elimina
                 tableModel.addRow(contactObj);
             }
@@ -197,7 +242,7 @@ public class TelephoneBookGUI implements PaneGUI {
             mainJPanel.add(jp, BorderLayout.SOUTH);
             JButton exportCSV = new JButton("Esporta in CSV");
             exportCSV.addActionListener(e -> {
-                this.controller.saveCSV(obj, list);
+                this.controller.saveCSV(jf, obj, list);
             });
             jp.add(exportCSV);
 
@@ -210,11 +255,6 @@ public class TelephoneBookGUI implements PaneGUI {
             jf.pack();
             jf.setVisible(true);
         }
-    }
-
-    private String adjustDate(final Date toAdjust) {
-        SimpleDateFormat formatter = new SimpleDateFormat("dd-MM-yyyy");
-        return formatter.format(toAdjust);
     }
 
     private void editContact(final Contact toEdit) {
