@@ -5,13 +5,10 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -21,10 +18,10 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 import it.unibo.coinquify.file.ItemFile;
-import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
-import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
+import it.unibo.coinquify.shoppinglist.model.ShoppingList;
+import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -38,9 +35,8 @@ public class ShoppingListGUI implements PaneGUI {
     private final JLabel labelTitle;
     private boolean flag;
     private Map<JCheckBox, Integer> listaSpesa;
-    private List<Item> listaSpesaItem;
+    private ShoppingList listaShoppingItem;
     private Strategy strategy;
-    private final ShoppingListController controller;
 
     /**
      * new ShoppingList GUI.
@@ -54,7 +50,6 @@ public class ShoppingListGUI implements PaneGUI {
         this.listaSpesa = new HashMap<>();
         this.strategy = new StrategyImpl();
         this.flag = false;
-        this.controller = new ShoppingListControllerImpl();
         this.panel.setLayout(new GridLayout(listaSpesa.size(), 2));
         this.panel.setSize(800, 400);
         this.panelSouth.setLayout(new FlowLayout());
@@ -67,12 +62,13 @@ public class ShoppingListGUI implements PaneGUI {
         this.panelSouth.setVisible(true);
 
         if (ItemFile.read().isEmpty()) {
-            this.listaSpesaItem = new ArrayList<>();
+            this.listaShoppingItem = new ShoppingListImpl();
 
         } else {
-            this.listaSpesaItem = new ArrayList<>(ItemFile.read());
+            this.listaShoppingItem = new ShoppingListImpl(ItemFile.read());
+
             this.listaSpesa = new HashMap<>();
-            for (Item i : listaSpesaItem) {
+            for (Item i : listaShoppingItem.getItems()) {
                 this.listaSpesa.put(new JCheckBox(i.getItem()), Integer.parseInt(i.getQuantity()));
             }
         }
@@ -85,7 +81,7 @@ public class ShoppingListGUI implements PaneGUI {
      * Main Display
      */
     private void mainDisplay() throws ClassNotFoundException, IOException {
-        
+
         JButton btRefresh = new JButton("Aggiorna Lista");
         JButton btAdd = new JButton("Aggiungi");
         JButton btStampa = new JButton("Salva Lista");
@@ -170,14 +166,16 @@ public class ShoppingListGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(this.panel, "Errore: Quantità minore di zero, Riprova.");
                     frame.dispose();
                 } else if (flag) {
-                    JOptionPane.showMessageDialog(this.panel,"Errore: l'elemento è già presente nella lista, Riprova.");
+                    JOptionPane.showMessageDialog(this.panel,
+                            "Errore: l'elemento è già presente nella lista, Riprova.");
+                    flag = false;
                     frame.dispose();
                 } else {
-                    // JCheckBox c = new JCheckBox(textItem.getText(), false);
+
                     i = Integer.parseInt(textQuantity.getText());
                     this.listaSpesa.put(c, i);
-                    this.listaSpesaItem.add(new ItemImpl(textItem.getText(), textQuantity.getText()));
-                    System.out.println(listaSpesa.toString());
+                    this.listaShoppingItem.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()));
+
                 }
 
             } catch (Exception e6) {
@@ -206,7 +204,7 @@ public class ShoppingListGUI implements PaneGUI {
     public void refreshbt() {
 
         this.panel.removeAll();
-        this.strategy.refresh(listaSpesa, listaSpesaItem);
+        this.strategy.refresh(listaSpesa, listaShoppingItem.getItems());
 
         if (this.listaSpesa.isEmpty()) {
             this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
@@ -221,11 +219,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.panel.repaint();
         this.panel.validate();
 
-        ItemFile.write(listaSpesaItem);
-    }
-    
-    public void saveAll() throws IOException {
-        this.controller.saveAll();
+        ItemFile.write(listaShoppingItem.getItems());
     }
 
     @Override

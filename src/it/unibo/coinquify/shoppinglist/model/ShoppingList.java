@@ -25,4 +25,5 @@ public interface ShoppingList {
     void remove(Item item);
 
     void removeAll();
+
 }

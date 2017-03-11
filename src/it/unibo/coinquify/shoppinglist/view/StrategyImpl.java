@@ -79,7 +79,6 @@ public class StrategyImpl implements Strategy {
         Paragraph title = new Paragraph("LISTA DELLA SPESA", font2);
         title.setAlignment(Element.ALIGN_CENTER);
         documentPDF.add(title);
-       // documentPDF.add( new Paragraph("CIAO"));
         documentPDF.add(new Paragraph("\n"));
 
         while ((l = out.readLine()) != null) {
