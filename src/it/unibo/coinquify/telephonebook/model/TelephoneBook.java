@@ -8,12 +8,14 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 public interface TelephoneBook {
 
     void addContact(Contact contact) throws IOException, PhoneNumberPresentException;
-    
+
     List<Contact> searchContacts(String strToSearch);
-    
+
     boolean isNumberAlreadyInserted(String phoneNumber);
-            
+
     void saveAll() throws IOException;
 
     void loadAll() throws ClassNotFoundException, IOException;
+
+    void saveToCSV(String path, String[] nameOfColumns, List<Contact> contactToSave);
 }

@@ -96,7 +96,6 @@ public class RoomMateImpl implements RoomMate, Serializable {
         return this.phoneNumber;
     }
 
-    @Override
     public Date getBirthDay() {
         return birthDay;
     }

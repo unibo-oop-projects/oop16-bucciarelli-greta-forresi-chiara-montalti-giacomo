@@ -1,7 +1,14 @@
 package it.unibo.coinquify.telephonebook.controller;
 
 import java.io.IOException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Optional;
+
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
 
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.TelephoneBook;
@@ -11,19 +18,24 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     private TelephoneBook model;
+    private SimpleDateFormat formatter;
+    private static final String DATEPATTERN = "dd-MM-yyyy";
 
-    public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException{
+    public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException {
         this.model = new TelephoneBookImpl();
         this.model.loadAll();
+        this.formatter = new SimpleDateFormat(DATEPATTERN);
     }
 
     @Override
     public void addContact(final Contact contact) throws IOException, PhoneNumberPresentException {
-        if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
-            throw new PhoneNumberPresentException();
+        if (contact != null && contact.getHomePhoneNumber() != null) {
+            if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
+                throw new PhoneNumberPresentException();
+            }
+            this.model.addContact(contact);
+            this.model.saveAll();
         }
-        this.model.addContact(contact);
-        this.model.saveAll();
     }
 
     @Override
@@ -31,26 +43,49 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
         return this.model.searchContacts(strToSearch);
     }
 
-    public List<Contact> getAllContacts(){
+    @Override
+    public List<Contact> getAllContacts() {
         return this.model.searchContacts(null);
     }
 
     @Override
-    public void saveCSV(final String[] nameOfFields, final List<Contact> listToSave) {
-        // TODO Auto-generated method stub
+    public void saveCSV(final JFrame frameToLock, final String[] nameOfFields, final List<Contact> listToSave) {
+        JFileChooser c = new JFileChooser();
+        // Demonstrate "Save" dialog:
+        int rVal = c.showSaveDialog(frameToLock);
+        if (rVal == JFileChooser.APPROVE_OPTION) {
+            System.out.println(c.getSelectedFile().getName());
+            System.out.println(c.getCurrentDirectory().toString());
+            // TODO this.model.
+        }
+        if (rVal == JFileChooser.CANCEL_OPTION) {
+            System.out.println("You pressed cancel");
+        }
+        // TODO Metterci controlli sui file passati?
 
     }
 
     @Override
-    public void removeContact(Contact cntctToRemove) {
+    public void removeContact(final Contact cntctToRemove) {
         // TODO Auto-generated method stub
-        
     }
 
     @Override
-    public void editContact(Contact cntctToEdit) {
+    public void editContact(final Contact cntctToEdit) {
         // TODO Auto-generated method stub
-        
     }
 
+    @Override
+    public Optional<Date> makeDate(final String stringToConvert) throws ParseException {
+        if (stringToConvert.isEmpty()) {
+            return Optional.empty();
+        } else {
+            return Optional.of(this.formatter.parse(stringToConvert));
+        }
+    }
+
+    @Override
+    public String makeStringFromDate(final Date dateToConvert) {
+        return this.formatter.format(dateToConvert);
+    }
 }
