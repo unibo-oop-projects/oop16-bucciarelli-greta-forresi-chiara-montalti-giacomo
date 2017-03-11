@@ -96,8 +96,9 @@ public class RoomMateImpl implements RoomMate, Serializable {
         return this.phoneNumber;
     }
 
+    @Override
     public Date getBirthDay() {
-        return birthDay;
+        return this.birthDay;
     }
 
     @Override
@@ -137,7 +138,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
                 && this.getFiscalCode().equals(((RoomMate) obj).getFiscalCode())
                 && this.getPhoneNumber().equals(((RoomMate) obj).getPhoneNumber())
                 && this.getRoom().equals(((RoomMate) obj).getRoom())
-                //&& this.getMansions().equals(((RoomMate) obj).getMansions())
+                // && this.getMansions().equals(((RoomMate) obj).getMansions())
                 && this.getBirthDay().equals(((RoomMate) obj).getBirthDay());
     }
 

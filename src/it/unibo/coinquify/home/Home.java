@@ -1,6 +1,5 @@
 package it.unibo.coinquify.home;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -17,12 +16,6 @@ public interface Home {
      * @return the list of all room mates
      */
     Set<RoomMate> getRoomMates();
-
-    /**
-     * 
-     * @return the list of all names of room mates
-     */
-    List<String> getNames();
 
     /**
      * Delete a room mate from home.

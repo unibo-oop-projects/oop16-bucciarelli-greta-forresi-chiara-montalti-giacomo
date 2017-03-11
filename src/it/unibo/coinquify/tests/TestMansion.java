@@ -13,6 +13,8 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
+import javax.naming.OperationNotSupportedException;
+
 import org.junit.Assert;
 
 import it.unibo.coinquify.home.Room;
@@ -85,7 +87,7 @@ public class TestMansion {
                         marioRossi);
                 Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
-                assertTrue(e.getClass().equals(IllegalArgumentException.class));
+                assertTrue(e.getClass().equals(OperationNotSupportedException.class));
             }
 
             assertEquals(marioRossi.getMansions().size(), 1);
