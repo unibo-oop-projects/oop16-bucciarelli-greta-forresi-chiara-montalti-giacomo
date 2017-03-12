@@ -28,7 +28,7 @@ public interface TelephoneBookController {
 
     List<Contact> getAllContacts();
 
-    void saveCSV(JFrame parentFrame, String[]nameOfFields, List<Contact> listToSave);
+    void saveCSV(JFrame parentFrame, List<String> listOfArguments, List<Contact> listToSave);
 
     void removeContact(Contact cntctToRemove);
 

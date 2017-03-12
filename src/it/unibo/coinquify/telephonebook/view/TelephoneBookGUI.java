@@ -8,7 +8,9 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -199,6 +201,9 @@ public class TelephoneBookGUI implements PaneGUI {
         JFrame jf = new JFrame();
         JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
+        List<String> listOfArguments = PhoneUtils.getArrayOfFields();
+        List<String> obj = PhoneUtils.getArrayOfFields(); 
+        obj.addAll(Arrays.asList("Modifica", "Elimina"));
 
         if (list.isEmpty()) {
             JOptionPane.showMessageDialog(jf, "Nessun contatto trovato per '" + title + "'");
@@ -209,10 +214,7 @@ public class TelephoneBookGUI implements PaneGUI {
             mainJPanel.add(jp, BorderLayout.CENTER);
             jf.add(mainJPanel);
 
-            String[] obj = { "Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
-                    "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro", "Modifica", "Elimina" };
-
-            DefaultTableModel tableModel = new DefaultTableModel(obj, 0) {
+            DefaultTableModel tableModel = new DefaultTableModel(obj.toArray(), 0) {
                 /**
                  * 
                  */
@@ -227,7 +229,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
             for (Contact contact : list) {
 
-                final Action ModifyContact = new AbstractAction() {
+                final Action modifyContact = new AbstractAction() {
 
                     /**
                      * 
@@ -239,7 +241,7 @@ public class TelephoneBookGUI implements PaneGUI {
                         controller.editContact(list.get(Integer.parseInt(arg0.getActionCommand())));
                     }
                 };
-                ButtonColumn bcModify = new ButtonColumn(table, ModifyContact, 9);
+                ButtonColumn bcModify = new ButtonColumn(table, modifyContact, 9);
                 bcModify.setMnemonic(KeyEvent.VK_D);
 
                 final Action deleteContact = new AbstractAction() {
@@ -275,7 +277,7 @@ public class TelephoneBookGUI implements PaneGUI {
             mainJPanel.add(jp, BorderLayout.SOUTH);
             JButton exportCSV = new JButton("Esporta in CSV");
             exportCSV.addActionListener(e -> {
-                this.controller.saveCSV(jf, obj, list);
+                this.controller.saveCSV(jf, listOfArguments, list);
             });
             jp.add(exportCSV);
 

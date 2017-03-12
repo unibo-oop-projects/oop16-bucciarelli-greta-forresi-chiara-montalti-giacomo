@@ -49,7 +49,7 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
-    public void saveCSV(final JFrame frameToLock, final String[] nameOfFields, final List<Contact> listToSave) {
+    public void saveCSV(final JFrame frameToLock, final List<String> nameOfFields, final List<Contact> listToSave) {
         JFileChooser c = new JFileChooser();
         // Demonstrate "Save" dialog:
         int rVal = c.showSaveDialog(frameToLock);
