@@ -4,13 +4,11 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.utils.Pair;
 
 /**
  * Home implementation.
@@ -53,12 +51,6 @@ public class HomeImpl implements Home {
     @Override
     public void addRoomMate(final RoomMate roomMate) {
         this.roomMates.add(roomMate);
-    }
-
-    @Override
-    public Map<RoomMate, Set<Pair<RoomMate, Double>>> getBalance() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     @Override

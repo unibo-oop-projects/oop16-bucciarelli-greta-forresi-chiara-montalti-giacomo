@@ -4,6 +4,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import org.junit.Test;
+
 import it.unibo.coinquify.utils.Time;
 import it.unibo.coinquify.utils.TimeImpl;
 
@@ -15,7 +17,7 @@ public class TestTime {
     /**
      * test time.
      */
-    @org.junit.Test
+    @Test
     public void testTime() {
         final Time t1 = new TimeImpl(10, 0);
         final Time t2 = new TimeImpl(10, 10);

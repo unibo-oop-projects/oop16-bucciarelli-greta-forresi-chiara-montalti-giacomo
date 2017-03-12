@@ -4,7 +4,6 @@ package it.unibo.coinquify.mansionsmng.model;
  * MansionType of home.
  */
 public enum MansionType {
-    //TODO SET TEXT LOCALE
     /**
      * bathroom(s) clean.
      */

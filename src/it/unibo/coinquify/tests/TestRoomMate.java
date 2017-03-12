@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 import org.junit.Assert;
+import org.junit.Test;
 
 import it.unibo.coinquify.home.Home;
 import it.unibo.coinquify.home.HomeImpl;
@@ -46,7 +47,7 @@ public class TestRoomMate {
      * 
      * @TestMansion with jUnit
      */
-    @org.junit.Test
+    @Test
     public void testSingleRoomMate() {
         final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
         try {
@@ -73,7 +74,7 @@ public class TestRoomMate {
     /**
      * @TestMansion home functions.
      */
-    @org.junit.Test
+    @Test
     public void testHome() {
         try {
             final Home home = new HomeImpl();
