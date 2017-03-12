@@ -29,7 +29,7 @@ public class ContactImpl implements Contact, Serializable {
                 || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
                 || (homeNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
                 || (workNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (fiscalCode.length() > Constants.FISCALCODE_LENGTH)) {
+                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH)) {
             throw new IllegalArgumentException();
         }
         this.name = name;
