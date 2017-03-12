@@ -12,11 +12,13 @@ import java.util.Locale;
 import java.util.Optional;
 
 import org.junit.Assert;
+import org.junit.Test;
 
 import it.unibo.coinquify.calendar.controller.CalendarController;
 import it.unibo.coinquify.calendar.controller.CalendarControllerImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.TimeImpl;
 
 /**
@@ -33,7 +35,7 @@ public class TestEvent {
     /**
      * TEST single event.
      */
-    @org.junit.Test
+    @Test
     public void testSingleEvent() {
         final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
 
@@ -58,9 +60,10 @@ public class TestEvent {
     /**
      * test calendar.
      */
-    @org.junit.Test
+    @Test
     public void testCalendar() {
         try {
+            Messages.getMessages().setCurrentLocale(new Locale("it", "IT"));
             final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
             final CalendarController controller = new CalendarControllerImpl();
             final Event gita = new EventImpl(dateFormat.parse("10/03/2018"), dateFormat.parse("12/03/2018"),

@@ -68,10 +68,7 @@ public class HomeGUI extends JFrame {
                 calendar, new MansionManagerGUI(this.home.getRoomMates(), this), telephoneBook, new ShoppingListGUI(),
                 new BalanceGUI(this.home.getRoomMates()), noticeboard));
 
-        // TODO balance e bacheca
-
-        // now add every panels a tab to home gui
-        // TODO tabbedPane.setMnemonicAt(0, KeyEvent.VK_1);
+        // now add every panels a tab to home guis
         this.panels.forEach(p -> tabbedPane.addTab(p.getName(), p.getPanel()));
 
         this.addWindowListener(new java.awt.event.WindowAdapter() {

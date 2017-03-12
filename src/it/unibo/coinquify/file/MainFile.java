@@ -32,7 +32,6 @@ public final class MainFile {
             try {
                 return f.createNewFile();
             } catch (Exception e) {
-                // TODO
                 e.printStackTrace();
                 return false;
             } 

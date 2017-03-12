@@ -16,6 +16,7 @@ import java.util.Set;
 import javax.naming.OperationNotSupportedException;
 
 import org.junit.Assert;
+import org.junit.Test;
 
 import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
@@ -34,7 +35,7 @@ public class TestMansion {
     /**
      * test a single mansion.
      */
-    @org.junit.Test
+    @Test
     public void testSingleMansion() {
         final Mansion spesa = new MansionImpl(MansionType.SHOPPING, new TimeImpl(9, 0), new TimeImpl(10, 2),
                 DayOfWeek.FRIDAY);
@@ -47,7 +48,7 @@ public class TestMansion {
     /**
      * test room mate mansions.
      */
-    @org.junit.Test
+    @Test
     public void testRoomMateMansion() {
         final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
 

@@ -1,11 +1,9 @@
 package it.unibo.coinquify.home;
 
-import java.util.Map;
 import java.util.Set;
 
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.utils.Pair;
 
 /**
  * Principal home inferface.
@@ -33,13 +31,6 @@ public interface Home {
      *            to add
      */
     void addRoomMate(RoomMate roomMate);
-
-    /**
-     * The balance for every room mate.
-     * 
-     * @return the balance map for every room mate
-     */
-    Map<RoomMate, Set<Pair<RoomMate, Double>>> getBalance();
 
     /**
      * Set home mansion manager gui.

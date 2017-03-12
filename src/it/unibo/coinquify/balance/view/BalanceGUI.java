@@ -17,7 +17,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.utils.Pair;
 import it.unibo.coinquify.utils.PaneGUI;
 
 public class BalanceGUI implements PaneGUI {
@@ -26,7 +25,7 @@ public class BalanceGUI implements PaneGUI {
     private JPanel centerPanel;
     private JLabel labelTitle;
     private List<RoomMate> listRoomMate;
-    private Map<RoomMate, Set<Pair<RoomMate, Double>>> listaDebiti;
+    private Map<RoomMate, RoomMate> listaDebiti;
 
     public BalanceGUI(final Set<RoomMate> roomMates) {
         this.listaDebiti = new HashMap<>();

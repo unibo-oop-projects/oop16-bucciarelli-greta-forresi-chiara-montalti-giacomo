@@ -12,10 +12,7 @@ public final class Messages {
 
     private Locale currentLocale;
     private ResourceBundle resourceBoundle;
-
-    private static class MessagesLazy {
-        private static final Messages SINGLETON = new Messages();
-    }
+    private static final Messages SINGLETON = new Messages();
 
     private Messages() {
     }
@@ -57,6 +54,6 @@ public final class Messages {
      * @return Singleton of messages
      */
     public static Messages getMessages() {
-        return MessagesLazy.SINGLETON;
+        return SINGLETON;
     }
 }
