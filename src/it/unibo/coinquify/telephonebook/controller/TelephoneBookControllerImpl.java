@@ -67,12 +67,12 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     @Override
     public void removeContact(final Contact cntctToRemove) {
-        // TODO Auto-generated method stub
+        System.out.println("Remove" + cntctToRemove.getName());
     }
 
     @Override
     public void editContact(final Contact cntctToEdit) {
-        // TODO Auto-generated method stub
+        System.out.println("Edit " + cntctToEdit.getName());
     }
 
     @Override

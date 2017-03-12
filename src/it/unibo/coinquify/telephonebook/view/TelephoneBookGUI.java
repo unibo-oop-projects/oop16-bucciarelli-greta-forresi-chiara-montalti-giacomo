@@ -3,6 +3,8 @@ package it.unibo.coinquify.telephonebook.view;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -12,6 +14,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Properties;
 
+import javax.swing.AbstractAction;
+import javax.swing.Action;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
@@ -22,6 +26,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.text.DateFormatter;
+import javax.xml.crypto.dsig.keyinfo.KeyValue;
 
 import org.jdatepicker.impl.DateComponentFormatter;
 import org.jdatepicker.impl.JDatePanelImpl;
@@ -34,6 +39,7 @@ import it.unibo.coinquify.telephonebook.controller.TelephoneBookController;
 import it.unibo.coinquify.telephonebook.controller.TelephoneBookControllerImpl;
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.ContactImpl;
+import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.DateLabelFormatter;
 import it.unibo.coinquify.utils.JTextFieldLimit;
 import it.unibo.coinquify.utils.PaneGUI;
@@ -220,17 +226,44 @@ public class TelephoneBookGUI implements PaneGUI {
             JXTable table = new JXTable(tableModel);
 
             for (Contact contact : list) {
-                JButton edit = new JButton("Modifica");
-                edit.addActionListener(e -> {
-                    editContact(contact);
-                });
+
+                final Action ModifyContact = new AbstractAction() {
+
+                    /**
+                     * 
+                     */
+                    private static final long serialVersionUID = 1L;
+
+                    @Override
+                    public void actionPerformed(final ActionEvent arg0) {
+                        controller.editContact(list.get(Integer.parseInt(arg0.getActionCommand())));
+                    }
+                };
+                ButtonColumn bcModify = new ButtonColumn(table, ModifyContact, 9);
+                bcModify.setMnemonic(KeyEvent.VK_D);
+
+                final Action deleteContact = new AbstractAction() {
+
+                    /**
+                     * 
+                     */
+                    private static final long serialVersionUID = 1L;
+
+                    @Override
+                    public void actionPerformed(final ActionEvent arg0) {
+                        controller.removeContact(list.get(Integer.parseInt(arg0.getActionCommand())));
+                    }
+                };
+                ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, 10);
+                bcRemove.setMnemonic(KeyEvent.VK_D);
+
                 // TODO QUI ATTENZIONE ALLA DATA
                 Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
                         contact.getPhoneNumber(),
                         (contact.getBirthday().isPresent()
                                 ? this.controller.makeStringFromDate(contact.getBirthday().get()) : ""),
                         contact.getAddress(), contact.getEmail(), contact.getHomePhoneNumber(),
-                        contact.getWorkPhoneNumber() };
+                        contact.getWorkPhoneNumber(), "Modifica", "Elimina" };
                 // TODO Aggiungi modifica ed elimina
                 tableModel.addRow(contactObj);
             }
