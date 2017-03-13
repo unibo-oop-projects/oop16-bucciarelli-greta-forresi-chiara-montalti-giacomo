@@ -5,16 +5,14 @@ import java.util.List;
 import it.unibo.coinquify.balance.model.Debt;
 
 /**
- *
+ * 
  *
  */
 public interface Strategy {
 
     /**
-     * 
-     *refresh the list. 
-     *
      * @param listDebts 
+     * @param listRoomMate
      */
     void refresh(List<Debt> listDebts);
 }

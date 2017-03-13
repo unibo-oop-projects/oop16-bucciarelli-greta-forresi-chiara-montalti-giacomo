@@ -13,6 +13,5 @@ public class Strategyimpl implements Strategy {
     @Override
     public void refresh(final List<Debt> listDebts) {
 
-
     }
 }

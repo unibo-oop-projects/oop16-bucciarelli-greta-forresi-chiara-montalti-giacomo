@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -31,22 +32,24 @@ public class BalanceGUI implements PaneGUI {
     private final JPanel southPanel;
     private final JPanel centerPanel;
     private final JLabel labelTitle;
+    private final JPanel centerPanelShow;
     private final Strategy strategy;
-    private final List<RoomMate> listRoomMate;
+    private final Set<RoomMate> setRoomMate;
     private final List<Debt> listDebts;
     private final JComboBox<Object> roomMateBoxCreditor;
 
-    /**.
-     * new Balance GUI
+    /**
+     * . new Balance GUI
      * 
      * @param roomMates 
      */
     public BalanceGUI(final Set<RoomMate> roomMates) {
 
         this.strategy = new Strategyimpl();
-        this.listRoomMate = new ArrayList<>(roomMates);
-        this.roomMateBoxCreditor = new JComboBox<>(listRoomMate.toArray());
+        this.setRoomMate = roomMates;
+        this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
         this.listDebts = new ArrayList<>();
+        this.centerPanelShow = new JPanel();
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
@@ -55,7 +58,6 @@ public class BalanceGUI implements PaneGUI {
         this.southPanel.setLayout(new FlowLayout());
         this.centerPanel.setLayout(new GridLayout(1, 2));
         this.mainPanel.setLayout(new BorderLayout());
-
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
@@ -84,6 +86,7 @@ public class BalanceGUI implements PaneGUI {
 
         btRefresh.addActionListener(e -> {
             this.strategy.refresh(listDebts);
+
         });
     }
 
@@ -99,7 +102,7 @@ public class BalanceGUI implements PaneGUI {
         final JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
         final JButton btOk = new JButton("Ok");
 
-        final JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(listRoomMate.toArray());
+        final JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(setRoomMate.toArray());
         panelAdd.setLayout(new BorderLayout());
         centerPanelAdd.setLayout(new GridLayout(4, 2));
         southPanelAdd.setLayout(new FlowLayout());
@@ -155,7 +158,6 @@ public class BalanceGUI implements PaneGUI {
 
         btOk.addActionListener(e -> {
             frame.dispose();
-
         });
 
         btRefresh.addActionListener(e -> {
@@ -169,10 +171,23 @@ public class BalanceGUI implements PaneGUI {
     }
 
     private void refreshPanel() {
+        centerPanelShow.removeAll();
+        this.strategy.refresh(listDebts);
 
-//        for (final Debt d : listDebts) {
-//
-//        }
+        if (this.listDebts.isEmpty()) {
+            this.centerPanelShow.add(new Label("NON CI SONO DEBITI"));
+        } else {
+
+            for (final Debt d : listDebts) {
+                this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()));
+                this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€"), Label.LEFT));
+                this.centerPanelShow.add(new Label(d.getDescription()), Label.LEFT);
+            }
+
+        }
+
+        this.centerPanelShow.repaint();
+        this.centerPanelShow.validate();
     }
 
     @Override
