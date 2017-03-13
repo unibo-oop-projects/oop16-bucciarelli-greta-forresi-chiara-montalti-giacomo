@@ -22,7 +22,7 @@ import it.unibo.coinquify.utils.PaneGUI;
 
 /**
  *
- *
+ *Balance of the house.
  */
 public class BalanceGUI implements PaneGUI {
 
@@ -52,7 +52,7 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
-        this.labelTitle = new JLabel("**BILANCIO DELLA CASA**");
+        this.labelTitle = new JLabel(Messages.getMessages().getString("BALANCE_NAME"));
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
         this.southPanel.setLayout(new FlowLayout());
         this.centerPanel.setLayout(new GridLayout(1, 2));
@@ -65,9 +65,9 @@ public class BalanceGUI implements PaneGUI {
     }
 
     private void mainDisplay() {
-        final JButton btRefresh = new JButton("Aggiorna");
-        final JButton btShowDebts = new JButton("Mostra i conti in sospeso");
-        final JButton btAdd = new JButton("Aggiungi un conto");
+        final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH"));
+        final JButton btShowDebts = new JButton(Messages.getMessages().getString("SHOW_OUTSTANDING_DEBTS"));
+        final JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_DEBT"));
 
         this.southPanel.add(btAdd);
         this.southPanel.add(btRefresh);
@@ -93,7 +93,7 @@ public class BalanceGUI implements PaneGUI {
      * Display for the add.
      */
     private void addDebtDisplay() {
-        final JFrame frame = new JFrame("Aggiungi un Debito");
+        final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_DEBT"));
         final JPanel panelAdd = new JPanel();
         final JPanel centerPanelAdd = new JPanel();
         final JPanel southPanelAdd = new JPanel();
@@ -109,13 +109,13 @@ public class BalanceGUI implements PaneGUI {
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         southPanelAdd.add(btOk);
 
-        centerPanelAdd.add(new JLabel("Ceditore: ", Label.RIGHT));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(roomMateBoxCreditor.getSelectedItem()))));
 
-        centerPanelAdd.add(new JLabel("Debitore: ", Label.RIGHT));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
 
-        centerPanelAdd.add(new JLabel("Quanto? ", Label.RIGHT));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("HOW_MUCH"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
 
         centerPanelAdd.add(new JLabel("Descrizione: ", Label.RIGHT));
@@ -125,7 +125,7 @@ public class BalanceGUI implements PaneGUI {
 
             this.creditor.addDebt(new DebtImpl(textDescription.getText(), (RoomMate) roomMateBoxDebitor.getSelectedItem(),
                     Double.valueOf(textDebt.getText())));
-            System.out.println("LISTA:" + this.creditor.getListDebt());
+            //System.out.println("LISTA:" + this.creditor.getListDebt());
             frame.dispose();
         });
 
@@ -139,11 +139,11 @@ public class BalanceGUI implements PaneGUI {
      * Show the current Debts.
      */
     private void showDebtDisplay() {
-        final JFrame frame = new JFrame("Debiti");
+        final JFrame frame = new JFrame(Messages.getMessages().getString("DEBTS"));
         final JPanel panelAdd = new JPanel();
         final JPanel centerPanelAdd = new JPanel();
         final JPanel southPanelAdd = new JPanel();
-        final JButton btRefresh = new JButton("Aggiorna");
+        final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH"));
         final JButton btOk = new JButton("Ok");
 
         panelAdd.setLayout(new BorderLayout());
@@ -151,9 +151,9 @@ public class BalanceGUI implements PaneGUI {
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
-        centerPanelAdd.add(new JLabel("Debitore"));
-        centerPanelAdd.add(new JLabel("Debito"));
-        centerPanelAdd.add(new JLabel("Descrizione"));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR")));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBT")));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DESCRIPTION")));
         southPanelAdd.add(btRefresh);
         southPanelAdd.add(btOk);
 
@@ -177,13 +177,13 @@ public class BalanceGUI implements PaneGUI {
 
         if (this.creditor.getListDebt().isEmpty()) {
             System.out.println("ciao");
-            this.centerPanelShow.add(new Label("NON CI SONO DEBITI"));
+            this.centerPanelShow.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_DEBTS")));
         } else {
             System.out.println("ciao1");
             for (final Debt d : this.creditor.getListDebt()) {
-                this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()));
-                this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€"), Label.LEFT));
-                this.centerPanelShow.add(new Label(d.getDescription()), Label.LEFT);
+                this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()), false);
+                this.centerPanelShow.add(new JLabel(String.valueOf(d.getQuantity() + "€"), Label.LEFT));
+                this.centerPanelShow.add(new JLabel(d.getDescription()), Label.LEFT);
             }
 
         }
