@@ -11,7 +11,10 @@ import it.unibo.coinquify.balance.model.Debt;
 public interface Strategy {
 
     /**
-     * @param listDebts
+     * 
+     *refresh the list. 
+     *
+     * @param listDebts 
      */
     void refresh(List<Debt> listDebts);
 }

@@ -41,10 +41,12 @@ public class ShoppingListGUI implements PaneGUI {
     private ShoppingList listShoppingItem;
     private Strategy strategy;
 
-    /**
+    /**.
      * New ShoppingListGUI
-     * @throws ClassNotFoundException
-     * @throws IOException
+     * 
+     * @throws ClassNotFoundException 
+     * @throws IOException 
+     * 
      */
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
 
@@ -207,7 +209,7 @@ public class ShoppingListGUI implements PaneGUI {
     /*
      * Refresh the panel with the Updates
      */
-    public void refreshbt() {
+    private void refreshbt() {
 
         this.panel.removeAll();
         this.strategy.refresh(this.mapShoppingList, this.listShoppingItem.getItems());

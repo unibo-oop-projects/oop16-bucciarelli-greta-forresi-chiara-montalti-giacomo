@@ -5,9 +5,7 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 import javax.swing.JButton;
@@ -20,7 +18,6 @@ import javax.swing.JTextField;
 import it.unibo.coinquify.balance.model.Debt;
 import it.unibo.coinquify.balance.model.DebtImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
-import it.unibo.coinquify.utils.Pair;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -28,21 +25,21 @@ import it.unibo.coinquify.utils.PaneGUI;
  *
  */
 public class BalanceGUI implements PaneGUI {
-    
-    private static final int TEXT_LENGHT_DEFAULT =15;
-    private JPanel mainPanel;
-    private JPanel southPanel;
-    private JPanel centerPanel;
-    private JLabel labelTitle;
-    private Strategy strategy;
-    private List<RoomMate> listRoomMate;
-    private List<Debt> listDebts;
-    JComboBox<Object> roomMateBoxCreditor;
 
-    /**
+    private static final int TEXT_LENGHT_DEFAULT = 15;
+    private final JPanel mainPanel;
+    private final JPanel southPanel;
+    private final JPanel centerPanel;
+    private final JLabel labelTitle;
+    private final Strategy strategy;
+    private final List<RoomMate> listRoomMate;
+    private final List<Debt> listDebts;
+    private final JComboBox<Object> roomMateBoxCreditor;
+
+    /**.
      * new Balance GUI
      * 
-     * @param roomMates
+     * @param roomMates 
      */
     public BalanceGUI(final Set<RoomMate> roomMates) {
 
@@ -50,7 +47,6 @@ public class BalanceGUI implements PaneGUI {
         this.strategy = new Strategyimpl();
         this.listRoomMate = new ArrayList<>(roomMates);
         this.roomMateBoxCreditor = new JComboBox<>(listRoomMate.toArray());
-        this.listDebts = new ArrayList<>();
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
@@ -64,21 +60,13 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
 
-        // TODO: quando ci sarà il file
-
-        // if (ItemFile.read(filetxt).isEmpty()) {
-        // this.listaSpesa = new HashMap<>();
-        // } else {
-        // this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
-        // }
-
         this.mainDisplay();
     }
 
     private void mainDisplay() {
-        JButton btRefresh = new JButton("Aggiorna");
-        JButton btShowDebts = new JButton("Mostra i conti in sospeso");
-        JButton btAdd = new JButton("Aggiungi un conto");
+        final JButton btRefresh = new JButton("Aggiorna");
+        final JButton btShowDebts = new JButton("Mostra i conti in sospeso");
+        final JButton btAdd = new JButton("Aggiungi un conto");
 
         this.southPanel.add(btAdd);
         this.southPanel.add(btRefresh);
@@ -87,11 +75,11 @@ public class BalanceGUI implements PaneGUI {
         this.centerPanel.add(btShowDebts);
 
         btAdd.addActionListener(e -> {
-            this.AddDebtDisplay();
+            this.addDebtDisplay();
         });
 
         btShowDebts.addActionListener(e -> {
-            this.ShowDebtDisplay();
+            this.showDebtDisplay();
         });
 
         btRefresh.addActionListener(e -> {
@@ -100,18 +88,18 @@ public class BalanceGUI implements PaneGUI {
     }
 
     /**
-     * 
+     * Display for the add.
      */
-    private void AddDebtDisplay() {
-        JFrame frame = new JFrame("Aggiungi un Debito");
-        JPanel panelAdd = new JPanel();
-        JPanel centerPanelAdd = new JPanel();
-        JPanel southPanelAdd = new JPanel();
-        JTextField textDebt = new JTextField(TEXT_LENGHT_DEFAULT);
-        JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
-        JButton btOk = new JButton("Ok");
+    private void addDebtDisplay() {
+        final JFrame frame = new JFrame("Aggiungi un Debito");
+        final JPanel panelAdd = new JPanel();
+        final JPanel centerPanelAdd = new JPanel();
+        final JPanel southPanelAdd = new JPanel();
+        final JTextField textDebt = new JTextField(TEXT_LENGHT_DEFAULT);
+        final JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
+        final JButton btOk = new JButton("Ok");
 
-        JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(listRoomMate.toArray());
+        final JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(listRoomMate.toArray());
         panelAdd.setLayout(new BorderLayout());
         centerPanelAdd.setLayout(new GridLayout(4, 2));
         southPanelAdd.setLayout(new FlowLayout());
@@ -144,23 +132,24 @@ public class BalanceGUI implements PaneGUI {
     }
 
     /**
-     * 
+     * Show the current Debts.
      */
-    private void ShowDebtDisplay() {
-        JFrame frame = new JFrame("Debiti");
-        JPanel panelAdd = new JPanel();
-        JPanel centerPanelAdd = new JPanel();
-        JPanel southPanelAdd = new JPanel();
-        JButton btRefresh = new JButton("Aggiorna");
-        JButton btOk = new JButton("Ok");
+    private void showDebtDisplay() {
+        final JFrame frame = new JFrame("Debiti");
+        final JPanel panelAdd = new JPanel();
+        final JPanel centerPanelAdd = new JPanel();
+        final JPanel southPanelAdd = new JPanel();
+        final JButton btRefresh = new JButton("Aggiorna");
+        final JButton btOk = new JButton("Ok");
 
         panelAdd.setLayout(new BorderLayout());
-        centerPanelAdd.setLayout(new GridLayout(listDebts.size(), 2));
+        centerPanelAdd.setLayout(new GridLayout(listDebts.size(), 3));
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         centerPanelAdd.add(new JLabel("Debitore"));
         centerPanelAdd.add(new JLabel("Debito"));
+        centerPanelAdd.add(new JLabel("Descrizione"));
         southPanelAdd.add(btRefresh);
         southPanelAdd.add(btOk);
 
@@ -171,7 +160,7 @@ public class BalanceGUI implements PaneGUI {
 
         btRefresh.addActionListener(e -> {
             this.refreshPanel();
-        }); 
+        });
 
         frame.add(panelAdd);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
@@ -180,7 +169,10 @@ public class BalanceGUI implements PaneGUI {
     }
 
     private void refreshPanel() {
- //aggiornamento del pannello
+
+//        for (final Debt d : listDebts) {
+//
+//        }
     }
 
     @Override

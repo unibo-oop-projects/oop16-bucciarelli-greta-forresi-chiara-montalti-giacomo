@@ -10,21 +10,21 @@ import com.itextpdf.text.DocumentException;
 import it.unibo.coinquify.shoppinglist.model.Item;
 
 /**
- * @author Greta
+ *
  *
  */
 public interface Strategy {
 
     /**
-     * @param lCheck
-     * @param lItem
+     * @param lCheck 
+     * @param lItem 
      */
-    void refresh(final Map<JCheckBox, Integer> lCheck, final List<Item> lItem);
+    void refresh(Map<JCheckBox, Integer> lCheck, List<Item> lItem);
 
     /**
-     * @throws FileNotFoundException
-     * @throws DocumentException
-     * @throws IOException
+     * @throws FileNotFoundException 
+     * @throws DocumentException 
+     * @throws IOException 
      */
     void createPDF() throws FileNotFoundException, DocumentException, IOException;
 }
