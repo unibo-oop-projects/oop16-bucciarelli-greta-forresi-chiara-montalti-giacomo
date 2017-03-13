@@ -7,19 +7,16 @@ import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.Properties;
 
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -27,14 +24,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.text.DateFormatter;
-import javax.xml.crypto.dsig.keyinfo.KeyValue;
 
-import org.jdatepicker.impl.DateComponentFormatter;
 import org.jdatepicker.impl.JDatePanelImpl;
 import org.jdatepicker.impl.JDatePickerImpl;
 import org.jdatepicker.impl.UtilDateModel;
-import org.jdesktop.swingx.JXDatePicker;
 import org.jdesktop.swingx.JXTable;
 
 import it.unibo.coinquify.telephonebook.controller.TelephoneBookController;
@@ -44,16 +37,18 @@ import it.unibo.coinquify.telephonebook.model.ContactImpl;
 import it.unibo.coinquify.utils.ButtonColumn;
 import it.unibo.coinquify.utils.DateLabelFormatter;
 import it.unibo.coinquify.utils.JTextFieldLimit;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
-
-import org.jdatepicker.*;
 
 public class TelephoneBookGUI implements PaneGUI {
 
     private JPanel panel;
     private TelephoneBookController controller;
+    private static final int NUMBEROFFIELD = 9;
+    private static final int NUMBEROFCOLUMN = 2;
+    private static final int WIDTHOFSEARCHBAR = 20;
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
@@ -65,7 +60,7 @@ public class TelephoneBookGUI implements PaneGUI {
         // Adding searchbox
         JPanel temp = new JPanel();
         JButton search = new JButton("Cerca");
-        JTextField stringToSearch = new JTextField(20);
+        JTextField stringToSearch = new JTextField(WIDTHOFSEARCHBAR);
         JButton clearTextBox = new JButton("Resetta");
         temp.add(new JLabel("Omnisearch:"));
         temp.add(stringToSearch);
@@ -102,7 +97,7 @@ public class TelephoneBookGUI implements PaneGUI {
                 this.viewContacts(this.controller.getAllContacts(), "Tutti i contatti");
             } catch (ParseException e1) {
                 // TODO Auto-generated catch block
-                JOptionPane.showMessageDialog(panel, "Problema con la data!");
+                JOptionPane.showMessageDialog(panel, "Problema con il parsing della data!");
             }
         });
         temp.add(viewAll);
@@ -114,62 +109,65 @@ public class TelephoneBookGUI implements PaneGUI {
      * 
      */
     private void addNewContact() {
-        JFrame frameNewContact = new JFrame();
+        final JFrame frameNewContact = new JFrame();
         frameNewContact.setTitle("Aggiungi nuovo contatto");
-        JPanel mainJp = new JPanel();
+        final JPanel mainJp = new JPanel();
         mainJp.setLayout(new BorderLayout());
 
-        JPanel jp = new JPanel();
-        jp.setLayout(new GridLayout(9, 2));
+        final JPanel jpRowsOfTextBox = new JPanel();
+        jpRowsOfTextBox.setLayout(new GridLayout(NUMBEROFFIELD, NUMBEROFCOLUMN));
 
-        mainJp.add(jp, BorderLayout.CENTER);
+        mainJp.add(jpRowsOfTextBox, BorderLayout.CENTER);
 
         frameNewContact.add(mainJp);
 
-        jp.add(new JLabel("Nome: "));
-        JTextField name = new JTextField(4);
-        jp.add(name);
+        jpRowsOfTextBox.add(new JLabel("Nome: "));
+        final JTextField name = new JTextField(4);
+        jpRowsOfTextBox.add(name);
 
-        jp.add(new JLabel("Cognome: "));
-        JTextField surname = new JTextField(4);
-        jp.add(surname);
+        jpRowsOfTextBox.add(new JLabel("Cognome: "));
+        final JTextField surname = new JTextField(4);
+        jpRowsOfTextBox.add(surname);
 
-        jp.add(new JLabel("Numero telefonico: "));
-        JTextField phoneNumber = PhoneUtils.getPhoneNumberJTextField();
-        jp.add(phoneNumber);
+        jpRowsOfTextBox.add(new JLabel("Numero telefonico: "));
+        final JTextField phoneNumber = PhoneUtils.getPhoneNumberJTextField();
+        jpRowsOfTextBox.add(phoneNumber);
 
-        jp.add(new JLabel("Indirizzo: "));
-        JTextField address = new JTextField(4);
-        jp.add(address);
+        jpRowsOfTextBox.add(new JLabel("Indirizzo: "));
+        final JTextField address = new JTextField(4);
+        jpRowsOfTextBox.add(address);
 
-        UtilDateModel model = new UtilDateModel();
         Properties p = new Properties();
-        p.put("text.today", "Oggi");
-        p.put("text.month", "Mese");
-        p.put("text.year", "Anno");
+        p.put("text.today", "Today");
+        p.put("text.month", "Month");
+        p.put("text.year", "Year");
+        Locale.setDefault(Messages.getMessages().getCurrentLocale());
+        // set locale in base a quello scelto dall'utente
+        UtilDateModel model = new UtilDateModel();
+        // TODO model.setDate(2012, 12, 10); model.setSelected(true); nel
+        // modifica coinqui
         JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
-
         JDatePickerImpl birthday = new JDatePickerImpl(datePanel, new DateLabelFormatter());
-        jp.add(new JLabel("Data di Nascita: "));
-        jp.add(birthday);
+        jpRowsOfTextBox.add(new JLabel("Data di Nascita: "));
+        jpRowsOfTextBox.add(birthday);
 
-        jp.add(new JLabel("Email: "));
+        jpRowsOfTextBox.add(new JLabel("Email: "));
         JTextField email = new JTextField(4);
-        jp.add(email);
+        jpRowsOfTextBox.add(email);
 
-        jp.add(new JLabel("Codice Fiscale: "));
+        jpRowsOfTextBox.add(new JLabel("Codice Fiscale: "));
         JTextField fiscalCode = new JTextField(4);
         fiscalCode.setDocument(new JTextFieldLimit(16)); // To limit the number
                                                          // of characterss
-        jp.add(fiscalCode);
+        jpRowsOfTextBox.add(fiscalCode);
 
-        jp.add(new JLabel("Numero di Casa: "));
+        jpRowsOfTextBox.add(new JLabel("Numero di Casa: "));
         JTextField homePhoneNumber = PhoneUtils.getPhoneNumberJTextField();
-        jp.add(homePhoneNumber);
+        jpRowsOfTextBox.add(homePhoneNumber);
 
-        jp.add(new JLabel("Numero del Lavoro: "));
+        jpRowsOfTextBox.add(new JLabel("Numero del Lavoro: "));
         JTextField workPhoneNumber = PhoneUtils.getPhoneNumberJTextField();
-        jp.add(workPhoneNumber);
+        jpRowsOfTextBox.add(workPhoneNumber);
 
         JButton addContact = new JButton("Aggiungi");
         addContact.addActionListener(e -> {
@@ -178,7 +176,6 @@ public class TelephoneBookGUI implements PaneGUI {
                 this.controller.addContact(new ContactImpl(name.getText(), surname.getText(), fiscalCode.getText(),
                         phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                         homePhoneNumber.getText(), workPhoneNumber.getText()));
-                // TODO QUI LANCIA ECCEZIONE SE DATA NON E' PRESENTE
                 JOptionPane.showMessageDialog(frameNewContact, "Contatto inserito!");
                 frameNewContact.dispose();
             } catch (PhoneNumberPresentException e1) {
@@ -202,8 +199,10 @@ public class TelephoneBookGUI implements PaneGUI {
         JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
         List<String> listOfArguments = PhoneUtils.getArrayOfFields();
-        List<String> obj = PhoneUtils.getArrayOfFields(); 
+        List<String> obj = PhoneUtils.getArrayOfFields();
         obj.addAll(Arrays.asList("Modifica", "Elimina"));
+
+        jf.setTitle("Ricerca in rubrica");
 
         if (list.isEmpty()) {
             JOptionPane.showMessageDialog(jf, "Nessun contatto trovato per '" + title + "'");
@@ -238,7 +237,12 @@ public class TelephoneBookGUI implements PaneGUI {
 
                     @Override
                     public void actionPerformed(final ActionEvent arg0) {
-                        controller.editContact(list.get(Integer.parseInt(arg0.getActionCommand())));
+                        int parsedIndex = Integer.parseInt(arg0.getActionCommand());
+                        if (parsedIndex < list.size()) {
+                            controller.editContact(list.get(parsedIndex));
+                            editContact(list.get(parsedIndex)); // TODO RIPRENDI
+                                                                // DA QUA
+                        }
                     }
                 };
                 ButtonColumn bcModify = new ButtonColumn(table, modifyContact, 9);
@@ -253,7 +257,14 @@ public class TelephoneBookGUI implements PaneGUI {
 
                     @Override
                     public void actionPerformed(final ActionEvent arg0) {
-                        controller.removeContact(list.get(Integer.parseInt(arg0.getActionCommand())));
+                        int parsedIndex = Integer.parseInt(arg0.getActionCommand());
+                        if (parsedIndex < list.size()) {
+                            if (JOptionPane.showConfirmDialog(jf, "Verrà eliminato il contatto, continuare?",
+                                    "Sicuro di voler cancellare?",
+                                    JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                                controller.removeContact(list.get(parsedIndex));
+                            }
+                        }
                     }
                 };
                 ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, 10);
@@ -293,6 +304,7 @@ public class TelephoneBookGUI implements PaneGUI {
     }
 
     private void editContact(final Contact toEdit) {
+        // TODO Da fare edit
         JFrame jf = new JFrame();
         JPanel jp = new JPanel();
         JPanel mainJp = new JPanel();

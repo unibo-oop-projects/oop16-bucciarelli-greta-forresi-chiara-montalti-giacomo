@@ -17,5 +17,5 @@ public interface TelephoneBook {
 
     void loadAll() throws ClassNotFoundException, IOException;
 
-    void saveToCSV(String path, String[] nameOfColumns, List<Contact> contactToSave);
+    void saveToCSV(String path, List<String> nameOfFields, List<Contact> contactToSave);
 }

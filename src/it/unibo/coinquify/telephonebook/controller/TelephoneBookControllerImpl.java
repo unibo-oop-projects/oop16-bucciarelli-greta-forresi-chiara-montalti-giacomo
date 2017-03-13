@@ -1,5 +1,6 @@
 package it.unibo.coinquify.telephonebook.controller;
 
+import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -52,11 +53,10 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     public void saveCSV(final JFrame frameToLock, final List<String> nameOfFields, final List<Contact> listToSave) {
         JFileChooser c = new JFileChooser();
         // Demonstrate "Save" dialog:
+        c.setSelectedFile(new File("contacts.csv"));
         int rVal = c.showSaveDialog(frameToLock);
         if (rVal == JFileChooser.APPROVE_OPTION) {
-            System.out.println(c.getSelectedFile().getName());
-            System.out.println(c.getCurrentDirectory().toString());
-            // TODO this.model.
+            this.model.saveToCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(), nameOfFields, listToSave);
         }
         if (rVal == JFileChooser.CANCEL_OPTION) {
             System.out.println("You pressed cancel");
@@ -67,6 +67,7 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     @Override
     public void removeContact(final Contact cntctToRemove) {
+        //TODO prima controllare se la quick esiste, nel caso passarlo rimuoverlo e toglierlo anche da quick
         System.out.println("Remove" + cntctToRemove.getName());
     }
 

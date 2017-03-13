@@ -62,7 +62,7 @@ public class TelephoneBookImpl implements TelephoneBook {
     }
 
     @Override
-    public void saveToCSV(final String path, final String[] nameOfColumns, final List<Contact> contactToSave) {
-        // TODO Auto-generated method stub
+    public void saveToCSV(final String path, final List<String> nameOfColumns, final List<Contact> contactToSave) {
+        System.out.println(path + nameOfColumns + contactToSave);
     }
 }
