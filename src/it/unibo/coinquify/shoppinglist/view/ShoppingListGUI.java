@@ -204,10 +204,10 @@ public class ShoppingListGUI implements PaneGUI {
         return this.mainPanel;
     }
 
-    /*
-     * Refresh the panel with the Updates
+    /**
+     * Refresh the panel with the Updates.
      */
-    public void refreshbt() {
+    private void refreshbt() {
 
         this.panel.removeAll();
         this.strategy.refresh(this.mapShoppingList, this.listShoppingItem.getItems());

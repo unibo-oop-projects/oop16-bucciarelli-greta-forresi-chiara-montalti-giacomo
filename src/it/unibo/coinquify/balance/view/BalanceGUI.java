@@ -42,15 +42,15 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
-        
-        //TODO: quando ci sarà il file
-       
-//        if (ItemFile.read(filetxt).isEmpty()) {
-//            this.listaSpesa = new HashMap<>();
-//        } else {
-//            this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
-//        }
-        
+
+        // TODO: quando ci sarà il file
+
+        // if (ItemFile.read(filetxt).isEmpty()) {
+        // this.listaSpesa = new HashMap<>();
+        // } else {
+        // this.listaSpesa = new HashMap<>(ItemFile.read(filetxt));
+        // }
+
         this.mainDisplay();
     }
 
@@ -61,7 +61,7 @@ public class BalanceGUI implements PaneGUI {
         JComboBox<Object> roomMateBoxCreditor = new JComboBox<>(listRoomMate.toArray());
         this.southPanel.add(btAdd);
         this.southPanel.add(btRefresh);
-        
+
         this.centerPanel.add(roomMateBoxCreditor);
         this.centerPanel.add(btShowDebts);
 
@@ -100,9 +100,12 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
 
         btOk.addActionListener(e -> {
-//            Pair<RoomMate, Double> tmp1 = new Pair<>(roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText()));
-//            Set<Pair<RoomMate, Double>> tmp = new HashSet<>(tmp1);
-//            this.listaDebiti.put((RoomMate)roomMateBoxDebitor.getSelectedItem(), tmp );
+            // Pair<RoomMate, Double> tmp1 = new
+            // Pair<>(roomMateBoxDebitor.getSelectedItem(),
+            // Double.valueOf(textDebt.getText()));
+            // Set<Pair<RoomMate, Double>> tmp = new HashSet<>(tmp1);
+            // this.listaDebiti.put((RoomMate)roomMateBoxDebitor.getSelectedItem(),
+            // tmp );
             frame.dispose();
         });
 
@@ -113,13 +116,13 @@ public class BalanceGUI implements PaneGUI {
     }
 
     private void ShowDebtDisplay() {
-        JFrame frame = new JFrame("Debiti");
-        JPanel panelAdd = new JPanel();
-        JPanel centerPanelAdd = new JPanel();
-        JPanel southPanelAdd = new JPanel();
-        JButton btDelete = new JButton("Elimina");
-        JButton btOk = new JButton("Ok");
-        
+        final JFrame frame = new JFrame("Debiti");
+        final JPanel panelAdd = new JPanel();
+        final JPanel centerPanelAdd = new JPanel();
+        final JPanel southPanelAdd = new JPanel();
+        final JButton btDelete = new JButton("Elimina");
+        final JButton btOk = new JButton("Ok");
+
         panelAdd.setLayout(new BorderLayout());
         centerPanelAdd.setLayout(new GridLayout(listaDebiti.size(), 2));
         southPanelAdd.setLayout(new FlowLayout());
@@ -127,18 +130,18 @@ public class BalanceGUI implements PaneGUI {
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         centerPanelAdd.add(new JLabel("Debitore"));
         centerPanelAdd.add(new JLabel("Debito"));
-       
+
         southPanelAdd.add(btOk);
         southPanelAdd.add(btDelete);
-        
-        btOk.addActionListener(e->{
-            
+
+        btOk.addActionListener(e -> {
+
         });
-        
-        btDelete.addActionListener(e->{
-            
+
+        btDelete.addActionListener(e -> {
+
         });
-        
+
         frame.add(panelAdd);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         frame.setVisible(true);
