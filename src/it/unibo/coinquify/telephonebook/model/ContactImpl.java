@@ -96,4 +96,9 @@ public class ContactImpl implements Contact, Serializable {
         return this.workPhoneNumber;
     }
 
+    @Override
+    public String toString() {
+        return this.name + this.surname + this.phoneNumber + this.fiscalCode + this.birthday + this.address + this.email + this.homePhoneNumber + this.workPhoneNumber;
+    }
+
 }

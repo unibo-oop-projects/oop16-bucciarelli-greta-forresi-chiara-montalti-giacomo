@@ -142,10 +142,8 @@ public class TelephoneBookGUI implements PaneGUI {
         p.put("text.month", "Month");
         p.put("text.year", "Year");
         Locale.setDefault(Messages.getMessages().getCurrentLocale());
-        // set locale in base a quello scelto dall'utente
         UtilDateModel model = new UtilDateModel();
-        // TODO model.setDate(2012, 12, 10); model.setSelected(true); nel
-        // modifica coinqui
+        // TODO model.setDate(2012, 12, 10); model.setSelected(true); nel modifica coinqui
         JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
         JDatePickerImpl birthday = new JDatePickerImpl(datePanel, new DateLabelFormatter());
         jpRowsOfTextBox.add(new JLabel("Data di Nascita: "));

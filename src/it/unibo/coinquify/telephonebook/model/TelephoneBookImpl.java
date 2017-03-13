@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 import it.unibo.coinquify.file.PhoneBookFile;
+import it.unibo.coinquify.utils.CsvFileWriter;
 
 public class TelephoneBookImpl implements TelephoneBook {
     private List<Contact> database;
@@ -63,6 +64,11 @@ public class TelephoneBookImpl implements TelephoneBook {
 
     @Override
     public void saveToCSV(final String path, final List<String> nameOfColumns, final List<Contact> contactToSave) {
+        CsvFileWriter.writeCsvFile(path, nameOfColumns, contactToSave);
         System.out.println(path + nameOfColumns + contactToSave);
+    }
+
+    public String toString() {
+        return this.database.toString();
     }
 }

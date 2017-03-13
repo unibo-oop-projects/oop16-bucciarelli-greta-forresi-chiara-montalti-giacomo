@@ -50,13 +50,19 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
-    public void saveCSV(final JFrame frameToLock, final List<String> nameOfFields, final List<Contact> listToSave) {
+    public void saveCSV(final JFrame frameToLock, final List<String> nameOfFields, final List<Contact> listToSave)
+            throws IllegalArgumentException {
+        if (frameToLock == null || nameOfFields == null || nameOfFields.isEmpty() || listToSave == null
+                || listToSave.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
         JFileChooser c = new JFileChooser();
         // Demonstrate "Save" dialog:
         c.setSelectedFile(new File("contacts.csv"));
         int rVal = c.showSaveDialog(frameToLock);
         if (rVal == JFileChooser.APPROVE_OPTION) {
-            this.model.saveToCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(), nameOfFields, listToSave);
+            this.model.saveToCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(), nameOfFields,
+                    listToSave);
         }
         if (rVal == JFileChooser.CANCEL_OPTION) {
             System.out.println("You pressed cancel");
@@ -67,7 +73,8 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     @Override
     public void removeContact(final Contact cntctToRemove) {
-        //TODO prima controllare se la quick esiste, nel caso passarlo rimuoverlo e toglierlo anche da quick
+        // TODO prima controllare se la quick esiste, nel caso passarlo
+        // rimuoverlo e toglierlo anche da quick
         System.out.println("Remove" + cntctToRemove.getName());
     }
 
