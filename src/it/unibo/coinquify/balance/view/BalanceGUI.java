@@ -11,6 +11,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -22,7 +23,7 @@ import it.unibo.coinquify.utils.PaneGUI;
 
 /**
  *
- *Balance of the house.
+ * Balance of the house.
  */
 public class BalanceGUI implements PaneGUI {
 
@@ -40,7 +41,7 @@ public class BalanceGUI implements PaneGUI {
     /**
      * . new Balance GUI
      * 
-     * @param roomMates 
+     * @param roomMates
      */
     public BalanceGUI(final Set<RoomMate> roomMates) {
 
@@ -122,10 +123,13 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
-
-            this.creditor.addDebt(new DebtImpl(textDescription.getText(), (RoomMate) roomMateBoxDebitor.getSelectedItem(),
-                    Double.valueOf(textDebt.getText())));
-            //System.out.println("LISTA:" + this.creditor.getListDebt());
+            if (Double.valueOf(textDebt.getText()) < 0
+                    || roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
+                JOptionPane.showMessageDialog(this.centerPanel, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
+            } else {
+                this.creditor.addDebt(new DebtImpl(textDescription.getText(),
+                        (RoomMate) roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText())));
+            }
             frame.dispose();
         });
 
