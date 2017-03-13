@@ -20,10 +20,21 @@ public interface ShoppingList {
      */
     void addItem(Item item);
 
-    void updateItem(final Item item, final ItemImpl itemImpl);
+    /**
+     * @param item 
+     * @param itemImpl 
+     */
+    void updateItem(Item item, ItemImpl itemImpl);
 
+    /**
+     * @param item 
+     */
     void remove(Item item);
 
+    /** 
+     * Remove all Elements.
+     * 
+     */
     void removeAll();
 
 }

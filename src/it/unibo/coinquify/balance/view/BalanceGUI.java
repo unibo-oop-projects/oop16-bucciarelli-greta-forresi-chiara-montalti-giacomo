@@ -13,7 +13,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.xml.ws.handler.MessageContext;
 
 import it.unibo.coinquify.balance.model.Debt;
 import it.unibo.coinquify.balance.model.DebtImpl;
@@ -35,7 +34,6 @@ public class BalanceGUI implements PaneGUI {
     private final JPanel centerPanelShow;
     private final Strategy strategy;
     private final Set<RoomMate> setRoomMate;
-   // private final List<Debt> listDebts;
     private final RoomMate creditor;
     private final JComboBox<Object> roomMateBoxCreditor;
 
@@ -196,7 +194,6 @@ public class BalanceGUI implements PaneGUI {
 
     @Override
     public JPanel getPanel() {
-
         return this.mainPanel;
     }
 

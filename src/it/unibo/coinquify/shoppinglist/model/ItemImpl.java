@@ -3,7 +3,7 @@ package it.unibo.coinquify.shoppinglist.model;
 import java.io.Serializable;
 
 /**
- * Item Class
+ * Item Class.
  */
 public class ItemImpl implements Item, Serializable {
 
@@ -45,6 +45,7 @@ public class ItemImpl implements Item, Serializable {
         this.quantity = quantity;
     }
 
+    @Override
     public String toString() {
         return this.getItem() + "\n" + this.getQuantity();
     }

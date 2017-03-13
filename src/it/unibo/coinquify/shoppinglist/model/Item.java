@@ -6,13 +6,29 @@ package it.unibo.coinquify.shoppinglist.model;
 
 public interface Item {
 
+    /**
+     * @return the Item
+     */
     String getItem();
 
+    /**
+     * @return Quantity
+     */
     String getQuantity();
 
-    void setItem(final String item);
+    /**
+     * @param item 
+     */
+    void setItem(String item);
 
-    void setQuantty(final String quantity);
-    
+    /**
+     * @param quantity 
+     *
+     */
+    void setQuantty(String quantity);
+
+    /**
+     * @return the String of the Item
+     */
     String toString();
 }
