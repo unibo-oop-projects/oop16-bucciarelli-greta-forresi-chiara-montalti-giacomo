@@ -43,10 +43,10 @@ public class BalanceGUI implements PaneGUI {
      */
     public BalanceGUI(final Set<RoomMate> roomMates) {
 
-        this.listDebts = new ArrayList<>();
         this.strategy = new Strategyimpl();
         this.listRoomMate = new ArrayList<>(roomMates);
         this.roomMateBoxCreditor = new JComboBox<>(listRoomMate.toArray());
+        this.listDebts = new ArrayList<>();
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();

@@ -54,6 +54,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
         this.listDebts = new ArrayList<>();
     }
 
+    @Override
     public List<Debt> getListDebts() {
         return listDebts;
     }
@@ -103,6 +104,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
         return this.phoneNumber;
     }
 
+    @Override
     public Date getBirthDay() {
         return birthDay;
     }
@@ -144,7 +146,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
                 && this.getFiscalCode().equals(((RoomMate) obj).getFiscalCode())
                 && this.getPhoneNumber().equals(((RoomMate) obj).getPhoneNumber())
                 && this.getRoom().equals(((RoomMate) obj).getRoom())
-                //&& this.getMansions().equals(((RoomMate) obj).getMansions())
+                // && this.getMansions().equals(((RoomMate) obj).getMansions())
                 && this.getBirthDay().equals(((RoomMate) obj).getBirthDay());
     }
 
@@ -162,12 +164,12 @@ public class RoomMateImpl implements RoomMate, Serializable {
     }
 
     @Override
-    public void addDebt(Debt debt) {
+    public void addDebt(final Debt debt) {
         this.listDebts.add(debt);
     }
 
     @Override
-    public void removeDebt(Debt debt) {
+    public void removeDebt(final Debt debt) {
         this.listDebts.remove(debt);
     }
 }

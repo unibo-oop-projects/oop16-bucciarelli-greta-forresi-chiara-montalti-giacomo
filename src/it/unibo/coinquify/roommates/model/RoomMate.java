@@ -100,14 +100,19 @@ public interface RoomMate extends Person {
     /**
      * add a new debt.
      * 
-     * @param debt
+     * @param debt 
      */
     void addDebt(Debt debt);
 
     /**
      * remove debt.
      * 
-     * @param debt
+     * @param debt 
      */
     void removeDebt(Debt debt);
+
+    /**
+     * @return the list of the debts
+     */
+    List<Debt> getListDebts();
 }
