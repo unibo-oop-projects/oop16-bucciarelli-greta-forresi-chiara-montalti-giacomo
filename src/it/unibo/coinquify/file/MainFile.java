@@ -16,6 +16,7 @@ public final class MainFile {
     public static void checkResources() {
         createDirIfNotExist(FilePathsConstants.DIR_PATH);
         FilePathsConstants.getFiles().forEach(MainFile::createFileIfNotExist);
+        // TODO populate with file già preparati
 
     }
 
