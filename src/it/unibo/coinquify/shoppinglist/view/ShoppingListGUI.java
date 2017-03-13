@@ -24,6 +24,7 @@ import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -232,7 +233,7 @@ public class ShoppingListGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Lista della spesa";
+        return Messages.getMessages().getString("SHOPPING_LIST_NAME");
     }
 
 }

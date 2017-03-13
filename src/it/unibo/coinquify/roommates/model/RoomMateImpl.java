@@ -55,11 +55,6 @@ public class RoomMateImpl implements RoomMate, Serializable {
     }
 
     @Override
-    public List<Debt> getListDebts() {
-        return listDebts;
-    }
-
-    @Override
     public String getName() {
         return this.name;
     }
@@ -160,7 +155,7 @@ public class RoomMateImpl implements RoomMate, Serializable {
     @Override
     public List<Debt> getListDebt() {
         // TODO Auto-generated method stub
-        return null;
+        return this.listDebts;
     }
 
     @Override

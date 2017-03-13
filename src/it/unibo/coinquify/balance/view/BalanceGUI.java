@@ -4,8 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 import javax.swing.JButton;
@@ -15,10 +13,12 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.xml.ws.handler.MessageContext;
 
 import it.unibo.coinquify.balance.model.Debt;
 import it.unibo.coinquify.balance.model.DebtImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -35,7 +35,8 @@ public class BalanceGUI implements PaneGUI {
     private final JPanel centerPanelShow;
     private final Strategy strategy;
     private final Set<RoomMate> setRoomMate;
-    private final List<Debt> listDebts;
+   // private final List<Debt> listDebts;
+    private final RoomMate creditor;
     private final JComboBox<Object> roomMateBoxCreditor;
 
     /**
@@ -48,7 +49,7 @@ public class BalanceGUI implements PaneGUI {
         this.strategy = new Strategyimpl();
         this.setRoomMate = roomMates;
         this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
-        this.listDebts = new ArrayList<>();
+        this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
         this.centerPanelShow = new JPanel();
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
@@ -85,7 +86,7 @@ public class BalanceGUI implements PaneGUI {
         });
 
         btRefresh.addActionListener(e -> {
-            this.strategy.refresh(listDebts);
+            this.refreshPanel();
 
         });
     }
@@ -116,15 +117,17 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(new JLabel("Debitore: ", Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
 
-        centerPanelAdd.add(new JLabel("Quanto?", Label.RIGHT));
+        centerPanelAdd.add(new JLabel("Quanto? ", Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
 
         centerPanelAdd.add(new JLabel("Descrizione: ", Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
-            this.listDebts.add(new DebtImpl(textDescription.getText(), (RoomMate) roomMateBoxDebitor.getSelectedItem(),
+
+            this.creditor.addDebt(new DebtImpl(textDescription.getText(), (RoomMate) roomMateBoxDebitor.getSelectedItem(),
                     Double.valueOf(textDebt.getText())));
+            System.out.println("LISTA:" + this.creditor.getListDebt());
             frame.dispose();
         });
 
@@ -146,7 +149,7 @@ public class BalanceGUI implements PaneGUI {
         final JButton btOk = new JButton("Ok");
 
         panelAdd.setLayout(new BorderLayout());
-        centerPanelAdd.setLayout(new GridLayout(listDebts.size(), 3));
+        centerPanelAdd.setLayout(new GridLayout(this.creditor.getListDebt().size(), 3));
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
@@ -172,13 +175,14 @@ public class BalanceGUI implements PaneGUI {
 
     private void refreshPanel() {
         centerPanelShow.removeAll();
-        this.strategy.refresh(listDebts);
+        this.strategy.refresh(this.creditor.getListDebt());
 
-        if (this.listDebts.isEmpty()) {
+        if (this.creditor.getListDebt().isEmpty()) {
+            System.out.println("ciao");
             this.centerPanelShow.add(new Label("NON CI SONO DEBITI"));
         } else {
-
-            for (final Debt d : listDebts) {
+            System.out.println("ciao1");
+            for (final Debt d : this.creditor.getListDebt()) {
                 this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()));
                 this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€"), Label.LEFT));
                 this.centerPanelShow.add(new Label(d.getDescription()), Label.LEFT);
@@ -198,7 +202,7 @@ public class BalanceGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Bilancio della casa";
+        return Messages.getMessages().getString("BALANCE_NAME");
     }
 
 }

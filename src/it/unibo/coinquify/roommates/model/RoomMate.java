@@ -110,9 +110,4 @@ public interface RoomMate extends Person {
      * @param debt 
      */
     void removeDebt(Debt debt);
-
-    /**
-     * @return the list of the debts
-     */
-    List<Debt> getListDebts();
 }
