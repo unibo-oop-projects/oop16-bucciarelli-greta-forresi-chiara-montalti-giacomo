@@ -121,7 +121,7 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("HOW_MUCH"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
 
-        centerPanelAdd.add(new JLabel("Descrizione: ", Label.RIGHT));
+        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DESCRIPTION"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
@@ -153,11 +153,11 @@ public class BalanceGUI implements PaneGUI {
         final JPanel southPanelAdd = new JPanel();
         final JButton btReset = new JButton(Messages.getMessages().getString("DELETE"));
         final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH"));
-        final JButton btOk = new JButton("Ok");
+        final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
 
         panelAdd.setLayout(new BorderLayout());
         northPanelAdd.setLayout(new GridLayout(1, 3));
-        centerPanelAdd.setLayout(new GridLayout(0, 3));
+        centerPanelAdd.setLayout(new GridLayout(this.creditor.getListDebt().size(), 3));
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.NORTH, northPanelAdd);
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
@@ -200,8 +200,8 @@ public class BalanceGUI implements PaneGUI {
             System.out.println(this.creditor.getListDebt());
             for (final Debt d : this.creditor.getListDebt()) {
                 this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()), false);
-                this.centerPanelShow.add(new JLabel(String.valueOf(d.getQuantity() + "€"), Label.LEFT));
-                this.centerPanelShow.add(new JLabel(d.getDescription()), Label.LEFT);
+                this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€"), Label.CENTER));
+                this.centerPanelShow.add(new Label(d.getDescription()), Label.CENTER);
             }
 
         }

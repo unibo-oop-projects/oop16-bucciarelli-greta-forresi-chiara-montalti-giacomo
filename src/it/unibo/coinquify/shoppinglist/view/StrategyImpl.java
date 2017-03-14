@@ -20,6 +20,7 @@ import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 import it.unibo.coinquify.file.FilePathsConstants;
 import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.utils.Messages;
 
 /**
  *
@@ -96,7 +97,7 @@ public class StrategyImpl implements Strategy {
         font2.setSize(FONT_2);
 
         documentPDF.add(new Paragraph("\n"));
-        final Paragraph title = new Paragraph("LISTA DELLA SPESA", font2);
+        final Paragraph title = new Paragraph(Messages.getMessages().getString("SHOPPING_LIST_NAME"), font2);
         title.setAlignment(Element.ALIGN_CENTER);
         documentPDF.add(title);
         documentPDF.add(new Paragraph("\n"));
@@ -107,7 +108,7 @@ public class StrategyImpl implements Strategy {
             documentPDF.add(para);
         }
 
-        final Paragraph author = new Paragraph("Creato da Coinquify", font2);
+        final Paragraph author = new Paragraph(Messages.getMessages().getString("CREATE_COINQUIFY"), font2);
         font2.setSize(10);
         author.setAlignment(Element.ALIGN_CENTER);
         documentPDF.add(new Paragraph("\n"));
