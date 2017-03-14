@@ -4,13 +4,21 @@ import java.io.IOException;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.DayOfWeek;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import it.unibo.coinquify.calendar.model.Event;
+import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.home.Room;
+import it.unibo.coinquify.mansionsmng.model.MansionImpl;
+import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
+import it.unibo.coinquify.utils.TimeImpl;
 
 /**
  * Final classe that populates all file for demo.
@@ -21,8 +29,13 @@ public final class Populates {
 
     /**
      * populates all.
+     * 
+     * @throws ParseException
+     *             if there're problems in parsing
+     * @throws IOException
+     *             if there're problems in io
      */
-    public static void all() {
+    public static void all() throws IOException, ParseException {
         Populates.roomMates();
         Populates.events();
         Populates.mansions();
@@ -42,27 +55,33 @@ public final class Populates {
 
     }
 
-    private static void roomMates() {
+    private static void roomMates() throws IOException, ParseException {
         final Set<RoomMate> roomMates = new HashSet<>();
         final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
-        try {
-            roomMates.add(new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332323233", dateFormat.parse("01/02/1989")));
-            roomMates.add(new RoomMateImpl("Giorgia", "Giorgi", "GGARSS00A01H501B", Room.B, "3332323233", dateFormat.parse("02/03/1993")));
-        } catch (ParseException e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
-        }
-        try {
-            RoomMatesFile.writeRoomMates(roomMates);
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
+        roomMates.add(new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332323233",
+                dateFormat.parse("01/02/1989")));
+        roomMates.add(new RoomMateImpl("Giorgia", "Giorgi", "GGARSS00A01H501B", Room.B, "3332323233",
+                dateFormat.parse("02/03/1993")));
+        roomMates.add(new RoomMateImpl("Mattia", "Matti", "MMAMSS00A01H501B", Room.C, "33323423233",
+                dateFormat.parse("02/09/1992")));
+        RoomMatesFile.writeRoomMates(roomMates);
     }
 
-    private static void events() {
-        // TODO Auto-generated method stub
+    // CHECKSTYLE:OFF: checkstyle:magicnumber
+    private static void events() throws IOException, ParseException {
+        final List<Event> events = new ArrayList<>();
+        final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
+        events.add(new EventImpl(dateFormat.parse("15/04/2017"), dateFormat.parse("15/04/2017"), new TimeImpl(20, 0),
+                new TimeImpl(23, 0), "Pizzata", null, "Cesena"));
+        events.add(new EventImpl(dateFormat.parse("18/04/2017"), dateFormat.parse("18/04/2017"), new TimeImpl(12, 0),
+                new TimeImpl(14, 30), "Idraulico", null, "Casa"));
+        events.add(new EventImpl(dateFormat.parse("20/04/2017"), dateFormat.parse("20/04/2017"), new TimeImpl(21, 0),
+                new TimeImpl(22, 0), "Riunione di condominio", null, "Studio amministratore"));
+        events.add(new EventImpl(dateFormat.parse("21/04/2017"), dateFormat.parse("21/04/2017"), new TimeImpl(20, 0),
+                new TimeImpl(23, 0), "Cena", "cena con i nostri amici", "Casa"));
+        EventFile.writeEvents(events);
     }
+    // CHECKSTYLE:ON: checkstyle:magicnumber
 
     private static void phoneBook() {
         // TODO Auto-generated method stub
@@ -72,7 +91,24 @@ public final class Populates {
         // TODO Auto-generated method stub
     }
 
-    private static void mansions() {
-        // TODO Auto-generated method stub
+    // CHECKSTYLE:OFF: checkstyle:magicnumber
+    private static void mansions() throws IOException {
+        final Set<RoomMate> roomMates = RoomMatesFile.readRoomMates();
+
+        ((RoomMate) roomMates.toArray()[0]).addMansion(
+                new MansionImpl(MansionType.BATHROOM_CLEAN, new TimeImpl(8, 0), new TimeImpl(9, 20), DayOfWeek.MONDAY));
+        ((RoomMate) roomMates.toArray()[1]).addMansion(
+                new MansionImpl(MansionType.BILLS, new TimeImpl(8, 30), new TimeImpl(9, 20), DayOfWeek.MONDAY));
+        ((RoomMate) roomMates.toArray()[2]).addMansion(
+                new MansionImpl(MansionType.SHOPPING, new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.MONDAY));
+        
+        ((RoomMate) roomMates.toArray()[0]).addMansion(
+                new MansionImpl(MansionType.KITCHEN_CLEAN, new TimeImpl(8, 0), new TimeImpl(9, 20), DayOfWeek.SUNDAY));
+        ((RoomMate) roomMates.toArray()[1]).addMansion(
+                new MansionImpl(MansionType.LIVING_ROOM_CLEAN, new TimeImpl(8, 30), new TimeImpl(9, 20), DayOfWeek.TUESDAY));
+        ((RoomMate) roomMates.toArray()[2]).addMansion(
+                new MansionImpl(MansionType.OTHERS, new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.FRIDAY));
+        RoomMatesFile.writeRoomMates(roomMates);
     }
+    // CHECKSTYLE:ON: checkstyle:magicnumber
 }

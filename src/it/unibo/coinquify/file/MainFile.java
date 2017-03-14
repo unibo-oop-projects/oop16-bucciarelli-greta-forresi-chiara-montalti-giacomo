@@ -1,6 +1,8 @@
 package it.unibo.coinquify.file;
 
 import java.io.File;
+import java.io.IOException;
+import java.text.ParseException;
 
 /**
  * Main file resurces.
@@ -17,7 +19,12 @@ public final class MainFile {
         final boolean madeDir = createDirIfNotExist(FilePathsConstants.DIR_PATH);
         FilePathsConstants.getFiles().forEach(MainFile::createFileIfNotExist);
         if (madeDir) {
-            Populates.all();
+            try {
+                Populates.all();
+            } catch (IOException | ParseException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
         }
     }
 
