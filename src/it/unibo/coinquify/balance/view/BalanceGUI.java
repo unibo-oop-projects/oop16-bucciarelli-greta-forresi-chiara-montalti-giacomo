@@ -35,8 +35,8 @@ public class BalanceGUI implements PaneGUI {
     private final JPanel centerPanelShow;
     private final Strategy strategy;
     private final Set<RoomMate> setRoomMate;
-    private final RoomMate creditor;
-    private final JComboBox<Object> roomMateBoxCreditor;
+    private RoomMate creditor;
+    private JComboBox<Object> roomMateBoxCreditor;
 
     /**
      * . new Balance GUI
@@ -48,7 +48,8 @@ public class BalanceGUI implements PaneGUI {
         this.strategy = new Strategyimpl();
         this.setRoomMate = roomMates;
         this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
-        this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
+       // this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
+        this.refreshCreditor();
         this.centerPanelShow = new JPanel();
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
@@ -70,6 +71,8 @@ public class BalanceGUI implements PaneGUI {
         final JButton btShowDebts = new JButton(Messages.getMessages().getString("SHOW_OUTSTANDING_DEBTS"));
         final JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_DEBT"));
 
+        this.refreshCreditor();
+
         this.southPanel.add(btAdd);
         this.southPanel.add(btRefresh);
 
@@ -77,16 +80,19 @@ public class BalanceGUI implements PaneGUI {
         this.centerPanel.add(btShowDebts);
 
         btAdd.addActionListener(e -> {
+            this.refreshCreditor();
             this.refreshPanel();
             this.addDebtDisplay();
         });
 
         btShowDebts.addActionListener(e -> {
+            this.refreshCreditor();
             this.refreshPanel();
             this.showDebtDisplay();
         });
 
         btRefresh.addActionListener(e -> {
+            this.refreshCreditor();
             this.refreshPanel();
 
         });
@@ -103,8 +109,9 @@ public class BalanceGUI implements PaneGUI {
         final JTextField textDebt = new JTextField(TEXT_LENGHT_DEFAULT);
         final JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
         final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
-
         final JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(setRoomMate.toArray());
+
+        this.refreshPanel();
         panelAdd.setLayout(new BorderLayout());
         centerPanelAdd.setLayout(new GridLayout(4, 2));
         southPanelAdd.setLayout(new FlowLayout());
@@ -113,7 +120,7 @@ public class BalanceGUI implements PaneGUI {
         southPanelAdd.add(btOk);
 
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
-        centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(roomMateBoxCreditor.getSelectedItem()))));
+        centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
 
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
@@ -125,6 +132,7 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
+            this.refreshCreditor();
             try {
                 if (Double.valueOf(textDebt.getText()) < 0) {
                     JOptionPane.showMessageDialog(this.centerPanel,
@@ -156,7 +164,6 @@ public class BalanceGUI implements PaneGUI {
     private void showDebtDisplay() {
         final JFrame frame = new JFrame(Messages.getMessages().getString("DEBTS"));
         final JPanel panelAdd = new JPanel();
-        final JPanel centerPanelAdd = new JPanel();
         final JPanel northPanelAdd = new JPanel();
         final JPanel southPanelAdd = new JPanel();
         final JButton btReset = new JButton(Messages.getMessages().getString("DELETE"));
@@ -165,10 +172,10 @@ public class BalanceGUI implements PaneGUI {
 
         panelAdd.setLayout(new BorderLayout());
         northPanelAdd.setLayout(new GridLayout(1, 3));
-        centerPanelAdd.setLayout(new GridLayout(this.creditor.getListDebt().size(), 3));
+        centerPanelShow.setLayout(new GridLayout(this.creditor.getListDebt().size(), 3));
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.NORTH, northPanelAdd);
-        panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
+        panelAdd.add(BorderLayout.CENTER, centerPanelShow);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         northPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR")));
         northPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBT")));
@@ -179,6 +186,7 @@ public class BalanceGUI implements PaneGUI {
 
         btReset.addActionListener(e -> {
             this.creditor.getListDebt().clear();
+            this.refreshPanel();
             System.out.println("Lista: " + this.creditor.getListDebt());
         });
 
@@ -196,20 +204,26 @@ public class BalanceGUI implements PaneGUI {
         frame.pack();
     }
 
-    private void refreshPanel() {
-        centerPanelShow.removeAll();
-        this.strategy.refresh(this.creditor.getListDebt());
+    private void refreshCreditor() {
+        this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
+        this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
+    }
 
+    private void refreshPanel() {
+        
+        centerPanelShow.removeAll();
+        this.refreshCreditor();
+        this.strategy.refresh(this.creditor.getListDebt());
+        
         if (this.creditor.getListDebt().isEmpty()) {
-            System.out.println("ciao");
-            this.centerPanelShow.add(new JLabel(Messages.getMessages().getString("THERE_ARE_NO_DEBTS")));
+            this.centerPanelShow.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_DEBTS")));
         } else {
 
-            System.out.println(this.creditor.getListDebt());
             for (final Debt d : this.creditor.getListDebt()) {
-                this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()), false);
-                this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€"), Label.CENTER));
-                this.centerPanelShow.add(new Label(d.getDescription()), Label.CENTER);
+
+                this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()));
+                this.centerPanelShow.add(new JLabel(String.valueOf(d.getQuantity() + "€")));
+                this.centerPanelShow.add(new JLabel(d.getDescription()));
             }
 
         }
