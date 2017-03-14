@@ -48,8 +48,7 @@ public class BalanceGUI implements PaneGUI {
         this.strategy = new Strategyimpl();
         this.setRoomMate = roomMates;
         this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
-       // this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
-        this.refreshCreditor();
+        this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
         this.centerPanelShow = new JPanel();
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
@@ -57,7 +56,7 @@ public class BalanceGUI implements PaneGUI {
         this.labelTitle = new JLabel(Messages.getMessages().getString("BALANCE_NAME"));
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
         this.southPanel.setLayout(new FlowLayout());
-        this.centerPanel.setLayout(new GridLayout(1, 2));
+        this.centerPanel.setLayout(new GridLayout(1, 3));
         this.mainPanel.setLayout(new BorderLayout());
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
@@ -69,17 +68,21 @@ public class BalanceGUI implements PaneGUI {
     private void mainDisplay() {
         final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH"));
         final JButton btShowDebts = new JButton(Messages.getMessages().getString("SHOW_OUTSTANDING_DEBTS"));
-        final JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_DEBT"));
+        final JButton btAddDebts = new JButton(Messages.getMessages().getString("ADD_NEW_DEBT"));
+        final JButton btShowLending = new JButton(Messages.getMessages().getString("SHOW_OUTSTANDING_LENDING"));
+        final JButton btAddLending = new JButton(Messages.getMessages().getString("ADD_NEW_LENDING"));
 
         this.refreshCreditor();
 
-        this.southPanel.add(btAdd);
+        this.southPanel.add(btAddDebts);
+        this.southPanel.add(btAddLending);
         this.southPanel.add(btRefresh);
 
         this.centerPanel.add(roomMateBoxCreditor);
         this.centerPanel.add(btShowDebts);
+        this.centerPanel.add(btShowLending);
 
-        btAdd.addActionListener(e -> {
+        btAddDebts.addActionListener(e -> {
             this.refreshCreditor();
             this.refreshPanel();
             this.addDebtDisplay();
@@ -210,11 +213,11 @@ public class BalanceGUI implements PaneGUI {
     }
 
     private void refreshPanel() {
-        
+
         centerPanelShow.removeAll();
         this.refreshCreditor();
         this.strategy.refresh(this.creditor.getListDebt());
-        
+
         if (this.creditor.getListDebt().isEmpty()) {
             this.centerPanelShow.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_DEBTS")));
         } else {
