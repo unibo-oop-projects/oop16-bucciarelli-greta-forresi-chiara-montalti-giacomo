@@ -1,6 +1,5 @@
 package it.unibo.coinquify.telephonebook.controller;
 
-import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -8,24 +7,20 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
-
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.TelephoneBook;
 import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
+import it.unibo.coinquify.utils.DateLabelFormatter;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     private TelephoneBook model;
-    private SimpleDateFormat formatter;
-    private static final String DATEPATTERN = "dd-MM-yyyy";
+    private SimpleDateFormat formatter = new DateLabelFormatter().getDateFormatter();
 
     public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException {
         this.model = new TelephoneBookImpl();
         this.model.loadAll();
-        this.formatter = new SimpleDateFormat(DATEPATTERN);
     }
 
     @Override

@@ -51,6 +51,8 @@ public class TelephoneBookGUI implements PaneGUI {
     private static final int NUMBEROFFIELD = 9;
     private static final int NUMBEROFCOLUMN = 2;
     private static final int WIDTHOFSEARCHBAR = 20;
+    private static final int MODIFYBUTTONPOSITIONINDEX = NUMBEROFFIELD;
+    private static final int DELETEBUTTONPOSITIONINDEX = MODIFYBUTTONPOSITIONINDEX + 1;
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
@@ -140,9 +142,9 @@ public class TelephoneBookGUI implements PaneGUI {
         jpRowsOfTextBox.add(address);
 
         Properties p = new Properties();
-        p.put("text.today", "Today");
-        p.put("text.month", "Month");
-        p.put("text.year", "Year");
+        p.put("text.today", "Oggi");
+        p.put("text.month", "Mese");
+        p.put("text.year", "Anno");
         Locale.setDefault(Messages.getMessages().getCurrentLocale());
         UtilDateModel model = new UtilDateModel();
         // TODO model.setDate(2012, 12, 10); model.setSelected(true); nel
@@ -246,7 +248,7 @@ public class TelephoneBookGUI implements PaneGUI {
                         }
                     }
                 };
-                ButtonColumn bcModify = new ButtonColumn(table, modifyContact, 9);
+                ButtonColumn bcModify = new ButtonColumn(table, modifyContact, MODIFYBUTTONPOSITIONINDEX);
                 bcModify.setMnemonic(KeyEvent.VK_D);
 
                 final Action deleteContact = new AbstractAction() {
@@ -268,17 +270,15 @@ public class TelephoneBookGUI implements PaneGUI {
                         }
                     }
                 };
-                ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, 10);
+                ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, DELETEBUTTONPOSITIONINDEX);
                 bcRemove.setMnemonic(KeyEvent.VK_D);
 
-                // TODO QUI ATTENZIONE ALLA DATA
                 Object[] contactObj = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
                         contact.getPhoneNumber(),
                         (contact.getBirthday().isPresent()
                                 ? this.controller.makeStringFromDate(contact.getBirthday().get()) : ""),
                         contact.getAddress(), contact.getEmail(), contact.getHomePhoneNumber(),
                         contact.getWorkPhoneNumber(), "Modifica", "Elimina" };
-                // TODO Aggiungi modifica ed elimina
                 tableModel.addRow(contactObj);
             }
             JScrollPane pane = new JScrollPane(table);
