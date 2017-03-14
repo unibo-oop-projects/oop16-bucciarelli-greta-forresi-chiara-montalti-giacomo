@@ -28,7 +28,7 @@ public interface TelephoneBookController {
 
     List<Contact> getAllContacts();
 
-    void saveCSV(JFrame parentFrame, List<String> listOfArguments, List<Contact> listToSave);
+    void saveCSV(String path, List<String> listOfArguments, List<Contact> listToSave) throws IllegalArgumentException, IOException;
 
     void removeContact(Contact cntctToRemove);
 

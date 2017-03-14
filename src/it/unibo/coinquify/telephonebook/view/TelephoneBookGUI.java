@@ -5,6 +5,7 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.Arrays;
@@ -17,6 +18,7 @@ import java.util.Properties;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.JButton;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -143,7 +145,8 @@ public class TelephoneBookGUI implements PaneGUI {
         p.put("text.year", "Year");
         Locale.setDefault(Messages.getMessages().getCurrentLocale());
         UtilDateModel model = new UtilDateModel();
-        // TODO model.setDate(2012, 12, 10); model.setSelected(true); nel modifica coinqui
+        // TODO model.setDate(2012, 12, 10); model.setSelected(true); nel
+        // modifica coinqui
         JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
         JDatePickerImpl birthday = new JDatePickerImpl(datePanel, new DateLabelFormatter());
         jpRowsOfTextBox.add(new JLabel("Data di Nascita: "));
@@ -286,7 +289,24 @@ public class TelephoneBookGUI implements PaneGUI {
             mainJPanel.add(jp, BorderLayout.SOUTH);
             JButton exportCSV = new JButton("Esporta in CSV");
             exportCSV.addActionListener(e -> {
-                this.controller.saveCSV(jf, listOfArguments, list);
+                try {
+                    JFileChooser c = new JFileChooser();
+                    // Demonstrate "Save" dialog:
+                    c.setSelectedFile(new File("contacts.csv"));
+                    int rVal = c.showSaveDialog(jf);
+                    if (rVal == JFileChooser.APPROVE_OPTION) {
+                        this.controller.saveCSV(
+                                c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
+                                listOfArguments, list);
+                        JOptionPane.showMessageDialog(jf, "Salvataggio Riuscito.");
+                    }
+                } catch (IllegalArgumentException e1) {
+                    JOptionPane.showMessageDialog(jf, "Argomenti invalidi!");
+                    e1.printStackTrace();
+                } catch (IOException e1) {
+                    JOptionPane.showMessageDialog(jf, "Impossibile salvare il file!");
+                    e1.printStackTrace();
+                }
             });
             jp.add(exportCSV);
 

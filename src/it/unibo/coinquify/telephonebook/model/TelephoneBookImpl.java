@@ -63,9 +63,8 @@ public class TelephoneBookImpl implements TelephoneBook {
     }
 
     @Override
-    public void saveToCSV(final String path, final List<String> nameOfColumns, final List<Contact> contactToSave) {
+    public void saveToCSV(final String path, final List<String> nameOfColumns, final List<Contact> contactToSave) throws IOException {
         CsvFileWriter.writeCsvFile(path, nameOfColumns, contactToSave);
-        System.out.println(path + nameOfColumns + contactToSave);
     }
 
     public String toString() {

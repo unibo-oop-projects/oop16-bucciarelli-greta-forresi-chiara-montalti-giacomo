@@ -50,25 +50,13 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
-    public void saveCSV(final JFrame frameToLock, final List<String> nameOfFields, final List<Contact> listToSave)
-            throws IllegalArgumentException {
-        if (frameToLock == null || nameOfFields == null || nameOfFields.isEmpty() || listToSave == null
-                || listToSave.isEmpty()) {
+    public void saveCSV(final String path, final List<String> nameOfFields, final List<Contact> listToSave)
+            throws IllegalArgumentException, IOException {
+        if (nameOfFields == null || nameOfFields.isEmpty() || listToSave == null || listToSave.isEmpty()) {
             throw new IllegalArgumentException();
+        } else {
+            this.model.saveToCSV(path, nameOfFields, listToSave);
         }
-        JFileChooser c = new JFileChooser();
-        // Demonstrate "Save" dialog:
-        c.setSelectedFile(new File("contacts.csv"));
-        int rVal = c.showSaveDialog(frameToLock);
-        if (rVal == JFileChooser.APPROVE_OPTION) {
-            this.model.saveToCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(), nameOfFields,
-                    listToSave);
-        }
-        if (rVal == JFileChooser.CANCEL_OPTION) {
-            System.out.println("You pressed cancel");
-        }
-        // TODO Metterci controlli sui file passati?
-
     }
 
     @Override
