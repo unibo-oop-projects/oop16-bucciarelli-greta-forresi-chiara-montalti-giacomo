@@ -6,6 +6,7 @@ import java.io.Serializable;
  * Time class.
  */
 public class TimeImpl implements Time, Serializable {
+    private static final int ONE_DIGIT = 10;
     private static final int MIDNIGHT = 24;
     private static final int MINUTES_IN_HOUR = 60;
     // private static final int MIDNIGHT = 24;
@@ -76,7 +77,17 @@ public class TimeImpl implements Time, Serializable {
 
     @Override
     public String toString() {
-        return this.getHour() + ":" + this.getMinutes();
+        String ret = "";
+        if (this.getHour() < ONE_DIGIT) {
+            ret = "0";
+        }
+        ret += this.getHour();
+        if (this.getMinutes() < ONE_DIGIT) {
+            ret += ":0" + this.getMinutes();
+        } else {
+            ret += ":" + this.getMinutes();
+        }
+        return ret;
     }
 
     @Override
