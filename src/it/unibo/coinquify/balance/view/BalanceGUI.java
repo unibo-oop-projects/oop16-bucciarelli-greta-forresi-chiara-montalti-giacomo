@@ -125,14 +125,22 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
+            try {
+                if (Double.valueOf(textDebt.getText()) < 0) {
+                    JOptionPane.showMessageDialog(this.centerPanel,
+                            Messages.getMessages().getString("CONTROL_FIELD_FAIL_MIN_ZERO"));
+                } else if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
+                    JOptionPane.showMessageDialog(this.centerPanel,
+                            Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
 
-            if (Double.valueOf(textDebt.getText()) < 0
-                    || roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
+                } else {
+                    this.creditor.addDebt(new DebtImpl(textDescription.getText(),
+                            (RoomMate) roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText())));
+                }
+            } catch (Exception e1) {
                 JOptionPane.showMessageDialog(this.centerPanel, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
-            } else {
-                this.creditor.addDebt(new DebtImpl(textDescription.getText(),
-                        (RoomMate) roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText())));
             }
+
             frame.dispose();
         });
 
