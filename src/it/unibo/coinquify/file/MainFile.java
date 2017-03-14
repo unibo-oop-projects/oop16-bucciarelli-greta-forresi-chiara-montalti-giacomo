@@ -14,17 +14,21 @@ public final class MainFile {
      * Check resources and creates them.
      */
     public static void checkResources() {
-        createDirIfNotExist(FilePathsConstants.DIR_PATH);
+        final boolean madeDir = createDirIfNotExist(FilePathsConstants.DIR_PATH);
         FilePathsConstants.getFiles().forEach(MainFile::createFileIfNotExist);
-        // TODO populate with file già preparati
-
+        if (madeDir) {
+            Populates.all();
+        }
     }
 
-    private static void createDirIfNotExist(final String path) {
+    // returns true if it have to create new folder
+    private static boolean createDirIfNotExist(final String path) {
         final File f = new File(path);
         if (!f.exists()) {
             f.mkdir();
+            return true;
         }
+        return false;
     }
 
     private static boolean createFileIfNotExist(final String path) {
@@ -35,7 +39,7 @@ public final class MainFile {
             } catch (Exception e) {
                 e.printStackTrace();
                 return false;
-            } 
+            }
         } else {
             return true;
         }
