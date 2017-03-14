@@ -18,9 +18,11 @@ public interface TelephoneBookController {
 
     /**
      * Add a Contact to TelephoneBook.
-     * @param contact to add
-     * @throws IOException 
-     * @throws PhoneNumberPresentException 
+     * 
+     * @param contact
+     *            to add
+     * @throws IOException
+     * @throws PhoneNumberPresentException
      */
     void addContact(Contact contact) throws IOException, PhoneNumberPresentException;
 
@@ -28,11 +30,13 @@ public interface TelephoneBookController {
 
     List<Contact> getAllContacts();
 
-    void saveCSV(String path, List<String> listOfArguments, List<Contact> listToSave) throws IllegalArgumentException, IOException;
+    void saveCSV(String path, List<String> listOfArguments, List<Contact> listToSave)
+            throws IllegalArgumentException, IOException;
 
     void removeContact(Contact cntctToRemove);
 
-    void editContact(Contact cntctToEdit);
+    void editContact(Contact cntctToEdit, String name, String surname, String fiscalCode, String phoneNumber,
+            Optional<Date> birthdayDate, String address, String email, String homePhoneNumber, String workPhoneNumber);
 
     Optional<Date> makeDate(String stringToConvert) throws ParseException;
 

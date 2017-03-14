@@ -20,4 +20,7 @@ public interface Contact extends Person, Serializable {
     String getWorkPhoneNumber();
 
     Optional<Date> getBirthday();
+
+    void editContact(String name, String surname, String fiscalCode, String phoneNumber,
+            Optional<Date> birthdayDate, String address, String email, String homePhoneNumber, String workPhoneNumber);
 }

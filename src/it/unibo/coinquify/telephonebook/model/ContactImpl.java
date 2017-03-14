@@ -23,13 +23,8 @@ public class ContactImpl implements Contact, Serializable {
     public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Optional<Date> birthday,
             String address, String email, String homeNumber, String workNumber)
             throws IllegalArgumentException, PhoneNumberPresentException {
-        if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
-                || address == null || email == null || homeNumber == null || workNumber == null || name.isEmpty()
-                || surname.isEmpty() || phoneNumber.isEmpty()
-                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (homeNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (workNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH)) {
+        if (!this.isArgumentValid(name, surname, fiscalCode, phoneNumber, birthday, address, email, phoneNumber,
+                phoneNumber)) {
             throw new IllegalArgumentException();
         }
         this.name = name;
@@ -98,7 +93,76 @@ public class ContactImpl implements Contact, Serializable {
 
     @Override
     public String toString() {
-        return this.name + this.surname + this.phoneNumber + this.fiscalCode + this.birthday + this.address + this.email + this.homePhoneNumber + this.workPhoneNumber;
+        return this.name + this.surname + this.phoneNumber + this.fiscalCode + this.birthday + this.address + this.email
+                + this.homePhoneNumber + this.workPhoneNumber;
+    }
+
+    private boolean isArgumentValid(final String name, final String surname, final String fiscalCode,
+            final String phoneNumber, final Optional<Date> birthdayDate, final String address, final String email,
+            final String homePhoneNumber, final String workPhoneNumber) {
+        return !(name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
+                || address == null || email == null || homePhoneNumber == null || workPhoneNumber == null
+                || name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()
+                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (homePhoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (workPhoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH));
+
+    }
+
+    @Override
+    public void editContact(final String name, final String surname, final String fiscalCode, final String phoneNumber,
+            final Optional<Date> birthdayDate, final String address, final String email, final String homePhoneNumber,
+            final String workPhoneNumber) {
+        if (this.isArgumentValid(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
+                workPhoneNumber)) {
+            this.setAddress(address);
+            this.setBirthday(birthday);
+            this.setEmail(email);
+            this.setFiscalCode(fiscalCode);
+            this.setHomePhoneNumber(homePhoneNumber);
+            this.setName(surname);
+            this.setPhoneNumber(workPhoneNumber);
+            this.setSurname(surname);
+            this.setWorkPhoneNumber(workPhoneNumber);
+        }
+
+    }
+
+    private void setName(final String name) {
+        this.name = name;
+    }
+
+    private void setSurname(final String surname) {
+        this.surname = surname;
+    }
+
+    private void setFiscalCode(final String fiscalCode) {
+        this.fiscalCode = fiscalCode;
+    }
+
+    private void setPhoneNumber(final String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    private void setBirthday(final Date birthday) {
+        this.birthday = birthday;
+    }
+
+    private void setAddress(final String address) {
+        this.address = address;
+    }
+
+    private void setEmail(final String email) {
+        this.email = email;
+    }
+
+    private void setHomePhoneNumber(final String homePhoneNumber) {
+        this.homePhoneNumber = homePhoneNumber;
+    }
+
+    private void setWorkPhoneNumber(final String workPhoneNumber) {
+        this.workPhoneNumber = workPhoneNumber;
     }
 
 }

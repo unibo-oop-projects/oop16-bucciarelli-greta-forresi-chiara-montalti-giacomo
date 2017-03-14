@@ -10,17 +10,17 @@ import java.util.Optional;
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.TelephoneBook;
 import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
-import it.unibo.coinquify.utils.DateLabelFormatter;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     private TelephoneBook model;
-    private SimpleDateFormat formatter = new DateLabelFormatter().getDateFormatter();
+    private SimpleDateFormat formatter;
 
-    public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException {
+    public TelephoneBookControllerImpl(SimpleDateFormat formatter) throws ClassNotFoundException, IOException {
         this.model = new TelephoneBookImpl();
         this.model.loadAll();
+        this.formatter = formatter;
     }
 
     @Override
@@ -29,6 +29,7 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
             if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
                 throw new PhoneNumberPresentException();
             }
+            // TODO qui può lanciare anche illegal argument
             this.model.addContact(contact);
             this.model.saveAll();
         }
@@ -62,11 +63,6 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
-    public void editContact(final Contact cntctToEdit) {
-        System.out.println("Edit " + cntctToEdit.getName());
-    }
-
-    @Override
     public Optional<Date> makeDate(final String stringToConvert) throws ParseException {
         if (stringToConvert.isEmpty()) {
             return Optional.empty();
@@ -78,5 +74,13 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     @Override
     public String makeStringFromDate(final Date dateToConvert) {
         return this.formatter.format(dateToConvert);
+    }
+
+    @Override
+    public void editContact(final Contact cntctToEdit, final String name, final String surname, final String fiscalCode,
+            final String phoneNumber, final Optional<Date> birthdayDate, final String address, final String email,
+            final String homePhoneNumber, final String workPhoneNumber) {
+        cntctToEdit.editContact(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
+                workPhoneNumber);
     }
 }

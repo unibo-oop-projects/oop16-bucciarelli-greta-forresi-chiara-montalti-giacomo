@@ -23,7 +23,7 @@ public class DateLabelFormatter extends AbstractFormatter {
     @Override
     public String valueToString(final Object value) throws ParseException {
         if (value != null) {
-            Calendar cal = (Calendar) value;
+            final Calendar cal = (Calendar) value;
             return dateFormatter.format(cal.getTime());
         }
 

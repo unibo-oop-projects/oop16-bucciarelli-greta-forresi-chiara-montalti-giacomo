@@ -7,7 +7,7 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public interface TelephoneBook {
 
-    void addContact(Contact contact) throws IOException, PhoneNumberPresentException;
+    void addContact(Contact contact) throws IOException, PhoneNumberPresentException, IllegalArgumentException;
 
     List<Contact> searchContacts(String strToSearch);
 
