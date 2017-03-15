@@ -1,5 +1,7 @@
 package it.unibo.coinquify.mansionsmng.model;
 
+import it.unibo.coinquify.utils.Messages;
+
 /**
  * MansionType of home.
  */
@@ -27,5 +29,11 @@ public enum MansionType {
     /**
      * others.
      */
-    OTHERS;
+    OTHERS_MANSIONS;
+
+    @Override
+    public String toString() {
+        final String string = super.toString();
+        return Messages.getMessages().getString(string);
+    }
 }

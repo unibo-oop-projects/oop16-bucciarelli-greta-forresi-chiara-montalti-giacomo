@@ -55,7 +55,7 @@ public class MansionManagerControllerImpl implements MansionMangerController {
         }
         // don't work if other room mate is doing that mansion it that day (not
         // for OTHERS mansion)
-        if (mansionToControl.getName() != MansionType.OTHERS) {
+        if (mansionToControl.getName() != MansionType.OTHERS_MANSIONS) {
             for (final RoomMate rm : this.roomMates) {
                 for (final Mansion mansion : rm.getMansions()) {
                     if (mansion.getDayOfWeek().equals(mansionToControl.getDayOfWeek())

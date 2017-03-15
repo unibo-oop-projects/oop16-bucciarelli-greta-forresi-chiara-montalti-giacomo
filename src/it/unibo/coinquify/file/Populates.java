@@ -58,11 +58,11 @@ public final class Populates {
     private static void roomMates() throws IOException, ParseException {
         final Set<RoomMate> roomMates = new HashSet<>();
         final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
-        roomMates.add(new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332323233",
+        roomMates.add(new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.ROOM_A, "3332323233",
                 dateFormat.parse("01/02/1989")));
-        roomMates.add(new RoomMateImpl("Giorgia", "Giorgi", "GGARSS00A01H501B", Room.B, "3332323233",
+        roomMates.add(new RoomMateImpl("Giorgia", "Giorgi", "GGARSS00A01H501B", Room.ROOM_B, "3332323233",
                 dateFormat.parse("02/03/1993")));
-        roomMates.add(new RoomMateImpl("Mattia", "Matti", "MMAMSS00A01H501B", Room.C, "33323423233",
+        roomMates.add(new RoomMateImpl("Mattia", "Matti", "MMAMSS00A01H501B", Room.ROOM_C, "33323423233",
                 dateFormat.parse("02/09/1992")));
         RoomMatesFile.writeRoomMates(roomMates);
     }
@@ -107,7 +107,7 @@ public final class Populates {
         ((RoomMate) roomMates.toArray()[1]).addMansion(
                 new MansionImpl(MansionType.LIVING_ROOM_CLEAN, new TimeImpl(8, 30), new TimeImpl(9, 20), DayOfWeek.TUESDAY));
         ((RoomMate) roomMates.toArray()[2]).addMansion(
-                new MansionImpl(MansionType.OTHERS, new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.FRIDAY));
+                new MansionImpl(MansionType.OTHERS_MANSIONS, new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.FRIDAY));
         RoomMatesFile.writeRoomMates(roomMates);
     }
     // CHECKSTYLE:ON: checkstyle:magicnumber

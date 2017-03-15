@@ -51,12 +51,12 @@ public class TestRoomMate {
     public void testSingleRoomMate() {
         final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
         try {
-            final RoomMate marioRossi = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.A, MARIO_NUMBER,
+            final RoomMate marioRossi = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.ROOM_A, MARIO_NUMBER,
                     dateFormat.parse(DATE));
             assertTrue(marioRossi.getName().equals(MARIO));
             assertEquals(marioRossi.getBirthDay(), dateFormat.parse(DATE));
             assertFalse(marioRossi.getFiscalCode().isEmpty());
-            assertTrue(marioRossi.getRoom().equals(Room.A));
+            assertTrue(marioRossi.getRoom().equals(Room.ROOM_A));
             assertEquals(marioRossi.getPhoneNumber(), MARIO_NUMBER);
             assertFalse(marioRossi.getSurname().equals(MARIO));
 
@@ -80,7 +80,7 @@ public class TestRoomMate {
             final Home home = new HomeImpl();
             final RoomMatesController controller = new RoomMatesControllerImpl(home, new ArrayList<>());
             final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
-            final RoomMate marioRossi = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.A, MARIO_NUMBER,
+            final RoomMate marioRossi = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.ROOM_A, MARIO_NUMBER,
                     dateFormat.parse(DATE));
             try {
                 controller.add(marioRossi);
@@ -99,7 +99,7 @@ public class TestRoomMate {
 
             // try to insert with inconsistent data, illegal arguement exception
             try {
-                controller.add(new RoomMateImpl(MARIO, "", "A01H501B", Room.A, "32343359", dateFormat.parse(DATE)));
+                controller.add(new RoomMateImpl(MARIO, "", "A01H501B", Room.ROOM_A, "32343359", dateFormat.parse(DATE)));
                 Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
@@ -109,7 +109,7 @@ public class TestRoomMate {
              * try to add another room mate that have the mario rossi phone
              * number, PhoneNumberPresentException, but it's insered
              */
-            final RoomMate giorgio = new RoomMateImpl("Giorgio", ROSSI, "GGARSS00A01H501B", Room.B, MARIO_NUMBER,
+            final RoomMate giorgio = new RoomMateImpl("Giorgio", ROSSI, "GGARSS00A01H501B", Room.ROOM_B, MARIO_NUMBER,
                     dateFormat.parse(DATE));
             try {
                 controller.add(giorgio);
@@ -119,7 +119,7 @@ public class TestRoomMate {
             }
             assertTrue(home.getRoomMates().contains(giorgio));
 
-            final RoomMate marioRossi2 = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.B, "33323443359",
+            final RoomMate marioRossi2 = new RoomMateImpl(MARIO, ROSSI, "MRARSS00A01H501B", Room.ROOM_B, "33323443359",
                     dateFormat.parse(DATE));
 
             /*

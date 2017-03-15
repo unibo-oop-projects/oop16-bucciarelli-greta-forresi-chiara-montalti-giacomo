@@ -54,7 +54,7 @@ public class TestMansion {
 
         RoomMate marioRossi;
         try {
-            marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332343359",
+            marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.ROOM_A, "3332343359",
                     dateFormat.parse("01/01/1990"));
             assertTrue(marioRossi.getMansions().isEmpty());
             final Set<RoomMate> roomMateSet = new HashSet<>();
