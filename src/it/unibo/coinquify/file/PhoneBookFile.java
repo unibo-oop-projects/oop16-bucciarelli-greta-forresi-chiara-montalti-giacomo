@@ -33,7 +33,9 @@ public final class PhoneBookFile {
         try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
 
             while ((contact = (Contact) in.readObject()) != null) {
-                list.add(contact);
+                if (contact.isContactValid()) {
+                    list.add(contact);
+                }
             }
             in.close();
             return list;

@@ -7,6 +7,7 @@ import javax.swing.JTabbedPane;
 import it.unibo.coinquify.balance.view.BalanceGUI;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.MainFile;
+import it.unibo.coinquify.file.PhoneBookFile;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.noticeboard.view.NoticeBoardGUI;
@@ -80,16 +81,22 @@ public class HomeGUI extends JFrame {
                 try {
                     // save all room mates
                     RoomMatesFile.writeRoomMates(home.getRoomMates());
+                    PhoneBookFile.saveContacts(telephoneBook.getModel().getAllContacts());
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(calendar.getPanel(),
-                            Messages.getMessages().getString("ERROR_IN_ROOM_MATES_SAVING"));
+                            Messages.getMessages().getString("ERROR_IN_ROOM_MATES_SAVING")); // TODO
+                                                                                             // Cambiare
+                                                                                             // stringa
+                                                                                             // in
+                                                                                             // "salvataggio"
                 }
 
                 try {
                     // save all events
                     calendar.saveAll();
                 } catch (final Exception e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(), Messages.getMessages().getString("ERROR_IN_CALENDAR_SAVING"));
+                    JOptionPane.showMessageDialog(calendar.getPanel(),
+                            Messages.getMessages().getString("ERROR_IN_CALENDAR_SAVING"));
                 }
                 System.exit(0);
             }

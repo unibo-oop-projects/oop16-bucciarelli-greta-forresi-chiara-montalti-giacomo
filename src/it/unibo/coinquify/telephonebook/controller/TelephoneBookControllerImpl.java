@@ -57,9 +57,7 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     @Override
     public void removeContact(final Contact cntctToRemove) {
-        // TODO prima controllare se la quick esiste, nel caso passarlo
-        // rimuoverlo e toglierlo anche da quick
-        System.out.println("Remove" + cntctToRemove.getName());
+        this.model.removeContact(cntctToRemove);
     }
 
     @Override
@@ -82,5 +80,6 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
             final String homePhoneNumber, final String workPhoneNumber) {
         cntctToEdit.editContact(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
                 workPhoneNumber);
+        
     }
 }

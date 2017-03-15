@@ -93,7 +93,12 @@ public class TelephoneBookGUI implements PaneGUI {
         // Add Button to create a new contact
         JButton addNew = new JButton("Aggiungi Nuovo Contatto");
         addNew.addActionListener(e -> {
-            this.addNewContact(Optional.empty());
+            try {
+                this.addNewContact(Optional.empty());
+            } catch (ParseException e1) {
+                // TODO Auto-generated catch block
+                e1.printStackTrace();
+            }
         });
         temp.add(addNew);
 
@@ -115,7 +120,7 @@ public class TelephoneBookGUI implements PaneGUI {
     /**
      * 
      */
-    private void addNewContact(final Optional<Contact> contactToEdit) {
+    private void addNewContact(final Optional<Contact> contactToEdit) throws ParseException {
         final JFrame frameContact = new JFrame();
 
         final JPanel mainJp = new JPanel();
@@ -154,7 +159,7 @@ public class TelephoneBookGUI implements PaneGUI {
         JDatePickerImpl birthday = new JDatePickerImpl(datePanel, this.formatter);
         jpRowsOfTextBox.add(new JLabel("Data di Nascita: "));
         jpRowsOfTextBox.add(birthday);
-        //TODO probabilmente se modificare è da fare prima
+        // TODO probabilmente se modificare è da fare prima
 
         jpRowsOfTextBox.add(new JLabel("Email: "));
         JTextField email = new JTextField(4);
@@ -174,7 +179,8 @@ public class TelephoneBookGUI implements PaneGUI {
         JTextField workPhoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jpRowsOfTextBox.add(workPhoneNumber);
 
-        JButton manageContact;
+        JButton manageContact = new JButton("");
+        mainJp.add(manageContact, BorderLayout.SOUTH);
 
         if (contactToEdit.isPresent()) {
             frameContact.setTitle("Modifica Contatto");
@@ -191,21 +197,25 @@ public class TelephoneBookGUI implements PaneGUI {
             fiscalCode.setText(contactToEdit.get().getFiscalCode());
             homePhoneNumber.setText(contactToEdit.get().getHomePhoneNumber());
             workPhoneNumber.setText(contactToEdit.get().getWorkPhoneNumber());
-            manageContact = new JButton("Modifica");
-            manageContact.addActionListener(e-> {
+            manageContact.setText("Modifica");
+            manageContact.addActionListener(e -> {
                 try {
                     Optional<Date> birthdayDate = this.controller.makeDate(birthday.getJFormattedTextField().getText());
                     this.controller.editContact(cntct, name.getText(), surname.getText(), fiscalCode.getText(),
                             phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                             homePhoneNumber.getText(), workPhoneNumber.getText());
+                    JOptionPane.showMessageDialog(frameContact, "Contatto correttamente modificato!");
+                    frameContact.dispose();
                 } catch (ParseException e1) {
-                    // TODO Auto-generated catch block
+                    JOptionPane.showMessageDialog(frameContact, "Errore nella la data inserita!");
                     e1.printStackTrace();
+                } catch (IllegalArgumentException e2) {
+                    JOptionPane.showMessageDialog(frameContact, "Errore nei parametri passati in intput!");
                 }
             });
         } else {
             frameContact.setTitle("Aggiungi nuovo contatto");
-            manageContact = new JButton("Aggiungi");
+            manageContact.setText("Aggiungi");
             manageContact.addActionListener(e -> {
                 try {
                     Optional<Date> birthdayDate = this.controller.makeDate(birthday.getJFormattedTextField().getText());
@@ -222,11 +232,12 @@ public class TelephoneBookGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(frameContact, "Errore nell'inserimento della persona!");
                 } catch (ParseException e1) {
                     JOptionPane.showMessageDialog(frameContact, "Errore nella la data inserita!");
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
                 }
             });
         }
 
-        mainJp.add(manageContact, BorderLayout.SOUTH);
         frameContact.pack();
         frameContact.setVisible(true);
     }
@@ -276,7 +287,12 @@ public class TelephoneBookGUI implements PaneGUI {
                     public void actionPerformed(final ActionEvent arg0) {
                         int parsedIndex = Integer.parseInt(arg0.getActionCommand());
                         if (parsedIndex < list.size()) {
-                            addNewContact(Optional.of(list.get(parsedIndex)));
+                            try {
+                                addNewContact(Optional.of(list.get(parsedIndex)));
+                            } catch (ParseException e) {
+                                // TODO Auto-generated catch block
+                                e.printStackTrace();
+                            }
                             // (list.get(parsedIndex)); // TODO RIPRENDI
                             // DA QUA
                         }
@@ -300,7 +316,6 @@ public class TelephoneBookGUI implements PaneGUI {
                                     "Sicuro di voler cancellare?",
                                     JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
                                 controller.removeContact(list.get(parsedIndex));
-                                // TODO cancellare riga
                             }
                         }
                     }
