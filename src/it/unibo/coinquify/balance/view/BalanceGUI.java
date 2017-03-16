@@ -5,7 +5,6 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Label;
 import java.util.Set;
-
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -37,6 +36,7 @@ public class BalanceGUI implements PaneGUI {
     private final Set<RoomMate> setRoomMate;
     private RoomMate creditor;
     private JComboBox<Object> roomMateBoxCreditor;
+   // private final JFrame frameRoomMate;
 
     /**
      * . new Balance GUI
@@ -53,34 +53,47 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
+     //   this.frameRoomMate = new JFrame();
         this.labelTitle = new JLabel(Messages.getMessages().getString("BALANCE_NAME"));
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
         this.southPanel.setLayout(new FlowLayout());
-        this.centerPanel.setLayout(new GridLayout(1, 3));
+        this.centerPanel.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
-        this.mainPanel.add(BorderLayout.CENTER, centerPanel);
+        this.mainPanel.add(BorderLayout.WEST, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
 
         this.mainDisplay();
     }
 
     private void mainDisplay() {
+
         final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH"));
         final JButton btShowDebts = new JButton(Messages.getMessages().getString("SHOW_OUTSTANDING_DEBTS"));
         final JButton btAddDebts = new JButton(Messages.getMessages().getString("ADD_NEW_DEBT"));
         final JButton btShowLending = new JButton(Messages.getMessages().getString("SHOW_OUTSTANDING_LENDING"));
         final JButton btAddLending = new JButton(Messages.getMessages().getString("ADD_NEW_LENDING"));
-
-        this.refreshCreditor();
+        final JButton btChange = new JButton(Messages.getMessages().getString("CHANGE_CREDITOR"));
 
         this.southPanel.add(btAddDebts);
         this.southPanel.add(btAddLending);
         this.southPanel.add(btRefresh);
 
-        this.centerPanel.add(roomMateBoxCreditor);
+        this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
+        this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
+        this.centerPanel.add(btChange);
         this.centerPanel.add(btShowDebts);
+        this.centerPanel.add(new JLabel(" "));
         this.centerPanel.add(btShowLending);
+
+        //this.frameRoomMate.add(centerPanel);
+
+        this.refreshCreditor();
+
+        btChange.addActionListener(e -> {
+            this.refreshPanel();
+            this.changeRoomMatePanel();
+        });
 
         btAddDebts.addActionListener(e -> {
             this.refreshCreditor();
@@ -207,9 +220,36 @@ public class BalanceGUI implements PaneGUI {
         frame.pack();
     }
 
+    /**
+     * Dispay for the change of RoomMate Creditor.
+     */
+    private void changeRoomMatePanel() {
+        final JFrame frame = new JFrame(Messages.getMessages().getString("ROOMMATE_CHANGE_BALANCE"));
+        final JPanel panelChange = new JPanel();
+        final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
+
+        panelChange.setLayout(new GridLayout(2, 2));
+        panelChange.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
+        panelChange.add(BorderLayout.CENTER, roomMateBoxCreditor);
+        panelChange.add(btOk);
+
+        btOk.addActionListener(e-> {
+            this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
+            System.out.println(creditor.getName());
+            frame.dispose();
+        });
+
+        frame.add(panelChange);
+        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        frame.setVisible(true);
+        frame.pack();
+    }
+
     private void refreshCreditor() {
+        this.roomMateBoxCreditor.revalidate();
         this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
+
     }
 
     private void refreshPanel() {
