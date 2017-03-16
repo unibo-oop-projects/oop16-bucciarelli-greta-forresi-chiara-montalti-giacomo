@@ -59,7 +59,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.strategy = new StrategyImpl();
 
         this.flag = false;
-        this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 2));
+        this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 4));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
@@ -91,7 +91,7 @@ public class ShoppingListGUI implements PaneGUI {
     private void mainDisplay() throws ClassNotFoundException, IOException {
 
         JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH_SHOPPINGLIST"));
-        JButton btAdd = new JButton(Messages.getMessages().getString("ADD"));
+        JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_ITEM"));
         JButton btStampa = new JButton(Messages.getMessages().getString("SAVE_SHOPPINGLIST"));
         JButton btReset = new JButton(Messages.getMessages().getString("DELETE_SHOPPINGLIST"));
         this.panelSouth.add(btAdd);
@@ -222,6 +222,8 @@ public class ShoppingListGUI implements PaneGUI {
             for (JCheckBox c : this.mapShoppingList.keySet()) {
                 this.panel.add(c);
                 this.panel.add(new Label(String.valueOf(this.mapShoppingList.get(c)), Label.LEFT));
+                this.panel.add(new Label(" "));
+                this.panel.add(new Label(" "));
             }
         }
 
