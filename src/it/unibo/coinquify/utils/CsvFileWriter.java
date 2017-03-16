@@ -1,7 +1,9 @@
 package it.unibo.coinquify.utils;
 
+import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
 import java.util.List;
 
 import it.unibo.coinquify.telephonebook.model.Contact;
@@ -52,6 +54,9 @@ public final class CsvFileWriter {
                 fileWriter.append(cntct.getHomePhoneNumber() + COMMA_DELIMITER);
                 fileWriter.append(cntct.getWorkPhoneNumber() + NEW_LINE_SEPARATOR);
             }
+
+        } catch (FileNotFoundException e) {
+            //TODO SE è già impegnato + ioexeption
         }
     }
 }

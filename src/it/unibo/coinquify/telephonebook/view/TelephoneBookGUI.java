@@ -54,6 +54,8 @@ public class TelephoneBookGUI implements PaneGUI {
     private static final int WIDTHOFSEARCHBAR = 20;
     private static final int MODIFYBUTTONPOSITIONINDEX = NUMBEROFFIELD;
     private static final int DELETEBUTTONPOSITIONINDEX = MODIFYBUTTONPOSITIONINDEX + 1;
+    private JFrame frameViewResults;
+    private JFrame frameManageContact;
 
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
@@ -76,7 +78,7 @@ public class TelephoneBookGUI implements PaneGUI {
         // Setting action listener for search button
         searchBtn.addActionListener(e -> {
             try {
-                this.viewContacts(this.controller.getContacts(searchTxtFld.getText()), searchTxtFld.getText());
+                viewContacts(searchTxtFld.getText());
             } catch (ParseException e1) {
                 // TODO Auto-generated catch block
                 JOptionPane.showMessageDialog(panel, "Problema con la data!");
@@ -98,7 +100,7 @@ public class TelephoneBookGUI implements PaneGUI {
         JButton addNew = new JButton("Aggiungi Nuovo Contatto");
         addNew.addActionListener(e -> {
             try {
-                this.addNewContact(Optional.empty());
+                this.manageContact(Optional.empty());
             } catch (ParseException e1) {
                 // TODO Perchè ci va?
                 e1.printStackTrace();
@@ -110,7 +112,7 @@ public class TelephoneBookGUI implements PaneGUI {
         JButton viewAll = new JButton("Visualizza Tutti i contatti");
         viewAll.addActionListener(e -> {
             try {
-                this.viewContacts(this.controller.getAllContacts(), "Tutti i contatti");
+                this.viewContacts(null);
             } catch (ParseException e1) {
                 // TODO Auto-generated catch block
                 JOptionPane.showMessageDialog(panel, "Problema con il parsing della data!");
@@ -124,8 +126,8 @@ public class TelephoneBookGUI implements PaneGUI {
     /**
      * //TODO
      */
-    private void addNewContact(final Optional<Contact> contactToEdit) throws ParseException {
-        final JFrame frameContact = new JFrame();
+    private void manageContact(final Optional<Contact> contactToEdit) throws ParseException {
+        this.frameManageContact = new JFrame();
 
         final JPanel mainJp = new JPanel();
         mainJp.setLayout(new BorderLayout());
@@ -135,7 +137,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
         mainJp.add(jpRowsOfTextBox, BorderLayout.CENTER);
 
-        frameContact.add(mainJp);
+        this.frameManageContact.add(mainJp);
 
         jpRowsOfTextBox.add(new JLabel("Nome: "));
         final JTextField name = new JTextField(4);
@@ -187,7 +189,7 @@ public class TelephoneBookGUI implements PaneGUI {
         mainJp.add(manageContact, BorderLayout.SOUTH);
 
         if (contactToEdit.isPresent()) {
-            frameContact.setTitle("Modifica Contatto");
+            this.frameManageContact.setTitle("Modifica Contatto");
 
             Contact cntct = contactToEdit.get();
 
@@ -214,17 +216,17 @@ public class TelephoneBookGUI implements PaneGUI {
                             phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                             homePhoneNumber.getText(), workPhoneNumber.getText());
 
-                    JOptionPane.showMessageDialog(frameContact, "Contatto correttamente modificato!");
-                    frameContact.dispose();
+                    JOptionPane.showMessageDialog(this.frameManageContact, "Contatto correttamente modificato!");
+                    this.frameManageContact.dispose();
                 } catch (ParseException e1) {
-                    JOptionPane.showMessageDialog(frameContact, "Errore nella la data inserita!");
+                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nella la data inserita!");
                     e1.printStackTrace();
                 } catch (IllegalArgumentException e2) {
-                    JOptionPane.showMessageDialog(frameContact, "Errore nei parametri passati in intput!");
+                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nei parametri passati in intput!");
                 }
             });
         } else {
-            frameContact.setTitle("Aggiungi nuovo contatto");
+            this.frameManageContact.setTitle("Aggiungi nuovo contatto");
             manageContact.setText("Aggiungi");
             manageContact.addActionListener(e -> {
                 try {
@@ -234,149 +236,86 @@ public class TelephoneBookGUI implements PaneGUI {
                             phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                             homePhoneNumber.getText(), workPhoneNumber.getText()));
 
-                    JOptionPane.showMessageDialog(frameContact, "Contatto inserito!");
-                    frameContact.dispose();
+                    JOptionPane.showMessageDialog(this.frameManageContact, "Contatto inserito!");
+                    this.frameManageContact.dispose();
                 } catch (PhoneNumberPresentException e1) {
-                    JOptionPane.showMessageDialog(frameContact, "Attenzione, questo numero è già presente in rubrica!");
+                    JOptionPane.showMessageDialog(this.frameManageContact,
+                            "Attenzione, questo numero è già presente in rubrica!");
                 } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(frameContact, "Inserisci almeno nome, cognome e numero di telefono!");
+                    JOptionPane.showMessageDialog(this.frameManageContact,
+                            "Inserisci almeno nome, cognome e numero di telefono!");
                 } catch (IOException e1) {
-                    JOptionPane.showMessageDialog(frameContact, "Errore nell'inserimento della persona!");
+                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nell'inserimento della persona!");
                 } catch (ParseException e1) {
-                    JOptionPane.showMessageDialog(frameContact, "Errore nella la data inserita!");
+                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nella la data inserita!");
                     // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
             });
         }
-
-        frameContact.pack();
-        frameContact.setVisible(true);
+        this.frameManageContact.pack();
+        this.frameManageContact.setVisible(true);
     }
 
-    public void viewContacts(final List<Contact> list, final String title) throws ParseException {
-        JFrame jf = new JFrame();
+    private void viewContacts(final String stringToSearch) throws ParseException {
+        this.frameViewResults = new JFrame();
         JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel jp = new JPanel();
+        JXTable table = null;
+        List<Contact> list = this.controller.getContacts(stringToSearch);
+
         List<String> listOfArguments = PhoneUtils.getArrayOfFields();
         List<String> obj = PhoneUtils.getArrayOfFields();
         obj.addAll(Arrays.asList("Modifica", "Elimina"));
 
-        jf.setTitle("Ricerca in rubrica");
+        this.frameViewResults.setTitle("Ricerca in rubrica");
 
+        // If there's no contact that match stringToSearch
         if (list.isEmpty()) {
-            JOptionPane.showMessageDialog(jf, "Nessun contatto trovato per '" + title + "'");
-            jf.dispose();
+            JOptionPane.showMessageDialog(frameViewResults, "Nessun contatto trovato!");
+            this.frameViewResults.dispose();
         } else {
-            mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size() + " (" + title + ")"),
-                    BorderLayout.NORTH);
+            mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size()), BorderLayout.NORTH);
             mainJPanel.add(jp, BorderLayout.CENTER);
-            jf.add(mainJPanel);
-
-            DefaultTableModel tableModel = new DefaultTableModel(obj.toArray(), 0) {
-                private static final long serialVersionUID = 1949938022433138295L;
-
-                public boolean isCellEditable(final int row, final int column) {
-                    return column == MODIFYBUTTONPOSITIONINDEX || column == DELETEBUTTONPOSITIONINDEX;
-                }
-            };
-
-            JXTable table = new JXTable(tableModel);
-
-            // Adding all contact to jtable
-            for (final Contact contact : list) {
-
-                // Create Modify button and action
-                final Action modifyContact = new AbstractAction() {
-                    private static final long serialVersionUID = 1L;
-
-                    @Override
-                    public void actionPerformed(final ActionEvent arg0) {
-                        int parsedIndex = Integer.parseInt(arg0.getActionCommand());
-                        if (parsedIndex < list.size()) {
-                            try {
-                                Contact cnct = list.get(parsedIndex);
-                                addNewContact(Optional.of(cnct));
-                                tableModel.insertRow(parsedIndex, makeRowFromContact(cnct));
-                            } catch (ParseException e) {
-                                // TODO Auto-generated catch block
-                                e.printStackTrace();
-                            }
-                            // (list.get(parsedIndex)); // TODO RIPRENDI
-                            // DA QUA
-                        }
-                    }
-                };
-                ButtonColumn bcModify = new ButtonColumn(table, modifyContact, MODIFYBUTTONPOSITIONINDEX);
-                bcModify.setMnemonic(KeyEvent.VK_D);
-
-                // Create Delete button and action
-                final Action deleteContact = new AbstractAction() {
-
-                    /**
-                     * 
-                     */
-                    private static final long serialVersionUID = 1L;
-
-                    @Override
-                    public void actionPerformed(final ActionEvent arg0) {
-                        int parsedIndex = Integer.parseInt(arg0.getActionCommand());
-                        if (parsedIndex < list.size()) {
-                            if (JOptionPane.showConfirmDialog(jf, "Verrà eliminato il contatto, continuare?",
-                                    "Sicuro di voler cancellare?",
-                                    JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
-                                controller.removeContact(list.get(parsedIndex));
-                                tableModel.removeRow(parsedIndex);
-                            }
-                        }
-                    }
-                };
-                ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, DELETEBUTTONPOSITIONINDEX);
-                bcRemove.setMnemonic(KeyEvent.VK_D);
-
-                // Adding row of contact
-                Object[] contactObj = makeRowFromContact(contact);
-                tableModel.addRow(contactObj);
-            }
-
+            this.frameViewResults.add(mainJPanel);
+            table = makeTableFromString(obj, list);
             JScrollPane pane = new JScrollPane(table);
             table.packAll();
             jp.add(pane);
-
-            jp = new JPanel();
-            mainJPanel.add(jp, BorderLayout.SOUTH);
-            JButton exportCSV = new JButton("Esporta in CSV");
-            exportCSV.addActionListener(e -> {
-                try {
-                    JFileChooser c = new JFileChooser();
-                    // Demonstrate "Save" dialog:
-                    c.setSelectedFile(new File("contacts.csv"));
-                    int rVal = c.showSaveDialog(jf);
-                    if (rVal == JFileChooser.APPROVE_OPTION) {
-                        this.controller.saveCSV(
-                                c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
-                                listOfArguments, list);
-                        JOptionPane.showMessageDialog(jf, "Salvataggio Riuscito.");
-                    }
-                } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(jf, "Argomenti invalidi!");
-                    e1.printStackTrace();
-                } catch (IOException e1) {
-                    JOptionPane.showMessageDialog(jf, "Impossibile salvare il file!");
-                    e1.printStackTrace();
-                }
-            });
-            jp.add(exportCSV);
-
-            JButton closeWindow = new JButton("Chiudi");
-            closeWindow.addActionListener(e -> {
-                jf.dispose();
-            });
-            jp.add(closeWindow);
-
-            jf.pack();
-            jf.setVisible(true);
         }
+        jp = new JPanel();
+        mainJPanel.add(jp, BorderLayout.SOUTH);
+        JButton exportCSV = new JButton("Esporta in CSV");
+        exportCSV.addActionListener(e -> {
+            try {
+                JFileChooser c = new JFileChooser();
+                // Demonstrate "Save" dialog:
+                c.setSelectedFile(new File("contacts.csv"));
+                int rVal = c.showSaveDialog(this.frameViewResults);
+                if (rVal == JFileChooser.APPROVE_OPTION) {
+                    this.controller.saveCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
+                            listOfArguments, list);
+                    JOptionPane.showMessageDialog(this.frameViewResults, "Salvataggio Riuscito.");
+                }
+            } catch (IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(this.frameViewResults, "Argomenti invalidi!");
+                e1.printStackTrace();
+            } catch (IOException e1) {
+                JOptionPane.showMessageDialog(this.frameViewResults, "Impossibile salvare il file!");
+                e1.printStackTrace();
+            }
+        });
+        jp.add(exportCSV);
+
+        JButton closeWindow = new JButton("Chiudi");
+        closeWindow.addActionListener(e -> {
+            this.frameViewResults.dispose();
+        });
+        jp.add(closeWindow);
+
+        this.frameViewResults.pack();
+        this.frameViewResults.setVisible(true);
+
     }
 
     private Object[] makeRowFromContact(final Contact contact) {
@@ -392,6 +331,78 @@ public class TelephoneBookGUI implements PaneGUI {
                 birthday, contact.getAddress(), contact.getEmail(), contact.getHomePhoneNumber(),
                 contact.getWorkPhoneNumber(), "Modifica", "Elimina" };
         return temp;
+    }
+
+    private JXTable makeTableFromString(final List<String> obj, final List<Contact> list) {
+
+        // Create Model for table
+        final DefaultTableModel tableModel = new DefaultTableModel(obj.toArray(), 0) {
+            private static final long serialVersionUID = 1949938022433138295L;
+
+            public boolean isCellEditable(final int row, final int column) {
+                return column == MODIFYBUTTONPOSITIONINDEX || column == DELETEBUTTONPOSITIONINDEX;
+            }
+        };
+        final JXTable table = new JXTable(tableModel);
+
+        // Adding all contact to jtable
+        for (final Contact contact : list) {
+
+            // Create Modify button and action
+            final Action modifyContact = new AbstractAction() {
+                private static final long serialVersionUID = 1L;
+
+                @Override
+                public void actionPerformed(final ActionEvent arg0) {
+
+                    int parsedIndex = Integer.parseInt(arg0.getActionCommand());
+
+                    if (parsedIndex < list.size()) {
+                        try {
+                            Contact cnct = list.get(parsedIndex);
+                            manageContact(Optional.of(cnct));
+
+                        } catch (ParseException e) {
+                            // TODO Auto-generated catch block
+                            e.printStackTrace();
+                        }
+                        // (list.get(parsedIndex)); // TODO RIPRENDI
+                        // DA QUA
+                    }
+                }
+            };
+
+            ButtonColumn bcModify = new ButtonColumn(table, modifyContact, MODIFYBUTTONPOSITIONINDEX);
+            bcModify.setMnemonic(KeyEvent.VK_D);
+
+            // Create Delete button and action
+            final Action deleteContact = new AbstractAction() {
+
+                /**
+                 * 
+                 */
+                private static final long serialVersionUID = 1L;
+
+                @Override
+                public void actionPerformed(final ActionEvent arg0) {
+                    int parsedIndex = Integer.parseInt(arg0.getActionCommand());
+                    if (parsedIndex < list.size()) {
+                        if (JOptionPane.showConfirmDialog(frameViewResults, "Verrà eliminato il contatto, continuare?",
+                                "Sicuro di voler cancellare?", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                            controller.removeContact(list.get(parsedIndex));
+                            tableModel.removeRow(parsedIndex);
+                        }
+                    }
+                }
+            };
+            ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, DELETEBUTTONPOSITIONINDEX);
+            bcRemove.setMnemonic(KeyEvent.VK_D);
+
+            // Adding row of contact
+            Object[] contactObj = makeRowFromContact(contact);
+            tableModel.addRow(contactObj);
+        }
+        return table; // TODO
     }
 
     public TelephoneBookController getModel() {
