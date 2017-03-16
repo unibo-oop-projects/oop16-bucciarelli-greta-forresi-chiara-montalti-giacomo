@@ -282,40 +282,41 @@ public class TelephoneBookGUI implements PaneGUI {
             JScrollPane pane = new JScrollPane(table);
             table.packAll();
             jp.add(pane);
-        }
-        jp = new JPanel();
-        mainJPanel.add(jp, BorderLayout.SOUTH);
-        JButton exportCSV = new JButton("Esporta in CSV");
-        exportCSV.addActionListener(e -> {
-            try {
-                JFileChooser c = new JFileChooser();
-                // Demonstrate "Save" dialog:
-                c.setSelectedFile(new File("contacts.csv"));
-                int rVal = c.showSaveDialog(this.frameViewResults);
-                if (rVal == JFileChooser.APPROVE_OPTION) {
-                    this.controller.saveCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
-                            listOfArguments, list);
-                    JOptionPane.showMessageDialog(this.frameViewResults, "Salvataggio Riuscito.");
+            jp = new JPanel();
+            mainJPanel.add(jp, BorderLayout.SOUTH);
+            JButton exportCSV = new JButton("Esporta in CSV");
+            exportCSV.addActionListener(e -> {
+                try {
+                    JFileChooser c = new JFileChooser();
+                    // Demonstrate "Save" dialog:
+                    c.setSelectedFile(new File("contacts.csv"));
+                    int rVal = c.showSaveDialog(this.frameViewResults);
+                    if (rVal == JFileChooser.APPROVE_OPTION) {
+                        this.controller.saveCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
+                                listOfArguments, list);
+                        JOptionPane.showMessageDialog(this.frameViewResults, "Salvataggio Riuscito.");
+                    }
+                } catch (IllegalArgumentException e1) {
+                    JOptionPane.showMessageDialog(this.frameViewResults, "Argomenti invalidi!");
+                    e1.printStackTrace();
+                } catch (IOException e1) {
+                    JOptionPane.showMessageDialog(this.frameViewResults, "Impossibile salvare il file!");
+                    e1.printStackTrace();
                 }
-            } catch (IllegalArgumentException e1) {
-                JOptionPane.showMessageDialog(this.frameViewResults, "Argomenti invalidi!");
-                e1.printStackTrace();
-            } catch (IOException e1) {
-                JOptionPane.showMessageDialog(this.frameViewResults, "Impossibile salvare il file!");
-                e1.printStackTrace();
-            }
-        });
-        jp.add(exportCSV);
+            });
+            jp.add(exportCSV);
 
-        JButton closeWindow = new JButton("Chiudi");
-        closeWindow.addActionListener(e -> {
-            this.frameViewResults.dispose();
-        });
-        jp.add(closeWindow);
+            JButton closeWindow = new JButton("Chiudi");
+            closeWindow.addActionListener(e -> {
+                this.frameViewResults.dispose();
+            });
+            jp.add(closeWindow);
 
-        this.frameViewResults.pack();
-        this.frameViewResults.setVisible(true);
+            this.frameViewResults.pack();
+            this.frameViewResults.setVisible(true);
 
+        }
+        
     }
 
     private Object[] makeRowFromContact(final Contact contact) {
