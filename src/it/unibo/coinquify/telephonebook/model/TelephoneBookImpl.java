@@ -3,23 +3,31 @@ package it.unibo.coinquify.telephonebook.model;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 
 import it.unibo.coinquify.file.PhoneBookFile;
+import it.unibo.coinquify.utils.CsvFileWriter;
+import it.unibo.coinquify.utils.Messages;
 
 public class TelephoneBookImpl implements TelephoneBook {
     private List<Contact> database;
-    private Map<String, Boolean> databaseForQuickSearch;
+    private Set<String> databaseForQuickSearch;
 
     public TelephoneBookImpl() {
-        this.databaseForQuickSearch = new HashMap<>();
+        this.database = new ArrayList<>();              //Just to prevent anytipe of bugs
+        this.databaseForQuickSearch = new HashSet<>();
     }
 
     @Override
     public void addContact(final Contact contact) throws IOException {
-        this.database.add(contact);
+        if (contact.isContactValid()) {
+            this.database.add(contact);
+            this.databaseForQuickSearch.add(contact.getPhoneNumber());
+        } else {
+            throw new IllegalArgumentException();
+        }
     }
 
     @Override
@@ -28,10 +36,10 @@ public class TelephoneBookImpl implements TelephoneBook {
             return Collections.unmodifiableList(this.database); // TODO come
                                                                 // unmodifiable
                                                                 // list?
-        } else {
-            final String str = strToSearch.toLowerCase();
-            List<Contact> temp = new ArrayList<Contact>();
-            for (Contact contact : this.database) {
+        }  else {
+            final String str = strToSearch.toLowerCase(Messages.getMessages().getCurrentLocale());
+            final List<Contact> temp = new ArrayList<Contact>();
+            for (final Contact contact : this.database) {
                 if (contact.getPhoneNumber().toLowerCase().contains(str)
                         || contact.getName().toLowerCase().contains(str)
                         || contact.getSurname().toLowerCase().contains(str) || contact.getName().toLowerCase()
@@ -41,6 +49,7 @@ public class TelephoneBookImpl implements TelephoneBook {
             }
             return temp;
         }
+
     }
 
     @Override
@@ -51,18 +60,28 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public void loadAll() throws ClassNotFoundException, IOException {
         this.database = PhoneBookFile.readContacts();
-        for (Contact contact : database) {
-            this.databaseForQuickSearch.put(contact.getPhoneNumber(), true);
+        for (final Contact contact : database) {
+            this.databaseForQuickSearch.add(contact.getPhoneNumber());
         }
     }
 
     @Override
     public boolean isNumberAlreadyInserted(final String phoneNumber) {
-        return this.databaseForQuickSearch.containsKey(phoneNumber);
+        return this.databaseForQuickSearch.contains(phoneNumber);
     }
 
     @Override
-    public void saveToCSV(final String path, final String[] nameOfColumns, final List<Contact> contactToSave) {
-        // TODO Auto-generated method stub
+    public void saveToCSV(final String path, final List<String> nameOfColumns, final List<Contact> contactToSave)
+            throws IOException {
+        CsvFileWriter.writeCsvFile(path, nameOfColumns, contactToSave);
+    }
+
+    @Override
+    public void removeContact(final Contact contact) throws IllegalArgumentException {
+        if (contact == null || contact.getPhoneNumber() == null || contact.getPhoneNumber().isEmpty()) {
+            throw new IllegalArgumentException();
+        }
+        this.databaseForQuickSearch.remove(contact.getPhoneNumber());
+        this.database.remove(contact);
     }
 }

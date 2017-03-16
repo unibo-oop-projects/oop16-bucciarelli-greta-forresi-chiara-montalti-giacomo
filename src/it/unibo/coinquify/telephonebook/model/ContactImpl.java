@@ -9,6 +9,8 @@ import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 public class ContactImpl implements Contact, Serializable {
 
+    private static final String DEFAULTSTRING = "";
+
     private static final long serialVersionUID = -6922110221313970443L;
     private String name;
     private String surname;
@@ -20,31 +22,10 @@ public class ContactImpl implements Contact, Serializable {
     private String homePhoneNumber;
     private String workPhoneNumber;
 
-    public ContactImpl(String name, String surname, String fiscalCode, String phoneNumber, Optional<Date> birthday,
-            String address, String email, String homeNumber, String workNumber)
-            throws IllegalArgumentException, PhoneNumberPresentException {
-        if (name == null || surname == null || fiscalCode == null || phoneNumber == null || birthday == null
-                || address == null || email == null || homeNumber == null || workNumber == null || name.isEmpty()
-                || surname.isEmpty() || phoneNumber.isEmpty()
-                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (homeNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (workNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH)) {
-            throw new IllegalArgumentException();
-        }
-        this.name = name;
-        this.surname = surname;
-        this.fiscalCode = fiscalCode;
-        this.phoneNumber = phoneNumber;
-        if (birthday.isPresent()) {
-            this.birthday = birthday.get();
-        } else {
-            this.birthday = null;
-        }
-        this.address = address;
-        this.email = email;
-        this.homePhoneNumber = homeNumber;
-        this.workPhoneNumber = workNumber;
+    public ContactImpl(final String name, final String surname, final String fiscalCode, final String phoneNumber,
+            final Optional<Date> birthday, final String address, final String email, final String homeNumber,
+            final String workNumber) throws IllegalArgumentException, PhoneNumberPresentException {
+        this.editContact(name, surname, fiscalCode, phoneNumber, birthday, address, email, homeNumber, workNumber);
     }
 
     @Override
@@ -96,4 +77,105 @@ public class ContactImpl implements Contact, Serializable {
         return this.workPhoneNumber;
     }
 
+    private boolean isArgumentValid(final String name, final String surname, final String fiscalCode,
+            final String phoneNumber) {
+        return !(name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()
+                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH));
+    }
+
+    private void setName(final String name) {
+        if (name == null) {
+            this.name = DEFAULTSTRING;
+        } else {
+            this.name = name;
+        }
+    }
+
+    private void setSurname(final String surname) {
+        if (surname == null) {
+            this.surname = DEFAULTSTRING;
+        } else {
+            this.surname = surname;
+        }
+    }
+
+    private void setFiscalCode(final String fiscalCode) {
+        if (fiscalCode == null) {
+            this.fiscalCode = DEFAULTSTRING;
+        } else {
+            this.fiscalCode = fiscalCode;
+        }
+    }
+
+    private void setPhoneNumber(final String phoneNumber) {
+        if (phoneNumber == null) {
+            this.phoneNumber = DEFAULTSTRING;
+        } else {
+            this.phoneNumber = phoneNumber;
+        }
+    }
+
+    private void setBirthday(final Optional<Date> birthday) {
+        if (birthday.isPresent()) {
+            this.birthday = birthday.get();
+        } else {
+            this.birthday = null;
+        }
+    }
+
+    private void setAddress(final String address) {
+        if (address == null) {
+            this.address = DEFAULTSTRING;
+        } else {
+            this.address = address;
+        }
+    }
+
+    private void setEmail(final String email) {
+        if (email == null) {
+            this.email = DEFAULTSTRING;
+        } else {
+            this.email = email;
+        }
+    }
+
+    private void setHomePhoneNumber(final String homePhoneNumber) {
+        if (homePhoneNumber == null) {
+            this.homePhoneNumber = DEFAULTSTRING;
+        } else {
+            this.homePhoneNumber = homePhoneNumber;
+        }
+    }
+
+    private void setWorkPhoneNumber(final String workPhoneNumber) {
+        if (workPhoneNumber == null) {
+            this.workPhoneNumber = DEFAULTSTRING;
+        } else {
+            this.workPhoneNumber = workPhoneNumber;
+        }
+    }
+
+    @Override
+    public boolean isContactValid() {
+        return this.isArgumentValid(this.getName(), this.getSurname(), this.getFiscalCode(), this.getPhoneNumber());
+    }
+
+    @Override
+    public final void editContact(final String name, final String surname, final String fiscalCode,
+            final String phoneNumber, final Optional<Date> birthday, final String address, final String email,
+            final String homeNumber, final String workNumber) {
+        if (!this.isArgumentValid(name, surname, fiscalCode, phoneNumber)) {
+            throw new IllegalArgumentException();
+        }
+        this.setName(name);
+        this.setSurname(surname);
+        this.setFiscalCode(fiscalCode);
+        this.setPhoneNumber(phoneNumber);
+        this.setBirthday(birthday);
+        this.setAddress(address);
+        this.setEmail(email);
+        this.setHomePhoneNumber(homeNumber);
+        this.setWorkPhoneNumber(workNumber);
+    }
 }

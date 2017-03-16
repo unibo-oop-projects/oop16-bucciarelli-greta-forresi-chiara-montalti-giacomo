@@ -7,9 +7,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
-
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.TelephoneBook;
 import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
@@ -19,12 +16,11 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
 
     private TelephoneBook model;
     private SimpleDateFormat formatter;
-    private static final String DATEPATTERN = "dd-MM-yyyy";
 
-    public TelephoneBookControllerImpl() throws ClassNotFoundException, IOException {
+    public TelephoneBookControllerImpl(SimpleDateFormat formatter) throws ClassNotFoundException, IOException {
         this.model = new TelephoneBookImpl();
         this.model.loadAll();
-        this.formatter = new SimpleDateFormat(DATEPATTERN);
+        this.formatter = formatter;
     }
 
     @Override
@@ -33,6 +29,7 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
             if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
                 throw new PhoneNumberPresentException();
             }
+            // TODO qui può lanciare anche illegal argument
             this.model.addContact(contact);
             this.model.saveAll();
         }
@@ -49,30 +46,18 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
-    public void saveCSV(final JFrame frameToLock, final String[] nameOfFields, final List<Contact> listToSave) {
-        JFileChooser c = new JFileChooser();
-        // Demonstrate "Save" dialog:
-        int rVal = c.showSaveDialog(frameToLock);
-        if (rVal == JFileChooser.APPROVE_OPTION) {
-            System.out.println(c.getSelectedFile().getName());
-            System.out.println(c.getCurrentDirectory().toString());
-            // TODO this.model.
+    public void saveCSV(final String path, final List<String> nameOfFields, final List<Contact> listToSave)
+            throws IllegalArgumentException, IOException {
+        if (nameOfFields == null || nameOfFields.isEmpty() || listToSave == null || listToSave.isEmpty()) {
+            throw new IllegalArgumentException();
+        } else {
+            this.model.saveToCSV(path, nameOfFields, listToSave);
         }
-        if (rVal == JFileChooser.CANCEL_OPTION) {
-            System.out.println("You pressed cancel");
-        }
-        // TODO Metterci controlli sui file passati?
-
     }
 
     @Override
     public void removeContact(final Contact cntctToRemove) {
-        // TODO Auto-generated method stub
-    }
-
-    @Override
-    public void editContact(final Contact cntctToEdit) {
-        // TODO Auto-generated method stub
+        this.model.removeContact(cntctToRemove);
     }
 
     @Override
@@ -87,5 +72,14 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     @Override
     public String makeStringFromDate(final Date dateToConvert) {
         return this.formatter.format(dateToConvert);
+    }
+
+    @Override
+    public void editContact(final Contact cntctToEdit, final String name, final String surname, final String fiscalCode,
+            final String phoneNumber, final Optional<Date> birthdayDate, final String address, final String email,
+            final String homePhoneNumber, final String workPhoneNumber) {
+        cntctToEdit.editContact(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
+                workPhoneNumber);
+        //TODO ROBE su quicksearch
     }
 }
