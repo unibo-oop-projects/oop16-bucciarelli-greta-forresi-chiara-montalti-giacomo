@@ -80,6 +80,6 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
             final String homePhoneNumber, final String workPhoneNumber) {
         cntctToEdit.editContact(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
                 workPhoneNumber);
-        
+        //TODO ROBE su quicksearch
     }
 }
