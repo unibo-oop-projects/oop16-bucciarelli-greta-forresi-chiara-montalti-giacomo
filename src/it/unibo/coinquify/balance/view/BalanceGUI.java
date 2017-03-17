@@ -108,6 +108,18 @@ public class BalanceGUI implements PaneGUI {
 
         });
 
+        btShowLending.addActionListener(e -> {
+            this.refreshCreditor();
+            this.refreshPanelLending();
+            this.showLendingDisplay();
+        });
+
+        btAddLending.addActionListener(e -> {
+            this.refreshCreditor();
+            this.refreshPanelLending();
+            this.addLendingDisplay();
+        });
+
     }
 
     /**
@@ -242,6 +254,18 @@ public class BalanceGUI implements PaneGUI {
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         frame.setVisible(true);
         frame.pack();
+    }
+
+    private void addLendingDisplay() {
+
+    }
+
+    private void showLendingDisplay() {
+
+    }
+
+    private void refreshPanelLending() {
+
     }
 
     private void refreshCreditor() {
