@@ -60,7 +60,7 @@ public class BalanceGUI implements PaneGUI {
         this.centerPanel.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
-        this.mainPanel.add(BorderLayout.WEST, centerPanel);
+        this.mainPanel.add(BorderLayout.CENTER, centerPanel);
         this.mainPanel.add(BorderLayout.NORTH, labelTitle);
 
         this.mainDisplay();
@@ -78,12 +78,12 @@ public class BalanceGUI implements PaneGUI {
         this.southPanel.add(btAddDebts);
         this.southPanel.add(btAddLending);
         this.southPanel.add(btRefresh);
+        this.southPanel.add(btChange);
+        this.southPanel.add(btShowLending);
+        this.centerPanel.add(btShowDebts);
 
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
-        this.centerPanel.add(btChange);
-        this.centerPanel.add(btShowDebts);
-        this.centerPanel.add(btShowLending);
 
         //this.frameRoomMate.add(centerPanel);
 
@@ -246,9 +246,16 @@ public class BalanceGUI implements PaneGUI {
 
     private void refreshCreditor() {
 //        this.roomMateBoxCreditor.revalidate();
-//        this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
+        this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
+        this.centerPanel.removeAll();
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
+        this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
+        this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
+
         System.out.println("**REFRESH CREDITOR:  " + creditor.getName());
+
+        this.centerPanel.repaint();
+        this.centerPanel.validate();
 
     }
 
