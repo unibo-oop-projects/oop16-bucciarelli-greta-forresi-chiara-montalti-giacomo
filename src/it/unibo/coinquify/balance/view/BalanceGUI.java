@@ -36,7 +36,6 @@ public class BalanceGUI implements PaneGUI {
     private final Set<RoomMate> setRoomMate;
     private RoomMate creditor;
     private JComboBox<Object> roomMateBoxCreditor;
-   // private final JFrame frameRoomMate;
 
     /**
      * . new Balance GUI
@@ -53,7 +52,6 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
-     //   this.frameRoomMate = new JFrame();
         this.labelTitle = new JLabel(Messages.getMessages().getString("BALANCE_NAME"));
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
         this.southPanel.setLayout(new FlowLayout());
@@ -80,12 +78,11 @@ public class BalanceGUI implements PaneGUI {
         this.southPanel.add(btRefresh);
         this.southPanel.add(btChange);
         this.southPanel.add(btShowLending);
-        this.centerPanel.add(btShowDebts);
+        this.southPanel.add(btShowDebts);
 
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
 
-        //this.frameRoomMate.add(centerPanel);
 
         this.refreshCreditor();
 
@@ -245,8 +242,7 @@ public class BalanceGUI implements PaneGUI {
     }
 
     private void refreshCreditor() {
-//        this.roomMateBoxCreditor.revalidate();
-        this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
+
         this.centerPanel.removeAll();
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
