@@ -6,7 +6,6 @@ import java.awt.GridLayout;
 import java.awt.Label;
 import java.util.Set;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -108,6 +107,7 @@ public class BalanceGUI implements PaneGUI {
             this.refreshPanel();
 
         });
+
     }
 
     /**
@@ -178,13 +178,13 @@ public class BalanceGUI implements PaneGUI {
         final JPanel panelAdd = new JPanel();
         final JPanel northPanelAdd = new JPanel();
         final JPanel southPanelAdd = new JPanel();
-        final JButton btReset = new JButton(Messages.getMessages().getString("DELETE"));
+        final JButton btReset = new JButton(Messages.getMessages().getString("DELETE_ALL"));
         final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH"));
         final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
 
         panelAdd.setLayout(new BorderLayout());
         northPanelAdd.setLayout(new GridLayout(1, 3));
-        centerPanelShow.setLayout(new GridLayout(this.creditor.getListDebt().size(), 3));
+        centerPanelShow.setLayout(new GridLayout(this.creditor.getListDebt().size(), 4));
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.NORTH, northPanelAdd);
         panelAdd.add(BorderLayout.CENTER, centerPanelShow);
@@ -192,14 +192,18 @@ public class BalanceGUI implements PaneGUI {
         northPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR")));
         northPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBT")));
         northPanelAdd.add(new JLabel(Messages.getMessages().getString("DESCRIPTION")));
+        northPanelAdd.add(new JLabel(Messages.getMessages().getString("DELETE")));
         southPanelAdd.add(btRefresh);
         southPanelAdd.add(btReset);
         southPanelAdd.add(btOk);
 
         btReset.addActionListener(e -> {
-            this.creditor.getListDebt().clear();
-            this.refreshPanel();
-            System.out.println("Lista: " + this.creditor.getListDebt());
+            if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
+                    Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+
+                this.creditor.getListDebt().clear();
+                this.refreshPanel();
+            }
         });
 
         btOk.addActionListener(e -> {
@@ -231,7 +235,6 @@ public class BalanceGUI implements PaneGUI {
 
         btOk.addActionListener(e-> {
             this.refreshCreditor();
-            System.out.println(creditor.getName());
             frame.dispose();
         });
 
@@ -244,11 +247,10 @@ public class BalanceGUI implements PaneGUI {
     private void refreshCreditor() {
 
         this.centerPanel.removeAll();
+
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
-
-        System.out.println("**REFRESH CREDITOR:  " + creditor.getName());
 
         this.centerPanel.repaint();
         this.centerPanel.validate();
@@ -267,9 +269,19 @@ public class BalanceGUI implements PaneGUI {
 
             for (final Debt d : this.creditor.getListDebt()) {
 
-                this.centerPanelShow.add(new JCheckBox(d.getDebitor().getName()));
-                this.centerPanelShow.add(new JLabel(String.valueOf(d.getQuantity() + "€")));
-                this.centerPanelShow.add(new JLabel(d.getDescription()));
+                final JButton btDeleteDebts = new JButton(Messages.getMessages().getString("DELETE"));
+                this.centerPanelShow.add(new Label(d.getDebitor().getName()));
+                this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€")));
+                this.centerPanelShow.add(new Label(d.getDescription()));
+                this.centerPanelShow.add(btDeleteDebts);
+
+                btDeleteDebts.addActionListener(e-> {
+                    if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
+                            Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                    this.creditor.removeDebt(d);
+                    this.refreshPanel();
+                    }
+                });
             }
 
         }
