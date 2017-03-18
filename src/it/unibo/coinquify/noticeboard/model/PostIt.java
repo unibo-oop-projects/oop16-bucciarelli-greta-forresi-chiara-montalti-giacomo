@@ -14,4 +14,6 @@ public interface PostIt {
     Date getDateOfCreation();
     
     void editPostIt(String title, String body);
+
+    boolean isValid();
 }

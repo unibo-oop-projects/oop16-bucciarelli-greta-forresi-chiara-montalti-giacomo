@@ -1,19 +1,19 @@
 package it.unibo.coinquify.noticeboard.model;
 
-import java.util.ArrayList;
+import java.io.IOException;
 import java.util.List;
+
+import it.unibo.coinquify.file.NoticeBoardFile;
 
 public class NoticeBoardImpl implements NoticeBoard {
 
     private List<String> rules;
     private List<PostIt> postIt;
 
-    public NoticeBoardImpl() {
-        // TODO this.rules = Tira giu da file
-        this.rules = new ArrayList<>(); // TODO DA cancellare
+    public NoticeBoardImpl() throws ClassNotFoundException, IOException {
 
-        // TODO this.postIt = Da file
-        this.postIt = new ArrayList<>();
+        this.postIt = NoticeBoardFile.readPostIt();
+        this.rules = NoticeBoardFile.readRules();
         this.postIt.add(new PostItImpl("Titolo", " Corpo Bla"));
         this.postIt.add(new PostItImpl("Titolo2", " Corpo Bla Bla"));
         this.postIt.add(new PostItImpl("Titolo3", " Corpo Bla Bla Bla"));
@@ -58,5 +58,15 @@ public class NoticeBoardImpl implements NoticeBoard {
     @Override
     public void editPostIt(final PostIt postIt, final String title, final String body) {
         postIt.editPostIt(title, body);
+    }
+
+    @Override
+    public void loadRules(final List<String> readRules) {
+        this.rules = readRules;
+    }
+
+    @Override
+    public void loadPostIt(final List<PostIt> readPostIt) {
+        this.postIt = readPostIt;
     }
 }

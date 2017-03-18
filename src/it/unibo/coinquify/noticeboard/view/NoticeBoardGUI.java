@@ -8,6 +8,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Panel;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +45,12 @@ public class NoticeBoardGUI implements PaneGUI {
 
         this.formatter = new SimpleDateFormat(PATTERN, Messages.getMessages().getCurrentLocale());
         this.panel = new JPanel();
-        this.controller = new NoticeBoardControllerImpl();
+        try {
+            this.controller = new NoticeBoardControllerImpl();
+        } catch (ClassNotFoundException | IOException e1) {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
         this.rules = this.controller.getRules();
         this.postits = this.controller.getPostIt();
 
@@ -196,7 +202,6 @@ public class NoticeBoardGUI implements PaneGUI {
                     this.listOfRules.add(new JLabel(jTextField.getText()));
                     this.rules.add(jTextField.getText());
                 }
-                this.controller.saveRules(this.rules);
                 this.listOfRules.setPreferredSize(new Dimension(300, 800));
                 this.listOfRules.updateUI();
                 this.listOfRules.repaint();
@@ -227,6 +232,16 @@ public class NoticeBoardGUI implements PaneGUI {
     @Override
     public String getName() {
         return "Bacheca";
+    }
+
+    public void saveToFile() {
+        try {
+            this.controller.saveRules();
+            this.controller.savePostIt();
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
     }
 
 }

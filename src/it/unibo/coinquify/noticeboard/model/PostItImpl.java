@@ -1,9 +1,14 @@
 package it.unibo.coinquify.noticeboard.model;
 
+import java.io.Serializable;
 import java.util.Date;
 
-public class PostItImpl implements PostIt {
+public class PostItImpl implements PostIt,Serializable {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
     private String title;
     private String body;
     private Date dateOfCreation;
@@ -41,6 +46,11 @@ public class PostItImpl implements PostIt {
     @Override
     public Date getDateOfCreation() {
         return dateOfCreation;
+    }
+
+    @Override
+    public boolean isValid() {
+        return (!this.title.isEmpty() && this.dateOfCreation != null);
     }
 
 }

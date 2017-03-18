@@ -28,7 +28,14 @@ public final class FilePathsConstants {
      * Shopping list path.
      */
     public static final String SHOPPING_LIST = DIR_PATH + SEPARATOR + "shoppingList.txt";
-    // TODO noticeboard
+    /**
+     * PostIt It path.
+     */
+    public static final String NOTICE_BOARD_POSTIT = DIR_PATH + SEPARATOR + "postIt.txt";
+    /**
+     * Rules path.
+     */
+    public static final String NOTICE_BOARD_RULES = DIR_PATH + SEPARATOR + "rules.txt";
 
     private FilePathsConstants() {
     }

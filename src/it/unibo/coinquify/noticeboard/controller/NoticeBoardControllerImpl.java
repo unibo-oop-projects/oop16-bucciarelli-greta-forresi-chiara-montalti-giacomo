@@ -1,7 +1,9 @@
 package it.unibo.coinquify.noticeboard.controller;
 
+import java.io.IOException;
 import java.util.List;
 
+import it.unibo.coinquify.file.NoticeBoardFile;
 import it.unibo.coinquify.noticeboard.model.NoticeBoard;
 import it.unibo.coinquify.noticeboard.model.NoticeBoardImpl;
 import it.unibo.coinquify.noticeboard.model.PostIt;
@@ -11,8 +13,10 @@ public class NoticeBoardControllerImpl implements NoticeBoardController {
 
     private NoticeBoard model;
 
-    public NoticeBoardControllerImpl() {
+    public NoticeBoardControllerImpl() throws ClassNotFoundException, IOException {
         this.model = new NoticeBoardImpl();
+        this.model.loadRules(NoticeBoardFile.readRules());
+        this.model.loadPostIt(NoticeBoardFile.readPostIt());
     }
 
     @Override
@@ -21,8 +25,8 @@ public class NoticeBoardControllerImpl implements NoticeBoardController {
     }
 
     @Override
-    public void saveRules(final List<String> rulesToSave) {
-        // TODO Auto-generated method stub
+    public void saveRules() throws IOException {
+        NoticeBoardFile.saveRules(this.model.getRules());
     }
 
     @Override
@@ -31,9 +35,8 @@ public class NoticeBoardControllerImpl implements NoticeBoardController {
     }
 
     @Override
-    public void savePostIt(final List<PostIt> postItToSave) {
-        // TODO Auto-generated method stub
-
+    public void savePostIt() throws IOException {
+        NoticeBoardFile.savePostIt(this.model.getNoticeBoard());
     }
 
     @Override

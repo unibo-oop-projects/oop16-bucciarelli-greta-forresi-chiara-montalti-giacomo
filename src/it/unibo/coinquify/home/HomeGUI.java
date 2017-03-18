@@ -79,6 +79,7 @@ public class HomeGUI extends JFrame {
                     // save all room mates
                     RoomMatesFile.writeRoomMates(home.getRoomMates());
                     PhoneBookFile.saveContacts(telephoneBook.getModel().getAllContacts());
+                    noticeboard.saveToFile();
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(calendar.getPanel(),
                             Messages.getMessages().getString("ERROR_IN_ROOM_MATES_SAVING")); // TODO

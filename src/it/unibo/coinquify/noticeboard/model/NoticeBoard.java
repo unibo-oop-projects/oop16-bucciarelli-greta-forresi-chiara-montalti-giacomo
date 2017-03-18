@@ -25,4 +25,8 @@ public interface NoticeBoard {
     void deletePostIt(PostIt postItToDelete);
     
     void editPostIt(PostIt postIt, String title, String body);
+
+    void loadRules(List<String> readRules);
+
+    void loadPostIt(List<PostIt> readPostIt);
 }
