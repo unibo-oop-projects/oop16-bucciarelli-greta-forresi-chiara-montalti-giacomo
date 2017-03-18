@@ -12,7 +12,7 @@ public class LendingImpl implements Lending, Serializable {
 
     private static final long serialVersionUID = 1L;
     private final String description;
-    private final RoomMate debitor;
+    private final Object debitor;
 
     /**
      * New Lending.
@@ -20,13 +20,13 @@ public class LendingImpl implements Lending, Serializable {
      * @param debitor 
      * @param description 
      */
-    public LendingImpl(final RoomMate debitor, final String description) {
+    public LendingImpl(final Object debitor, final String description) {
         this.debitor = debitor;
         this.description = description;
     }
 
     @Override
-    public RoomMate getDebitor() {
+    public Object getDebitor() {
 
         return this.debitor;
     }

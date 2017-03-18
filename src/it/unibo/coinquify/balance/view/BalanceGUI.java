@@ -6,6 +6,7 @@ import java.awt.GridLayout;
 import java.awt.Label;
 import java.util.Set;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -28,6 +29,7 @@ import it.unibo.coinquify.utils.PaneGUI;
 public class BalanceGUI implements PaneGUI {
 
     private static final int TEXT_LENGHT_DEFAULT = 15;
+    private static final int ADD_DEFAULT_ROW = 5;
     private final JPanel mainPanel;
     private final JPanel southPanel;
     private final JPanel centerPanel;
@@ -127,10 +129,12 @@ public class BalanceGUI implements PaneGUI {
      * Display for Add a new Debts.
      */
     private void addDebtDisplay() {
+
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_DEBT"));
         final JPanel panelAdd = new JPanel();
         final JPanel centerPanelAdd = new JPanel();
         final JPanel southPanelAdd = new JPanel();
+        final JCheckBox checkCommonDebt = new JCheckBox(Messages.getMessages().getString("COMMON_DEBT"));
         final JTextField textDebt = new JTextField(TEXT_LENGHT_DEFAULT);
         final JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
         final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
@@ -138,11 +142,14 @@ public class BalanceGUI implements PaneGUI {
 
         this.refreshPanel();
         panelAdd.setLayout(new BorderLayout());
-        centerPanelAdd.setLayout(new GridLayout(4, 2));
+        centerPanelAdd.setLayout(new GridLayout(ADD_DEFAULT_ROW, 2));
         southPanelAdd.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         southPanelAdd.add(btOk);
+
+        centerPanelAdd.add(checkCommonDebt);
+        centerPanelAdd.add(BorderLayout.CENTER, new JLabel(""));
 
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
@@ -158,6 +165,14 @@ public class BalanceGUI implements PaneGUI {
 
         btOk.addActionListener(e -> {
             this.refreshCreditor();
+
+            if (checkCommonDebt.isSelected()) {
+
+                for (final RoomMate r : this.setRoomMate) {
+                    r.addDebt(new DebtImpl(textDescription.getText(), Messages.getMessages().getString("HOUSE_DEBT"), (Double.valueOf(textDebt.getText()) / setRoomMate.size())));
+                }
+
+            } else {
             try {
                 if (Double.valueOf(textDebt.getText()) < 0) {
                     JOptionPane.showMessageDialog(this.centerPanel,
@@ -173,6 +188,7 @@ public class BalanceGUI implements PaneGUI {
             } catch (Exception e1) {
                 JOptionPane.showMessageDialog(this.centerPanel, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
             }
+        }
 
             frame.dispose();
         });
@@ -196,7 +212,7 @@ public class BalanceGUI implements PaneGUI {
 
         panelAdd.setLayout(new BorderLayout());
         northPanelShow.setLayout(new GridLayout(1, 4));
-        centerPanelShow.setLayout(new GridLayout(this.creditor.getListDebt().size(), 4));
+        centerPanelShow.setLayout(new GridLayout(0, 4));
         southPanelShow.setLayout(new FlowLayout());
         panelAdd.add(BorderLayout.NORTH, northPanelShow);
         panelAdd.add(BorderLayout.CENTER, centerPanelShow);
@@ -256,10 +272,12 @@ public class BalanceGUI implements PaneGUI {
      * Display for Add a new Lending
      */
     private void addLendingDisplay() {
+
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_LENDING"));
         final JPanel panelAdd = new JPanel();
         final JPanel centerPanelAdd = new JPanel();
         final JPanel southPanelAdd = new JPanel();
+        final JCheckBox checkCommonLending = new JCheckBox(Messages.getMessages().getString("COMMON_LENDING"));
         final JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
         final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
         final JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(setRoomMate.toArray());
@@ -271,6 +289,9 @@ public class BalanceGUI implements PaneGUI {
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         southPanelAdd.add(btOk);
 
+        centerPanelAdd.add(checkCommonLending);
+        centerPanelAdd.add(BorderLayout.CENTER, new JLabel(""));
+
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
 
@@ -281,17 +302,26 @@ public class BalanceGUI implements PaneGUI {
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
-            this.refreshCreditor();
-            try {
-                 if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
-                    JOptionPane.showMessageDialog(panelAdd,
-                            Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
 
-                } else {
-                    this.creditor.addLending(new LendingImpl((RoomMate) roomMateBoxDebitor.getSelectedItem(), textDescription.getText()));
+            this.refreshCreditor();
+            if (checkCommonLending.isSelected()) {
+
+                for (final RoomMate r : this.setRoomMate) {
+                    r.addLending(new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"), textDescription.getText()));
                 }
-            } catch (Exception e1) {
-                JOptionPane.showMessageDialog(panelAdd, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
+            } else {
+                try {
+                    if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
+                        JOptionPane.showMessageDialog(panelAdd,
+                                Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
+
+                    } else {
+                        this.creditor.addLending(new LendingImpl((RoomMate) roomMateBoxDebitor.getSelectedItem(),
+                                textDescription.getText()));
+                    }
+                } catch (Exception e1) {
+                    JOptionPane.showMessageDialog(panelAdd, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
+                }
             }
 
             frame.dispose();
@@ -362,7 +392,7 @@ public class BalanceGUI implements PaneGUI {
             for (final Lending l : this.creditor.getListLending()) {
 
                 final JButton btDeleteLending = new JButton(Messages.getMessages().getString("DELETE"));
-                this.centerPanelShowLending.add(new Label(l.getDebitor().getName()));
+                this.centerPanelShowLending.add(new Label(l.getDebitor().toString()));
                 this.centerPanelShowLending.add(new Label(l.getDescription()));
                 this.centerPanelShowLending.add(btDeleteLending);
 
@@ -413,7 +443,7 @@ public class BalanceGUI implements PaneGUI {
             for (final Debt d : this.creditor.getListDebt()) {
 
                 final JButton btDeleteDebts = new JButton(Messages.getMessages().getString("DELETE"));
-                this.centerPanelShow.add(new Label(d.getDebitor().getName()));
+                this.centerPanelShow.add(new Label(d.getDebitor().toString()));
                 this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€")));
                 this.centerPanelShow.add(new Label(d.getDescription()));
                 this.centerPanelShow.add(btDeleteDebts);

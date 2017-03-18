@@ -10,7 +10,7 @@ public interface Lending {
     /**
      * @return the debitor
      */
-    RoomMate getDebitor();
+    Object getDebitor();
  
     /**
      * @return the description
