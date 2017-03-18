@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 
 /**
- * 
+ * new debt.
  *
  */
 public class DebtImpl implements Debt, Serializable {

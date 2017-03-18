@@ -2,10 +2,9 @@ package it.unibo.coinquify.balance.model;
 
 import java.io.Serializable;
 
-import it.unibo.coinquify.roommates.model.RoomMate;
 
 /**
- *
+ * new Lending.
  *
  */
 public class LendingImpl implements Lending, Serializable {
