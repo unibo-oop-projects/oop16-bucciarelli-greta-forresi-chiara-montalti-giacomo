@@ -157,7 +157,6 @@ public class RoomMateImpl implements RoomMate, Serializable {
 
     @Override
     public List<Debt> getListDebt() {
-        // TODO Auto-generated method stub
         return this.listDebts;
     }
 
