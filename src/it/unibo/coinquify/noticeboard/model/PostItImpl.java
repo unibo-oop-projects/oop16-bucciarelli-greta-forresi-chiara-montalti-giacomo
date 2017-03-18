@@ -1,0 +1,46 @@
+package it.unibo.coinquify.noticeboard.model;
+
+import java.util.Date;
+
+public class PostItImpl implements PostIt {
+
+    private String title;
+    private String body;
+    private Date dateOfCreation;
+
+    public PostItImpl(final String title, final String body) {
+        this.title = title;
+        this.body = body;
+        this.dateOfCreation = new Date();
+    }
+
+    @Override
+    public void editPostIt(final String title, final String body) {
+        setTitle(title);
+        setBody(body);
+    }
+
+    private void setTitle(final String title) {
+        this.title = title;
+    }
+
+    private void setBody(final String body) {
+        this.body = body;
+    }
+
+    @Override
+    public String getTitle() {
+        return title;
+    }
+
+    @Override
+    public String getBody() {
+        return body;
+    }
+
+    @Override
+    public Date getDateOfCreation() {
+        return dateOfCreation;
+    }
+
+}

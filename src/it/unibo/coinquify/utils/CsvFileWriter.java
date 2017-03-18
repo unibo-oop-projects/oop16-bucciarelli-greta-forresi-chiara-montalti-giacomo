@@ -3,7 +3,6 @@ package it.unibo.coinquify.utils;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.nio.file.FileAlreadyExistsException;
 import java.util.List;
 
 import it.unibo.coinquify.telephonebook.model.Contact;

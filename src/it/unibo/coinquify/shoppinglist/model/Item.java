@@ -13,6 +13,6 @@ public interface Item {
     void setItem(final String item);
 
     void setQuantty(final String quantity);
-    
+
     String toString();
 }
