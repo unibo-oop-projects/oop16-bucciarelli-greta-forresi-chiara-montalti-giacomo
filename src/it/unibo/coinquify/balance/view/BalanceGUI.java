@@ -14,6 +14,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import it.unibo.coinquify.balance.controller.BalanceController;
+import it.unibo.coinquify.balance.controller.BalanceControllerImpl;
 import it.unibo.coinquify.balance.model.Debt;
 import it.unibo.coinquify.balance.model.DebtImpl;
 import it.unibo.coinquify.balance.model.Lending;
@@ -36,6 +38,7 @@ public class BalanceGUI implements PaneGUI {
     private final JLabel labelTitle;
     private final JPanel centerPanelShowLending;
     private final JPanel centerPanelShow;
+    private final BalanceController controller;
     private final Set<RoomMate> setRoomMate;
     private RoomMate creditor;
     private JComboBox<Object> roomMateBoxCreditor;
@@ -43,10 +46,12 @@ public class BalanceGUI implements PaneGUI {
     /**
      * . new Balance GUI
      * 
-     * @param roomMates of the house
+     * @param roomMates
+     *            of the house
      */
     public BalanceGUI(final Set<RoomMate> roomMates) {
 
+        this.controller = new BalanceControllerImpl();
         this.setRoomMate = roomMates;
         this.roomMateBoxCreditor = new JComboBox<>(setRoomMate.toArray());
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
@@ -169,26 +174,32 @@ public class BalanceGUI implements PaneGUI {
             if (checkCommonDebt.isSelected()) {
 
                 for (final RoomMate r : this.setRoomMate) {
-                    r.addDebt(new DebtImpl(textDescription.getText(), Messages.getMessages().getString("HOUSE_DEBT"), (Double.valueOf(textDebt.getText()) / setRoomMate.size())));
+                    this.controller.addDebt(
+                            new DebtImpl(textDescription.getText(), Messages.getMessages().getString("HOUSE_DEBT"),
+                                    (Double.valueOf(textDebt.getText()) / setRoomMate.size())), r);
+
                 }
 
             } else {
-            try {
-                if (Double.valueOf(textDebt.getText()) < 0) {
-                    JOptionPane.showMessageDialog(this.centerPanel,
-                            Messages.getMessages().getString("CONTROL_FIELD_FAIL_MIN_ZERO"));
-                } else if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
-                    JOptionPane.showMessageDialog(this.centerPanel,
-                            Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
+                try {
+                    if (Double.valueOf(textDebt.getText()) < 0) {
+                        JOptionPane.showMessageDialog(this.centerPanel,
+                                Messages.getMessages().getString("CONTROL_FIELD_FAIL_MIN_ZERO"));
+                    } else if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
+                        JOptionPane.showMessageDialog(this.centerPanel,
+                                Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
 
-                } else {
-                    this.creditor.addDebt(new DebtImpl(textDescription.getText(),
-                            (RoomMate) roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText())));
+                    } else {
+                        this.controller.addDebt(new DebtImpl(textDescription.getText(),
+                                (RoomMate) roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText())),
+                                creditor);
+
+                    }
+                } catch (Exception e1) {
+                    JOptionPane.showMessageDialog(this.centerPanel,
+                            Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
                 }
-            } catch (Exception e1) {
-                JOptionPane.showMessageDialog(this.centerPanel, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
             }
-        }
 
             frame.dispose();
         });
@@ -257,7 +268,7 @@ public class BalanceGUI implements PaneGUI {
         panelChange.add(BorderLayout.CENTER, roomMateBoxCreditor);
         panelChange.add(btOk);
 
-        btOk.addActionListener(e-> {
+        btOk.addActionListener(e -> {
             this.refreshCreditor();
             frame.dispose();
         });
@@ -307,7 +318,8 @@ public class BalanceGUI implements PaneGUI {
             if (checkCommonLending.isSelected()) {
 
                 for (final RoomMate r : this.setRoomMate) {
-                    r.addLending(new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"), textDescription.getText()));
+                    this.controller.addLending(new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"),
+                            textDescription.getText()), r);
                 }
             } else {
                 try {
@@ -316,8 +328,8 @@ public class BalanceGUI implements PaneGUI {
                                 Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
 
                     } else {
-                        this.creditor.addLending(new LendingImpl((RoomMate) roomMateBoxDebitor.getSelectedItem(),
-                                textDescription.getText()));
+                        this.controller.addLending(new LendingImpl((RoomMate) roomMateBoxDebitor.getSelectedItem(),
+                                textDescription.getText()), creditor);
                     }
                 } catch (Exception e1) {
                     JOptionPane.showMessageDialog(panelAdd, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
@@ -370,7 +382,6 @@ public class BalanceGUI implements PaneGUI {
             frame.dispose();
         });
 
-
         frame.add(panelAdd);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         frame.setVisible(true);
@@ -396,12 +407,12 @@ public class BalanceGUI implements PaneGUI {
                 this.centerPanelShowLending.add(new Label(l.getDescription()));
                 this.centerPanelShowLending.add(btDeleteLending);
 
-                btDeleteLending.addActionListener(e-> {
+                btDeleteLending.addActionListener(e -> {
                     if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
-                            Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
-
-                    this.creditor.removeLending(l);
-                    this.refreshPanelLending();
+                            Messages.getMessages().getString("WARNING"),
+                            JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                        this.controller.removeLending(l, creditor);
+                        this.refreshPanelLending();
                     }
                 });
             }
@@ -448,11 +459,12 @@ public class BalanceGUI implements PaneGUI {
                 this.centerPanelShow.add(new Label(d.getDescription()));
                 this.centerPanelShow.add(btDeleteDebts);
 
-                btDeleteDebts.addActionListener(e-> {
+                btDeleteDebts.addActionListener(e -> {
                     if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
-                            Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
-                    this.creditor.removeDebt(d);
-                    this.refreshPanel();
+                            Messages.getMessages().getString("WARNING"),
+                            JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                        this.controller.removeDebt(d, creditor);
+                        this.refreshPanel();
                     }
                 });
             }
