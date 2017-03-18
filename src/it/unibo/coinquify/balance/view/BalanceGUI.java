@@ -72,16 +72,15 @@ public class BalanceGUI implements PaneGUI {
         final JButton btAddLending = new JButton(Messages.getMessages().getString("ADD_NEW_LENDING"));
         final JButton btChange = new JButton(Messages.getMessages().getString("CHANGE_CREDITOR"));
 
-        this.southPanel.add(btAddDebts);
-        this.southPanel.add(btAddLending);
-        this.southPanel.add(btRefresh);
         this.southPanel.add(btChange);
-        this.southPanel.add(btShowLending);
+        this.southPanel.add(btRefresh);
+        this.southPanel.add(btAddDebts);
         this.southPanel.add(btShowDebts);
+        this.southPanel.add(btAddLending);
+        this.southPanel.add(btShowLending);
 
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
-
 
         this.refreshCreditor();
 
@@ -285,7 +284,6 @@ public class BalanceGUI implements PaneGUI {
 
         centerPanelShow.removeAll();
         this.refreshCreditor();
-        this.strategy.refresh(this.creditor.getListDebt());
 
         if (this.creditor.getListDebt().isEmpty()) {
             this.centerPanelShow.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_DEBTS")));
