@@ -20,6 +20,8 @@ import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 
 import it.unibo.coinquify.file.ItemFile;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.shoppinglist.model.ShoppingList;
@@ -40,6 +42,7 @@ public class ShoppingListGUI implements PaneGUI {
     private boolean flag;
     private Map<JCheckBox, Integer> mapShoppingList;
     private ShoppingList listShoppingItem;
+    private final ShoppingListController controller;
     private Strategy strategy;
 
     /**.
@@ -57,7 +60,7 @@ public class ShoppingListGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.mapShoppingList = new HashMap<>();
         this.strategy = new StrategyImpl();
-
+        this.controller = new ShoppingListControllerImpl();
         this.flag = false;
         this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 4));
         this.panelSouth.setLayout(new FlowLayout());
@@ -183,7 +186,7 @@ public class ShoppingListGUI implements PaneGUI {
 
                     i = Integer.parseInt(textQuantity.getText());
                     this.mapShoppingList.put(c, i);
-                    this.listShoppingItem.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()));
+                    this.controller.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()), listShoppingItem);
 
                 }
 

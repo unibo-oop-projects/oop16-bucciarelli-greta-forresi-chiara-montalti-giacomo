@@ -19,6 +19,8 @@ import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 import it.unibo.coinquify.file.FilePathsConstants;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.utils.Messages;
 
@@ -28,6 +30,7 @@ import it.unibo.coinquify.utils.Messages;
  */
 public class StrategyImpl implements Strategy {
     private String l = " ";
+    private ShoppingListController controller;
     private static final int FONT_1 = 11;
     private static final int FONT_2 = 14;
 
@@ -35,6 +38,7 @@ public class StrategyImpl implements Strategy {
      * 
      */
     public StrategyImpl() {
+        this.controller = new ShoppingListControllerImpl();
     }
 
 
@@ -55,6 +59,7 @@ public class StrategyImpl implements Strategy {
                 for (final Item i : tmp) {
                     if (i.getItem().equals(c.getText())) {
                         lItem.remove(i);
+                        this.controller.removeItem(i, lItem);
 
                     }
                 }
