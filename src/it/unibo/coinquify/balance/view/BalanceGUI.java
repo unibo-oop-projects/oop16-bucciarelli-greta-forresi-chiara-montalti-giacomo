@@ -106,6 +106,7 @@ public class BalanceGUI implements PaneGUI {
         btRefresh.addActionListener(e -> {
             this.refreshCreditor();
             this.refreshPanel();
+            this.refreshPanelLending();
 
         });
 
@@ -117,14 +118,13 @@ public class BalanceGUI implements PaneGUI {
 
         btAddLending.addActionListener(e -> {
             this.refreshCreditor();
-            this.refreshPanelLending();
             this.addLendingDisplay();
         });
 
     }
 
     /**
-     * Display for the add.
+     * Display for Add a new Debts.
      */
     private void addDebtDisplay() {
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_DEBT"));
@@ -237,6 +237,7 @@ public class BalanceGUI implements PaneGUI {
 
         panelChange.setLayout(new GridLayout(2, 2));
         panelChange.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
+        roomMateBoxCreditor.revalidate();
         panelChange.add(BorderLayout.CENTER, roomMateBoxCreditor);
         panelChange.add(btOk);
 
@@ -251,6 +252,9 @@ public class BalanceGUI implements PaneGUI {
         frame.pack();
     }
 
+    /**
+     * Display for Add a new Lending
+     */
     private void addLendingDisplay() {
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_LENDING"));
         final JPanel panelAdd = new JPanel();
@@ -259,9 +263,7 @@ public class BalanceGUI implements PaneGUI {
         final JTextField textDescription = new JTextField(TEXT_LENGHT_DEFAULT);
         final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
         final JComboBox<Object> roomMateBoxDebitor = new JComboBox<>(setRoomMate.toArray());
-        roomMateBoxDebitor.addItem(Messages.getMessages().getString("HOME"));
 
-        this.refreshPanelLending();
         panelAdd.setLayout(new BorderLayout());
         centerPanelAdd.setLayout(new GridLayout(4, 2));
         southPanelAdd.setLayout(new FlowLayout());
@@ -282,14 +284,14 @@ public class BalanceGUI implements PaneGUI {
             this.refreshCreditor();
             try {
                  if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
-                    JOptionPane.showMessageDialog(this.centerPanel,
+                    JOptionPane.showMessageDialog(panelAdd,
                             Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
 
                 } else {
                     this.creditor.addLending(new LendingImpl((RoomMate) roomMateBoxDebitor.getSelectedItem(), textDescription.getText()));
                 }
             } catch (Exception e1) {
-                JOptionPane.showMessageDialog(this.centerPanel, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
+                JOptionPane.showMessageDialog(panelAdd, Messages.getMessages().getString("CONTROL_FIELD_FAIL"));
             }
 
             frame.dispose();
@@ -301,6 +303,9 @@ public class BalanceGUI implements PaneGUI {
         frame.pack();
     }
 
+    /**
+     * Show the current Lending of this creditor.
+     */
     private void showLendingDisplay() {
         final JFrame frame = new JFrame(Messages.getMessages().getString("DEBTS"));
         final JPanel panelAdd = new JPanel();
@@ -342,13 +347,16 @@ public class BalanceGUI implements PaneGUI {
         frame.pack();
     }
 
+    /**
+     * Refresh the Panel for the show of the Lending.
+     */
     private void refreshPanelLending() {
-        
+
         centerPanelShowLending.removeAll();
         this.refreshCreditor();
 
         if (this.creditor.getListLending().isEmpty()) {
-            this.centerPanelShow.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_LENDINGS")));
+            this.centerPanelShowLending.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_LENDINGS")));
         } else {
 
             for (final Lending l : this.creditor.getListLending()) {
@@ -374,6 +382,9 @@ public class BalanceGUI implements PaneGUI {
         this.centerPanelShowLending.validate();
     }
 
+    /**
+     * Refresh the Creditor Selected.
+     */
     private void refreshCreditor() {
 
         this.centerPanel.removeAll();
@@ -387,6 +398,9 @@ public class BalanceGUI implements PaneGUI {
 
     }
 
+    /**
+     * Refresh Panel for the Show of the debts.
+     */
     private void refreshPanel() {
 
         centerPanelShow.removeAll();
