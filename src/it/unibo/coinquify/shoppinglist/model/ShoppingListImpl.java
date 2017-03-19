@@ -3,14 +3,26 @@ package it.unibo.coinquify.shoppinglist.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 
+ *
+ */
 public class ShoppingListImpl implements ShoppingList {
 
     private final List<Item> listItem;
 
+    /**
+     * New Empty ShoppingList.
+     */
     public ShoppingListImpl() {
         this.listItem = new ArrayList<>();
     }
 
+    /**
+     * New ShoppingList.
+     * 
+     * @param lItem 
+     */
     public ShoppingListImpl(final List<Item> lItem) {
         this.listItem = new ArrayList<>(lItem);
     }
@@ -32,7 +44,7 @@ public class ShoppingListImpl implements ShoppingList {
     }
 
     @Override
-    public void remove(Item item) {
+    public void remove(final Item item) {
         this.listItem.remove(item);
 
     }
@@ -40,7 +52,7 @@ public class ShoppingListImpl implements ShoppingList {
     @Override
     public void removeAll() {
         List<Item> res = new ArrayList<>(listItem);
-        for (Item i : res) {
+        for (final Item i : res) {
             this.listItem.remove(i);
         }
 

@@ -8,13 +8,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
-
-import javax.swing.JCheckBox;
 
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
@@ -31,7 +25,7 @@ public final class ItemFile implements Serializable {
 
     /**
      * @return List<Item>
-     * @throws IOException
+     * @throws IOException 
      */
     public static List<Item> read() throws IOException {
         String i = " ", q = "0";
@@ -53,7 +47,7 @@ public final class ItemFile implements Serializable {
     }
 
     /**
-     * @param listItem
+     * @param listItem 
      */
     public static void write(final List<Item> listItem) {
         try (BufferedWriter in = new BufferedWriter(new FileWriter(FilePathsConstants.SHOPPING_LIST))) {

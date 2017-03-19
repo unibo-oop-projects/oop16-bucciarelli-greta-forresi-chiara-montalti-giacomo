@@ -3,6 +3,8 @@ package it.unibo.coinquify.roommates.model;
 import java.util.Date;
 import java.util.List;
 
+import it.unibo.coinquify.balance.model.Debt;
+import it.unibo.coinquify.balance.model.Lending;
 import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 
@@ -91,4 +93,40 @@ public interface RoomMate extends Person {
      * @return RoomMate birthDay.
      */
     Date getBirthDay();
+
+    /**
+     * @return the List of the debts 
+     */
+    List<Debt> getListDebt();
+
+    /**
+     * add a new debt.
+     * 
+     * @param debt 
+     */
+    void addDebt(Debt debt);
+
+    /**
+     * remove debt.
+     * 
+     * @param debt 
+     */
+    void removeDebt(Debt debt);
+
+    /**
+     * Add new Lending.
+     * @param lending 
+     */
+    void addLending(Lending lending);
+
+    /**
+     * Remove a Lending.
+     * @param lending 
+     */
+    void removeLending(Lending lending);
+
+    /**
+     * @return the list of Lending
+     */
+    List<Lending> getListLending();
 }

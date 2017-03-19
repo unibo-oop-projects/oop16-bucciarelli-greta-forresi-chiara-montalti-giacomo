@@ -6,6 +6,8 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+import it.unibo.coinquify.balance.model.Debt;
+import it.unibo.coinquify.balance.model.Lending;
 import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.model.Mansion;
 
@@ -24,6 +26,8 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private Date birthDay;
     private final List<Mansion> mansions;
     private String phoneNumber;
+    private List<Debt> listDebts;
+    private List<Lending> listLending;
 
     /**
      * 
@@ -49,6 +53,8 @@ public class RoomMateImpl implements RoomMate, Serializable {
         this.room = room;
         this.phoneNumber = phoneNumber;
         this.birthDay = birthDay;
+        this.listDebts = new ArrayList<>();
+        this.listLending = new ArrayList<>();
     }
 
     @Override
@@ -147,5 +153,37 @@ public class RoomMateImpl implements RoomMate, Serializable {
         return this.getName().hashCode() + this.getSurname().hashCode() + this.getFiscalCode().hashCode()
                 + this.getPhoneNumber().hashCode() + this.getRoom().hashCode() + this.getBirthDay().hashCode()
                 + this.getMansions().hashCode() + 1;
+    }
+
+    @Override
+    public List<Debt> getListDebt() {
+        return this.listDebts;
+    }
+
+    @Override
+    public void addDebt(final Debt debt) {
+        this.listDebts.add(debt);
+    }
+
+    @Override
+    public void removeDebt(final Debt debt) {
+        this.listDebts.remove(debt);
+    }
+
+    @Override
+    public void addLending(final Lending lending) {
+       this.listLending.add(lending);
+
+    }
+
+    @Override
+    public void removeLending(final Lending lending) {
+        this.listLending.remove(lending);
+
+    }
+
+    @Override
+    public List<Lending> getListLending() {
+        return this.listLending;
     }
 }

@@ -20,10 +20,13 @@ import javax.swing.JTextField;
 import com.itextpdf.text.DocumentException;
 
 import it.unibo.coinquify.file.ItemFile;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
 import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
+import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 
 /**
@@ -39,24 +42,27 @@ public class ShoppingListGUI implements PaneGUI {
     private boolean flag;
     private Map<JCheckBox, Integer> mapShoppingList;
     private ShoppingList listShoppingItem;
+    private final ShoppingListController controller;
     private Strategy strategy;
 
-    /**
+    /**.
      * New ShoppingListGUI
-     * @throws ClassNotFoundException
-     * @throws IOException
+     * 
+     * @throws ClassNotFoundException 
+     * @throws IOException 
+     * 
      */
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
 
         this.panel = new JPanel();
-        this.labelTitle = new JLabel("**LISTA DELLA SPESA**");
+        this.labelTitle = new JLabel(Messages.getMessages().getString("SHOPPING_LIST_NAME"));
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.mapShoppingList = new HashMap<>();
         this.strategy = new StrategyImpl();
-
+        this.controller = new ShoppingListControllerImpl();
         this.flag = false;
-        this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 2));
+        this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 4));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
@@ -87,10 +93,10 @@ public class ShoppingListGUI implements PaneGUI {
      */
     private void mainDisplay() throws ClassNotFoundException, IOException {
 
-        JButton btRefresh = new JButton("Aggiorna Lista");
-        JButton btAdd = new JButton("Aggiungi");
-        JButton btStampa = new JButton("Salva Lista");
-        JButton btReset = new JButton("Svuota Lista");
+        JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH_SHOPPINGLIST"));
+        JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_ITEM"));
+        JButton btStampa = new JButton(Messages.getMessages().getString("SAVE_SHOPPINGLIST"));
+        JButton btReset = new JButton(Messages.getMessages().getString("DELETE_SHOPPINGLIST"));
         this.panelSouth.add(btAdd);
         this.panelSouth.add(btRefresh);
         this.panelSouth.add(btStampa);
@@ -118,12 +124,12 @@ public class ShoppingListGUI implements PaneGUI {
         btStampa.addActionListener(e -> {
             try {
                 this.strategy.createPDF();
-                JOptionPane.showMessageDialog(this.panel, "FILE PDF CREATO NELLA TUA HOME");
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("PDF_CREATE"));
             } catch (DocumentException e1) {
-                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - DocumentException");
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("PDF_CREATE_ERROR"));
                 e1.printStackTrace();
             } catch (IOException e2) {
-                JOptionPane.showMessageDialog(this.panel, "Errore: Creazione del PDF - IOException");
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("PDF_CREATE_ERROR"));
                 e2.printStackTrace();
             }
             this.refreshbt();
@@ -143,16 +149,16 @@ public class ShoppingListGUI implements PaneGUI {
         mainPanel.setLayout(new BorderLayout());
         mainPanel.add(BorderLayout.CENTER, panelAdd);
         mainPanel.add(BorderLayout.SOUTH, panelSouth);
-        JButton btOk = new JButton("Ok");
-        final JFrame frame = new JFrame("Aggiungi un Elemento");
+        JButton btOk = new JButton(Messages.getMessages().getString("OK"));
+        final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_ITEM"));
         panelAdd.setLayout(new GridLayout(2, 2));
 
         final JTextField textItem = new JTextField(15);
-        panelAdd.add(new JLabel("Cosa ti Serve?", Label.RIGHT));
+        panelAdd.add(new JLabel(Messages.getMessages().getString("WHAT_DO_YOU_NEED"), Label.RIGHT));
         panelAdd.add(BorderLayout.CENTER, textItem);
 
         final JTextField textQuantity = new JTextField(3);
-        panelAdd.add(new JLabel("Quantità: ", Label.RIGHT));
+        panelAdd.add(new JLabel(Messages.getMessages().getString("HOW_MUCH"), Label.RIGHT));
         panelAdd.add(BorderLayout.CENTER, textQuantity);
         panelSouth.add(btOk);
 
@@ -169,23 +175,23 @@ public class ShoppingListGUI implements PaneGUI {
                 }
 
                 if (Integer.parseInt(textQuantity.getText()) < 0) {
-                    JOptionPane.showMessageDialog(this.panel, "Errore: Quantità minore di zero, Riprova.");
+                    JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_ITEM_MIN_ZERO"));
                     frame.dispose();
                 } else if (flag) {
                     JOptionPane.showMessageDialog(this.panel,
-                            "Errore: l'elemento è già presente nella lista, Riprova.");
+                            Messages.getMessages().getString("ERROR_ITEM_EQUALS"));
                     flag = false;
                     frame.dispose();
                 } else {
 
                     i = Integer.parseInt(textQuantity.getText());
                     this.mapShoppingList.put(c, i);
-                    this.listShoppingItem.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()));
+                    this.controller.addItem(new ItemImpl(textItem.getText(), textQuantity.getText()), listShoppingItem);
 
                 }
 
             } catch (Exception e6) {
-                JOptionPane.showMessageDialog(this.panel, "Errore: Elemento NON corretto, Riprova.");
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_ITEM_NOT_CORRECT"));
             }
 
             this.refreshbt();
@@ -213,12 +219,14 @@ public class ShoppingListGUI implements PaneGUI {
         this.strategy.refresh(this.mapShoppingList, this.listShoppingItem.getItems());
 
         if (this.mapShoppingList.isEmpty()) {
-            this.panel.add(new Label("LA TUA LISTA DELLA SPESA E' VUOTA"));
+            this.panel.add(new Label(Messages.getMessages().getString("SHOPPING_LIST_EMPTY")));
 
         } else {
             for (JCheckBox c : this.mapShoppingList.keySet()) {
                 this.panel.add(c);
                 this.panel.add(new Label(String.valueOf(this.mapShoppingList.get(c)), Label.LEFT));
+                this.panel.add(new Label(" "));
+                this.panel.add(new Label(" "));
             }
         }
 
@@ -230,7 +238,7 @@ public class ShoppingListGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Lista della spesa";
+        return Messages.getMessages().getString("SHOPPING_LIST_NAME");
     }
 
 }

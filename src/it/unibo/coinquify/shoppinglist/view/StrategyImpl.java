@@ -19,40 +19,47 @@ import com.itextpdf.text.PageSize;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfWriter;
 import it.unibo.coinquify.file.FilePathsConstants;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
+import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
 import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.utils.Messages;
 
 /**
- * @author Greta
+ *
  *
  */
 public class StrategyImpl implements Strategy {
     private String l = " ";
-    private static int FONT_1 = 11;
-    private static int FONT_2 = 14;
+    private ShoppingListController controller;
+    private static final int FONT_1 = 11;
+    private static final int FONT_2 = 14;
 
     /**
      * 
      */
     public StrategyImpl() {
+        this.controller = new ShoppingListControllerImpl();
     }
 
-  
+
     /* (non-Javadoc)
      * @see it.unibo.coinquify.shoppinglist.view.Strategy#refresh(java.util.Map, java.util.List)
      */
+    @Override
     public void refresh(final Map<JCheckBox, Integer> lCheck, final List<Item> lItem) {
 
-        Set<JCheckBox> res = new HashSet<>(lCheck.keySet());
-        List<Item> tmp = new ArrayList<>(lItem);
-        for (JCheckBox c : res) {
+       final Set<JCheckBox> res = new HashSet<>(lCheck.keySet());
+       final  List<Item> tmp = new ArrayList<>(lItem);
+        for (final JCheckBox c : res) {
 
             if (c.isSelected()) {
 
                 lCheck.remove(c);
 
-                for (Item i : tmp) {
+                for (final Item i : tmp) {
                     if (i.getItem().equals(c.getText())) {
                         lItem.remove(i);
+                        this.controller.removeItem(i, lItem);
 
                     }
                 }
@@ -77,36 +84,36 @@ public class StrategyImpl implements Strategy {
      * @see it.unibo.coinquify.shoppinglist.view.Strategy#createPDF()
      *
      */
+    @Override
     public void createPDF() throws DocumentException, IOException {
-        Document documentPDF = new Document(PageSize.A4);
+        final Document documentPDF = new Document(PageSize.A4);
         PdfWriter.getInstance(documentPDF, new FileOutputStream(
         System.getProperty("user.home") + System.getProperty("file.separator") + "shoppinglist.pdf"));
 
-        BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST));
+        final BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST));
         documentPDF.open();
 
-        Font font1 = new Font();
+        final Font font1 = new Font();
         font1.setStyle(Font.NORMAL);
         font1.setSize(FONT_1);
 
-        Font font2 = new Font();
+        final Font font2 = new Font();
         font2.setStyle(Font.BOLD);
         font2.setSize(FONT_2);
 
         documentPDF.add(new Paragraph("\n"));
-        Paragraph title = new Paragraph("LISTA DELLA SPESA", font2);
+        final Paragraph title = new Paragraph(Messages.getMessages().getString("SHOPPING_LIST_NAME"), font2);
         title.setAlignment(Element.ALIGN_CENTER);
         documentPDF.add(title);
         documentPDF.add(new Paragraph("\n"));
 
         while ((l = out.readLine()) != null) {
-            System.out.println(l);
-            Paragraph para = new Paragraph(l + " " + out.readLine() + "\n", font1);
+            final Paragraph para = new Paragraph(l + " " + out.readLine() + "\n", font1);
             para.setAlignment(Element.ALIGN_JUSTIFIED);
             documentPDF.add(para);
         }
 
-        Paragraph author = new Paragraph("Creato da Coinquify", font2);
+        final Paragraph author = new Paragraph(Messages.getMessages().getString("CREATE_COINQUIFY"), font2);
         font2.setSize(10);
         author.setAlignment(Element.ALIGN_CENTER);
         documentPDF.add(new Paragraph("\n"));
