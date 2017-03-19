@@ -38,14 +38,8 @@ public final class ItemFile implements Serializable {
              res.add(new ItemImpl(i, q));
              }
 
-//            while (i != null) {
-//                i = out.readLine();
-//                q = out.readLine();
-//                res.add(new ItemImpl(i, q));
-//            }
 
         } catch (FileNotFoundException e) {
-            // TODO riguarda
             return res;
         }
         return res;

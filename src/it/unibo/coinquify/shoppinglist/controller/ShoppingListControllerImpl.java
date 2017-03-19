@@ -1,5 +1,6 @@
 package it.unibo.coinquify.shoppinglist.controller;
 
+
 import java.util.List;
 
 import it.unibo.coinquify.shoppinglist.model.Item;

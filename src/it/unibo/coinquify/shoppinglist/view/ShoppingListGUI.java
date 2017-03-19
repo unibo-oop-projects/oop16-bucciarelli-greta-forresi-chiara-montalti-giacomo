@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 
 import com.itextpdf.text.DocumentException;
 
+
 import it.unibo.coinquify.file.ItemFile;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListController;
 import it.unibo.coinquify.shoppinglist.controller.ShoppingListControllerImpl;
