@@ -5,6 +5,7 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.text.DateFormat;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -104,11 +105,13 @@ public class RoomMatesGUI implements PaneGUI {
                 this.addRoomMateFrame(Optional.empty());
             } catch (OperationNotSupportedException e1) {
                 JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("WARNING_MAX_ROOM_MATES"));
+            } catch (ParseException e1) {
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR"));
             }
         });
     }
 
-    private void addRoomMateFrame(final Optional<RoomMate> roomMate) throws OperationNotSupportedException {
+    private void addRoomMateFrame(final Optional<RoomMate> roomMate) throws OperationNotSupportedException, ParseException {
 
         if (this.roomMates.size() > Constants.MAX_ROOM_MATES) {
             throw new OperationNotSupportedException();
@@ -256,6 +259,8 @@ public class RoomMatesGUI implements PaneGUI {
                 } catch (OperationNotSupportedException e1) {
                     JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("WARNING_MAX_ROOM_MATES"));
                     return;
+                } catch (ParseException | NumberFormatException e1) {
+                    JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("ERROR"));
                 }
             }
         };

@@ -24,6 +24,10 @@ public final class Constants {
      * Component's per rows in display.
      */
     public static final int COMPONENTS_FOR_ROW = 2;
+    /**
+     * Empty number.
+     */
+    public static final String EMPTY_NUMBER = "__________";
 
     private Constants() {
     }

@@ -64,7 +64,8 @@ public class RoomMatesControllerImpl implements RoomMatesController {
                 || roomMate.getFiscalCode().length() != Constants.FISCALCODE_LENGTH
                 || roomMate.getPhoneNumber().length() > Constants.PHONENUMBER_MAX_LENGTH
                 || roomMate.getPhoneNumber().length() < Constants.PHONENUMBER_MIN_LENGTH
-                || roomMate.getBirthDay().after(new Date())) {
+                || roomMate.getBirthDay().after(new Date())
+                || roomMate.getPhoneNumber().equals(Constants.EMPTY_NUMBER)) {
             throw new IllegalArgumentException();
         }
 
