@@ -26,8 +26,8 @@ public class RoomMateImpl implements RoomMate, Serializable {
     private Date birthDay;
     private final List<Mansion> mansions;
     private String phoneNumber;
-    private List<Debt> listDebts;
-    private List<Lending> listLending;
+    private final List<Debt> listDebts;
+    private final List<Lending> listLending;
 
     /**
      * 

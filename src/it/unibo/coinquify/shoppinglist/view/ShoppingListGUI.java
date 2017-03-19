@@ -43,13 +43,13 @@ public class ShoppingListGUI implements PaneGUI {
     private Map<JCheckBox, Integer> mapShoppingList;
     private ShoppingList listShoppingItem;
     private final ShoppingListController controller;
-    private Strategy strategy;
+    private final Strategy strategy;
 
-    /**.
-     * New ShoppingListGUI
+    /**
+     * . New ShoppingListGUI
      * 
-     * @throws ClassNotFoundException 
-     * @throws IOException 
+     * @throws ClassNotFoundException
+     * @throws IOException
      * 
      */
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
@@ -79,7 +79,7 @@ public class ShoppingListGUI implements PaneGUI {
             this.listShoppingItem = new ShoppingListImpl(ItemFile.read());
 
             this.mapShoppingList = new HashMap<>();
-            for (Item i : this.listShoppingItem.getItems()) {
+            for (final Item i : this.listShoppingItem.getItems()) {
                 this.mapShoppingList.put(new JCheckBox(i.getItem()), Integer.parseInt(i.getQuantity()));
             }
         }
@@ -93,10 +93,10 @@ public class ShoppingListGUI implements PaneGUI {
      */
     private void mainDisplay() throws ClassNotFoundException, IOException {
 
-        JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH_SHOPPINGLIST"));
-        JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_ITEM"));
-        JButton btStampa = new JButton(Messages.getMessages().getString("SAVE_SHOPPINGLIST"));
-        JButton btReset = new JButton(Messages.getMessages().getString("DELETE_SHOPPINGLIST"));
+        final JButton btRefresh = new JButton(Messages.getMessages().getString("REFRESH_SHOPPINGLIST"));
+        final JButton btAdd = new JButton(Messages.getMessages().getString("ADD_NEW_ITEM"));
+        final JButton btStampa = new JButton(Messages.getMessages().getString("SAVE_SHOPPINGLIST"));
+        final JButton btReset = new JButton(Messages.getMessages().getString("DELETE_SHOPPINGLIST"));
         this.panelSouth.add(btAdd);
         this.panelSouth.add(btRefresh);
         this.panelSouth.add(btStampa);
@@ -143,13 +143,13 @@ public class ShoppingListGUI implements PaneGUI {
      */
     private void displayAddItem() {
 
-        JPanel panelAdd = new JPanel();
-        JPanel mainPanel = new JPanel();
-        JPanel panelSouth = new JPanel();
+        final JPanel panelAdd = new JPanel();
+        final JPanel mainPanel = new JPanel();
+        final JPanel panelSouth = new JPanel();
         mainPanel.setLayout(new BorderLayout());
         mainPanel.add(BorderLayout.CENTER, panelAdd);
         mainPanel.add(BorderLayout.SOUTH, panelSouth);
-        JButton btOk = new JButton(Messages.getMessages().getString("OK"));
+        final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_ITEM"));
         panelAdd.setLayout(new GridLayout(2, 2));
 
@@ -166,9 +166,9 @@ public class ShoppingListGUI implements PaneGUI {
 
             try {
                 int i = 0;
-                JCheckBox c = new JCheckBox(textItem.getText(), false);
-                Set<JCheckBox> tmp = new HashSet<>(this.mapShoppingList.keySet());
-                for (JCheckBox o : tmp) {
+                final JCheckBox c = new JCheckBox(textItem.getText(), false);
+                final Set<JCheckBox> tmp = new HashSet<>(this.mapShoppingList.keySet());
+                for (final JCheckBox o : tmp) {
                     if (o.getText().equals(c.getText())) {
                         flag = true;
                     }
@@ -178,8 +178,7 @@ public class ShoppingListGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_ITEM_MIN_ZERO"));
                     frame.dispose();
                 } else if (flag) {
-                    JOptionPane.showMessageDialog(this.panel,
-                            Messages.getMessages().getString("ERROR_ITEM_EQUALS"));
+                    JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_ITEM_EQUALS"));
                     flag = false;
                     frame.dispose();
                 } else {
@@ -222,7 +221,7 @@ public class ShoppingListGUI implements PaneGUI {
             this.panel.add(new Label(Messages.getMessages().getString("SHOPPING_LIST_EMPTY")));
 
         } else {
-            for (JCheckBox c : this.mapShoppingList.keySet()) {
+            for (final JCheckBox c : this.mapShoppingList.keySet()) {
                 this.panel.add(c);
                 this.panel.add(new Label(String.valueOf(this.mapShoppingList.get(c)), Label.LEFT));
                 this.panel.add(new Label(" "));

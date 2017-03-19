@@ -29,7 +29,7 @@ public final class ItemFile implements Serializable {
      */
     public static List<Item> read() throws IOException {
         String i = " ", q = "0";
-        List<Item> res = new ArrayList<>();
+        final List<Item> res = new ArrayList<>();
         // Map<JCheckBox, Integer> res = new HashMap<>();
 
         try (BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST))) {
@@ -52,7 +52,7 @@ public final class ItemFile implements Serializable {
     public static void write(final List<Item> listItem) {
         try (BufferedWriter in = new BufferedWriter(new FileWriter(FilePathsConstants.SHOPPING_LIST))) {
 
-            for (Item i : listItem) {
+            for (final Item i : listItem) {
                 in.write(i.toString());
                 in.newLine();
             }

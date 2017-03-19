@@ -64,11 +64,11 @@ public class TestShoppingList {
     public void testShoppingList() throws IOException {
 
         try {
-            List<Item> listaProva = new ArrayList<>();
-            ShoppingList shoppingList = new ShoppingListImpl();
-            ShoppingList shoppingListPopulate = new ShoppingListImpl(listaProva);
+            final List<Item> listaProva = new ArrayList<>();
+            final ShoppingList shoppingList = new ShoppingListImpl();
+            final ShoppingList shoppingListPopulate = new ShoppingListImpl(listaProva);
             final Item itemBiscotti = new ItemImpl(ITEM1, QUANT1);
-            ShoppingListController controller = new ShoppingListControllerImpl();
+            final ShoppingListController controller = new ShoppingListControllerImpl();
 
             assertTrue(shoppingList.getItems().isEmpty());
             assertTrue(shoppingListPopulate.getItems().isEmpty());

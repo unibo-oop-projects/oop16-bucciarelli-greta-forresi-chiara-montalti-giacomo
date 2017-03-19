@@ -30,7 +30,7 @@ import it.unibo.coinquify.utils.Messages;
  */
 public class StrategyImpl implements Strategy {
     private String l = " ";
-    private ShoppingListController controller;
+    private final ShoppingListController controller;
     private static final int FONT_1 = 11;
     private static final int FONT_2 = 14;
 
@@ -68,7 +68,7 @@ public class StrategyImpl implements Strategy {
 
             try {
 
-                FileWriter fw = new FileWriter(FilePathsConstants.SHOPPING_LIST);
+                final FileWriter fw = new FileWriter(FilePathsConstants.SHOPPING_LIST);
 
                 fw.close();
             } catch (IOException e) {
