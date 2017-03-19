@@ -7,6 +7,7 @@ import java.text.ParseException;
 import javax.swing.JOptionPane;
 
 import it.unibo.coinquify.utils.Messages;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
 /**
  * Main file resurces.
@@ -25,7 +26,7 @@ public final class MainFile {
         if (madeDir) {
             try {
                 Populates.all();
-            } catch (IOException | ParseException e) {
+            } catch (IOException | ParseException | IllegalArgumentException | PhoneNumberPresentException e) {
                 JOptionPane.showMessageDialog(null, Messages.getMessages().getString("ERROR"));
             }
         }

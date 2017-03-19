@@ -1,6 +1,5 @@
 package it.unibo.coinquify.utils;
 
-import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.List;
@@ -8,8 +7,8 @@ import java.util.List;
 import it.unibo.coinquify.telephonebook.model.Contact;
 
 /**
- * @author ashraf
- * 
+ * FileWriter of contacts to a .csv file.
+ *
  */
 public final class CsvFileWriter {
 
@@ -22,10 +21,25 @@ public final class CsvFileWriter {
     private CsvFileWriter() {
     }
 
+    /**
+     * 
+     * @return the Singleton object to save contacts
+     */
     public CsvFileWriter getCsvFileWriter() {
         return SINGLETON;
     }
 
+    /**
+     * 
+     * @param fileName
+     *            the path where save the csv file
+     * @param header
+     *            the list of arguments of Contacts to save
+     * @param contactsToWrite
+     *            list of contact to write
+     * @throws IOException
+     *             if occurs problems with files
+     */
     public static void writeCsvFile(final String fileName, final List<String> header,
             final List<Contact> contactsToWrite) throws IOException {
 

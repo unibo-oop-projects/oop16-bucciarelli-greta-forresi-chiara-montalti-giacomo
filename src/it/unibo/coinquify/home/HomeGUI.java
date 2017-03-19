@@ -15,6 +15,7 @@ import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.UtilsGUI;
 
 import java.awt.BorderLayout;
@@ -137,8 +138,10 @@ public class HomeGUI extends JFrame {
      * 
      * @param args
      *            of main
+     * @throws PhoneNumberPresentException 
+     * @throws IllegalArgumentException 
      */
-    public static void main(final String[] args) {
+    public static void main(final String[] args) throws IllegalArgumentException, PhoneNumberPresentException {
         MainFile.checkResources();
         try {
             selectLanguage();

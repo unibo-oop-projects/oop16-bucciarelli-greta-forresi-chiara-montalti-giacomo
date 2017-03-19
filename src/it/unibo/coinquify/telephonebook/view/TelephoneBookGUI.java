@@ -268,14 +268,18 @@ public class TelephoneBookGUI implements PaneGUI {
 
     private void viewContacts(final String stringToSearch) throws ParseException {
         this.frameViewResults = new JFrame();
-        JPanel mainJPanel = new JPanel(new BorderLayout());
-        JPanel jp = new JPanel();
+        final JPanel mainJPanel = new JPanel(new BorderLayout());
+        JPanel temporaryPanel = new JPanel();
         JXTable table = null;
-        List<Contact> list = this.controller.getContacts(stringToSearch);
+        final List<Contact> list = this.controller.getContacts(stringToSearch);
 
+        // List of arguments for CSV saving
         final List<String> listOfArguments = PhoneUtils.getArrayOfFields();
-        List<String> obj = PhoneUtils.getArrayOfFields();
-        obj.addAll(Arrays.asList(Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE")));
+
+        // List of title to view in "search contact table"
+        final List<String> obj = PhoneUtils.getArrayOfFields();
+        obj.addAll(
+                Arrays.asList(Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE")));
 
         this.frameViewResults.setTitle("Ricerca in rubrica");
 
@@ -285,14 +289,14 @@ public class TelephoneBookGUI implements PaneGUI {
             this.frameViewResults.dispose();
         } else {
             mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size()), BorderLayout.NORTH);
-            mainJPanel.add(jp, BorderLayout.CENTER);
+            mainJPanel.add(temporaryPanel, BorderLayout.CENTER);
             this.frameViewResults.add(mainJPanel);
             table = makeTableFromString(obj, list);
             JScrollPane pane = new JScrollPane(table);
             table.packAll();
-            jp.add(pane);
-            jp = new JPanel();
-            mainJPanel.add(jp, BorderLayout.SOUTH);
+            temporaryPanel.add(pane);
+            temporaryPanel = new JPanel();
+            mainJPanel.add(temporaryPanel, BorderLayout.SOUTH);
             JButton exportCSV = new JButton("Esporta in CSV");
             exportCSV.addActionListener(e -> {
                 try {
@@ -312,13 +316,13 @@ public class TelephoneBookGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(this.frameViewResults, "Impossibile salvare il file!");
                 }
             });
-            jp.add(exportCSV);
+            temporaryPanel.add(exportCSV);
 
             JButton closeWindow = new JButton("Chiudi");
             closeWindow.addActionListener(e -> {
                 this.frameViewResults.dispose();
             });
-            jp.add(closeWindow);
+            temporaryPanel.add(closeWindow);
 
             this.frameViewResults.pack();
             this.frameViewResults.setVisible(true);
@@ -425,7 +429,9 @@ public class TelephoneBookGUI implements PaneGUI {
 
     /**
      * Save all contacts to file.
-     * @throws IOException if there's some problems with file or access to it.
+     * 
+     * @throws IOException
+     *             if there's some problems with file or access to it.
      */
     public void saveAll() throws IOException {
         PhoneBookFile.saveContacts(this.controller.getAllContacts());
@@ -438,7 +444,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Rubrica";       //TODO Tradurre
+        return "Rubrica"; // TODO Tradurre
     }
 
 }

@@ -6,9 +6,12 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.DayOfWeek;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 
 import it.unibo.coinquify.calendar.model.Event;
@@ -16,8 +19,13 @@ import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.home.Room;
 import it.unibo.coinquify.mansionsmng.model.MansionImpl;
 import it.unibo.coinquify.mansionsmng.model.MansionType;
+import it.unibo.coinquify.noticeboard.model.PostIt;
+import it.unibo.coinquify.noticeboard.model.PostItImpl;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
+import it.unibo.coinquify.telephonebook.model.Contact;
+import it.unibo.coinquify.telephonebook.model.ContactImpl;
+import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.TimeImpl;
 
 /**
@@ -34,8 +42,10 @@ public final class Populates {
      *             if there're problems in parsing
      * @throws IOException
      *             if there're problems in io
+     * @throws PhoneNumberPresentException  if there're already one contact with phoneNumber
+     * @throws IllegalArgumentException if arguments of Contacts are illegal
      */
-    public static void all() throws IOException, ParseException {
+    public static void all() throws IOException, ParseException, IllegalArgumentException, PhoneNumberPresentException {
         Populates.roomMates();
         Populates.events();
         Populates.mansions();
@@ -45,9 +55,22 @@ public final class Populates {
         Populates.noticeBoard();
     }
 
-    private static void noticeBoard() {
-        // TODO Auto-generated method stub
+    private static void noticeBoard() throws IOException {
+        final List<PostIt> postItList = new ArrayList<>();
+        postItList.add(new PostItImpl("Chiamare Idraulico",
+                "Perde il lavandino, il numero è 32058694860, solo dalle 15 alle 19 ogni giorno"));
+        postItList.add(new PostItImpl("Guardare volantino Conad",
+                "C'è in offerta lo Svelto, Edoardo li lava solo con quello, è la sua libertà"));
+        postItList.add(new PostItImpl("Bolletta enel",
+                "A tal proposito consiglio vivamente 10 Ave Maria e 5 Padre Nostro al Giorno "));
+        NoticeBoardFile.savePostIt(postItList);
 
+        final List<String> rulesList = new ArrayList<>();
+        rulesList.addAll(Arrays.asList("Non si fuma in bagno", "La doccia si entro le 22",
+                "Si pulisce sempre entro 1 ora da quando si ha sporcato", "Pulizia bagno ogni 2 giorni",
+                "Non si possono fare rave party in casa in assenza degli altri coinquilini",
+                "Mentre gli altri studiano non si può ascoltare a volume alto la musica"));
+        NoticeBoardFile.saveRules(rulesList);
     }
 
     private static void balance() {
@@ -81,10 +104,36 @@ public final class Populates {
                 new TimeImpl(23, 0), "Cena", "cena con i nostri amici", "Casa"));
         EventFile.writeEvents(events);
     }
-    // CHECKSTYLE:ON: checkstyle:magicnumber
 
-    private static void phoneBook() {
-        // TODO Auto-generated method stub
+    private static void phoneBook() throws IllegalArgumentException, PhoneNumberPresentException, IOException {
+        final List<Contact> contactList = new ArrayList<>();
+        final Calendar cal = Calendar.getInstance();
+
+        contactList.add(new ContactImpl("Mauro", "Liverani", "", "3295840385", Optional.empty(), "Via Campidori 34",
+                "maurito456@liverani.it", "", ""));
+
+        cal.set(Calendar.YEAR, 1988);
+        cal.set(Calendar.MONTH, Calendar.JANUARY);
+        cal.set(Calendar.DAY_OF_MONTH, 15);
+        contactList.add(new ContactImpl("Paolo", "Antonellini", "NTNPLZ4059482D45", "08539406833", Optional.of(cal.getTime()),
+                "Via Forlivese 45", "paolo@anto.it", "0546948594", ""));
+
+        contactList.add(new ContactImpl("Ilaria", "Verdi", "", "2938540358", Optional.empty(), "Piazza Pancrazi 56",
+                "ila56stellinaxd@verdi.com", "", "054863864"));
+
+        contactList.add(new ContactImpl("Gianfranco", "Liverani", "", "0546796484", Optional.empty(), "Via dei Martiri 3",
+                "gianfranco@liverani.org", "0495833953", ""));
+        
+        cal.set(Calendar.YEAR, 1996);
+        cal.set(Calendar.MONTH, Calendar.MARCH);
+        cal.set(Calendar.DAY_OF_MONTH, 29);
+        contactList.add(new ContactImpl("Augusto", "Botta", "BTTGST3495860432", "3331839503", Optional.of(cal.getTime()), "Via Augusto 445",
+                "au@bottas.it", "", ""));
+        
+        contactList.add(new ContactImpl("Matteo", "Zanellato", "", "3312345694", Optional.empty(), "Via Ravennate 29",
+                "mattew@zane.it", "0485939548", ""));
+
+        PhoneBookFile.saveContacts(contactList);
     }
 
     private static void shoppingList() {
@@ -101,13 +150,13 @@ public final class Populates {
                 new MansionImpl(MansionType.BILLS, new TimeImpl(8, 30), new TimeImpl(9, 20), DayOfWeek.MONDAY));
         ((RoomMate) roomMates.toArray()[2]).addMansion(
                 new MansionImpl(MansionType.SHOPPING, new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.MONDAY));
-        
+
         ((RoomMate) roomMates.toArray()[0]).addMansion(
                 new MansionImpl(MansionType.KITCHEN_CLEAN, new TimeImpl(8, 0), new TimeImpl(9, 20), DayOfWeek.SUNDAY));
-        ((RoomMate) roomMates.toArray()[1]).addMansion(
-                new MansionImpl(MansionType.LIVING_ROOM_CLEAN, new TimeImpl(8, 30), new TimeImpl(9, 20), DayOfWeek.TUESDAY));
-        ((RoomMate) roomMates.toArray()[2]).addMansion(
-                new MansionImpl(MansionType.OTHERS_MANSIONS, new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.FRIDAY));
+        ((RoomMate) roomMates.toArray()[1]).addMansion(new MansionImpl(MansionType.LIVING_ROOM_CLEAN,
+                new TimeImpl(8, 30), new TimeImpl(9, 20), DayOfWeek.TUESDAY));
+        ((RoomMate) roomMates.toArray()[2]).addMansion(new MansionImpl(MansionType.OTHERS_MANSIONS,
+                new TimeImpl(18, 30), new TimeImpl(19, 20), DayOfWeek.FRIDAY));
         RoomMatesFile.writeRoomMates(roomMates);
     }
     // CHECKSTYLE:ON: checkstyle:magicnumber
