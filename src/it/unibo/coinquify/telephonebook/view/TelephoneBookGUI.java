@@ -275,7 +275,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
         final List<String> listOfArguments = PhoneUtils.getArrayOfFields();
         List<String> obj = PhoneUtils.getArrayOfFields();
-        obj.addAll(Arrays.asList(Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("Elimina")));
+        obj.addAll(Arrays.asList(Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE")));
 
         this.frameViewResults.setTitle("Ricerca in rubrica");
 
