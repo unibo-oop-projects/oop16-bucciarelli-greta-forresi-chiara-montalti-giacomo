@@ -91,6 +91,7 @@ public class BalanceGUI implements PaneGUI {
         this.southPanel.add(btShowLending);
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
+
         this.refreshCreditor();
 
         btChange.addActionListener(e -> {
