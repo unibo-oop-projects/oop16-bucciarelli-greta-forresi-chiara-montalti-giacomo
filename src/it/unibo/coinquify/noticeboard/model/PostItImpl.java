@@ -11,7 +11,7 @@ public class PostItImpl implements PostIt, Serializable {
     private static final long serialVersionUID = 1L;
     private String title;
     private String body;
-    private Date dateOfCreation;
+    private final Date dateOfCreation;
 
     public PostItImpl(final String title, final String body) {
         this.title = title;

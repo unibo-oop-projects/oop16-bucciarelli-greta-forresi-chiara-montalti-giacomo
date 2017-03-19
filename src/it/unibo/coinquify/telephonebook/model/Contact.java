@@ -22,7 +22,7 @@ public interface Contact extends Person, Serializable {
     Optional<Date> getBirthday();
 
     boolean isContactValid();
-    
-    void editContact (String name, String surname, String fiscalCode, String phoneNumber, Optional<Date> birthday,
+
+    void editContact(String name, String surname, String fiscalCode, String phoneNumber, Optional<Date> birthday,
             String address, String email, String homeNumber, String workNumber);
 }

@@ -6,7 +6,6 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.Arrays;
@@ -65,8 +64,11 @@ public class TelephoneBookGUI implements PaneGUI {
 
     /**
      * Costruct a new GUI manager for Phonebook.
-     * @throws ClassNotFoundException if class is not loaded
-     * @throws IOException if there's some problem with saving of PhoneBook
+     * 
+     * @throws ClassNotFoundException
+     *             if application can't load definition for Contact
+     * @throws IOException
+     *             if there's some problem with saving of PhoneBook
      */
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
@@ -107,7 +109,7 @@ public class TelephoneBookGUI implements PaneGUI {
         temporaryPanel = new JPanel(new FlowLayout());
 
         // Add Button to create a new contact
-        JButton addNew = new JButton("Aggiungi Nuovo Contatto");
+        final JButton addNew = new JButton("Aggiungi Nuovo Contatto");
         addNew.addActionListener(e -> {
             try {
                 this.manageContact(Optional.empty());
@@ -119,7 +121,7 @@ public class TelephoneBookGUI implements PaneGUI {
         temporaryPanel.add(addNew);
 
         // Add button to list all contacts
-        JButton viewAll = new JButton("Visualizza Tutti i contatti");
+        final JButton viewAll = new JButton("Visualizza Tutti i contatti");
         viewAll.addActionListener(e -> {
             try {
                 this.viewContacts(null);
@@ -133,9 +135,6 @@ public class TelephoneBookGUI implements PaneGUI {
         this.panel.add(temporaryPanel);
     }
 
-    /**
-     * //TODO
-     */
     private void manageContact(final Optional<Contact> contactToEdit) throws ParseException {
         this.frameManageContact = new JFrame();
 
@@ -165,43 +164,43 @@ public class TelephoneBookGUI implements PaneGUI {
         final JTextField address = new JTextField(4);
         jpRowsOfTextBox.add(address);
 
-        Properties p = new Properties();
+        final Properties p = new Properties();
         p.put("text.today", "Oggi");
         p.put("text.month", "Mese");
         p.put("text.year", "Anno");
         Locale.setDefault(Messages.getMessages().getCurrentLocale());
-        UtilDateModel model = new UtilDateModel();
-        JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
-        JDatePickerImpl birthday = new JDatePickerImpl(datePanel, this.formatter);
+        final UtilDateModel model = new UtilDateModel();
+        final JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
+        final JDatePickerImpl birthday = new JDatePickerImpl(datePanel, this.formatter);
         jpRowsOfTextBox.add(new JLabel("Data di Nascita: "));
         jpRowsOfTextBox.add(birthday);
         // TODO probabilmente se modificare è da fare prima
 
         jpRowsOfTextBox.add(new JLabel("Email: "));
-        JTextField email = new JTextField(4);
+        final JTextField email = new JTextField(4);
         jpRowsOfTextBox.add(email);
 
         jpRowsOfTextBox.add(new JLabel("Codice Fiscale: "));
-        JTextField fiscalCode = new JTextField(4);
+        final JTextField fiscalCode = new JTextField(4);
         fiscalCode.setDocument(new JTextFieldLimit(16)); // To limit the number
                                                          // of characterss
         jpRowsOfTextBox.add(fiscalCode);
 
         jpRowsOfTextBox.add(new JLabel("Numero di Casa: "));
-        JTextField homePhoneNumber = PhoneUtils.getPhoneNumberJTextField();
+        final JTextField homePhoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jpRowsOfTextBox.add(homePhoneNumber);
 
         jpRowsOfTextBox.add(new JLabel("Numero del Lavoro: "));
-        JTextField workPhoneNumber = PhoneUtils.getPhoneNumberJTextField();
+        final JTextField workPhoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jpRowsOfTextBox.add(workPhoneNumber);
 
-        JButton manageContact = new JButton("");
+        final JButton manageContact = new JButton("");
         mainJp.add(manageContact, BorderLayout.SOUTH);
 
         if (contactToEdit.isPresent()) {
             this.frameManageContact.setTitle("Modifica Contatto");
 
-            Contact cntct = contactToEdit.get();
+            final Contact cntct = contactToEdit.get();
 
             name.setText(cntct.getName());
             surname.setText(cntct.getSurname());
@@ -274,9 +273,9 @@ public class TelephoneBookGUI implements PaneGUI {
         JXTable table = null;
         List<Contact> list = this.controller.getContacts(stringToSearch);
 
-        List<String> listOfArguments = PhoneUtils.getArrayOfFields();
+        final List<String> listOfArguments = PhoneUtils.getArrayOfFields();
         List<String> obj = PhoneUtils.getArrayOfFields();
-        obj.addAll(Arrays.asList("Modifica", "Elimina"));
+        obj.addAll(Arrays.asList(Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("Elimina")));
 
         this.frameViewResults.setTitle("Ricerca in rubrica");
 
@@ -415,13 +414,23 @@ public class TelephoneBookGUI implements PaneGUI {
         return table; // TODO
     }
 
-    public TelephoneBookController getModel() {
+    /**
+     * 
+     * @return the controller of telephoneBook GUI, gave the access to research
+     *         and many other method.
+     */
+    public TelephoneBookController getController() {
         return this.controller;
     }
 
+    /**
+     * Save all contacts to file.
+     * @throws IOException if there's some problems with file or access to it.
+     */
     public void saveAll() throws IOException {
         PhoneBookFile.saveContacts(this.controller.getAllContacts());
     }
+
     @Override
     public JPanel getPanel() {
         return this.panel;
@@ -429,7 +438,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Rubrica";
+        return "Rubrica";       //TODO Tradurre
     }
 
 }
