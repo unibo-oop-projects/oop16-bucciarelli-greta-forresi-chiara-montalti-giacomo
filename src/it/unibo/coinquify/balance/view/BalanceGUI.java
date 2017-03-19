@@ -25,6 +25,7 @@ import it.unibo.coinquify.roommates.model.RoomMate;
 
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.UtilsGUI;
 
 /**
  *
@@ -34,16 +35,20 @@ public class BalanceGUI implements PaneGUI {
 
     private static final int TEXT_LENGHT_DEFAULT = 15;
     private static final int ADD_DEFAULT_ROW = 5;
+    private static final String CREDITOR = Messages.getMessages().getString("CREDITOR");
+    private static final String WARNING = Messages.getMessages().getString("WARNING");
+    private static final String SURE_TO_DELETE = Messages.getMessages().getString("SURE_TO_DELETE");
+    private static final String DELETE = Messages.getMessages().getString("DELETE");
+    private static final String DEBITOR = Messages.getMessages().getString("DEBITOR");
     private final JPanel mainPanel;
     private final JPanel southPanel;
     private final JPanel centerPanel;
-    private final JLabel labelTitle;
     private final JPanel centerPanelShowLending;
     private final JPanel centerPanelShow;
     private final BalanceController controller;
     private final Set<RoomMate> setRoomMate;
     private RoomMate creditor;
-    private JComboBox<Object> roomMateBoxCreditor;
+    private final JComboBox<Object> roomMateBoxCreditor;
 
     /**
      * . new Balance GUI
@@ -62,14 +67,11 @@ public class BalanceGUI implements PaneGUI {
         this.mainPanel = new JPanel();
         this.centerPanel = new JPanel();
         this.southPanel = new JPanel();
-        this.labelTitle = new JLabel(Messages.getMessages().getString("BALANCE_NAME"));
-        this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
         this.southPanel.setLayout(new FlowLayout());
         this.centerPanel.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
         this.mainPanel.add(BorderLayout.SOUTH, southPanel);
         this.mainPanel.add(BorderLayout.CENTER, centerPanel);
-        this.mainPanel.add(BorderLayout.NORTH, labelTitle);
 
         this.mainDisplay();
     }
@@ -90,13 +92,13 @@ public class BalanceGUI implements PaneGUI {
         this.southPanel.add(btShowDebts);
         this.southPanel.add(btAddLending);
         this.southPanel.add(btShowLending);
-        this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
+        this.centerPanel.add(new JLabel(CREDITOR));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
         this.refreshCreditor();
 
         btChange.addActionListener(e -> {
             this.refreshPanel();
-            this.changeRoomMatePanel();
+            this.changeRoomMateDisplay();
         });
 
         btAddDebts.addActionListener(e -> {
@@ -153,9 +155,9 @@ public class BalanceGUI implements PaneGUI {
         southPanelAdd.add(btOk);
         centerPanelAdd.add(checkCommonDebt);
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel(""));
-        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
+        centerPanelAdd.add(new JLabel(CREDITOR, Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
-        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR"), Label.RIGHT));
+        centerPanelAdd.add(new JLabel(DEBITOR, Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("HOW_MUCH"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
@@ -194,11 +196,8 @@ public class BalanceGUI implements PaneGUI {
 
             frame.dispose();
         });
-
         frame.add(panelAdd);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        UtilsGUI.finishFrame(frame);
     }
 
     /**
@@ -222,13 +221,13 @@ public class BalanceGUI implements PaneGUI {
         northPanelShow.add(new JLabel(Messages.getMessages().getString("DEBITOR")));
         northPanelShow.add(new JLabel(Messages.getMessages().getString("DEBT")));
         northPanelShow.add(new JLabel(Messages.getMessages().getString("DESCRIPTION")));
-        northPanelShow.add(new JLabel(Messages.getMessages().getString("DELETE")));
+        northPanelShow.add(new JLabel(DELETE));
         southPanelShow.add(btReset);
         southPanelShow.add(btOk);
 
         btReset.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
-                    Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+            if (JOptionPane.showConfirmDialog(null, SURE_TO_DELETE,
+                    WARNING, JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
 
                 this.creditor.getListDebt().clear();
                 this.refreshPanel();
@@ -239,21 +238,19 @@ public class BalanceGUI implements PaneGUI {
             frame.dispose();
         });
         frame.add(panelAdd);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        UtilsGUI.finishFrame(frame);
     }
 
     /**
      * Dispay for the change of RoomMate Creditor.
      */
-    private void changeRoomMatePanel() {
+    private void changeRoomMateDisplay() {
         final JFrame frame = new JFrame(Messages.getMessages().getString("ROOMMATE_CHANGE_BALANCE"));
         final JPanel panelChange = new JPanel();
         final JButton btOk = new JButton(Messages.getMessages().getString("OK"));
 
         panelChange.setLayout(new GridLayout(2, 2));
-        panelChange.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
+        panelChange.add(new JLabel(CREDITOR, Label.RIGHT));
         roomMateBoxCreditor.revalidate();
         panelChange.add(BorderLayout.CENTER, roomMateBoxCreditor);
         panelChange.add(btOk);
@@ -262,11 +259,8 @@ public class BalanceGUI implements PaneGUI {
             this.refreshCreditor();
             frame.dispose();
         });
-
         frame.add(panelChange);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        UtilsGUI.finishFrame(frame);
     }
 
     /**
@@ -290,9 +284,9 @@ public class BalanceGUI implements PaneGUI {
         southPanelAdd.add(btOk);
         centerPanelAdd.add(checkCommonLending);
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel(""));
-        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
+        centerPanelAdd.add(new JLabel(CREDITOR, Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
-        centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR"), Label.RIGHT));
+        centerPanelAdd.add(new JLabel(DEBITOR, Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("OBJECT"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
@@ -319,11 +313,9 @@ public class BalanceGUI implements PaneGUI {
 
             frame.dispose();
         });
-
         frame.add(panelAdd);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        UtilsGUI.finishFrame(frame);
+
     }
 
     /**
@@ -344,15 +336,15 @@ public class BalanceGUI implements PaneGUI {
         panelAdd.add(BorderLayout.NORTH, northPanelAdd);
         panelAdd.add(BorderLayout.CENTER, centerPanelShowLending);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
-        northPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR")));
+        northPanelAdd.add(new JLabel(DEBITOR));
         northPanelAdd.add(new JLabel(Messages.getMessages().getString("OBJECT")));
-        northPanelAdd.add(new JLabel(Messages.getMessages().getString("DELETE")));
+        northPanelAdd.add(new JLabel(DELETE));
         southPanelAdd.add(btReset);
         southPanelAdd.add(btOk);
 
         btReset.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
-                    Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+            if (JOptionPane.showConfirmDialog(null, SURE_TO_DELETE, WARNING,
+                    JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 this.creditor.getListLending().clear();
                 this.refreshPanelLending();
             }
@@ -361,11 +353,8 @@ public class BalanceGUI implements PaneGUI {
         btOk.addActionListener(e -> {
             frame.dispose();
         });
-
         frame.add(panelAdd);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        UtilsGUI.finishFrame(frame);
     }
 
     /**
@@ -384,8 +373,7 @@ public class BalanceGUI implements PaneGUI {
                 this.centerPanelShowLending.add(btDeleteLending);
 
                 btDeleteLending.addActionListener(e -> {
-                    if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
-                            Messages.getMessages().getString("WARNING"),
+                    if (JOptionPane.showConfirmDialog(null, SURE_TO_DELETE, WARNING,
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         this.controller.removeLending(l, creditor);
                         this.refreshPanelLending();
@@ -403,7 +391,7 @@ public class BalanceGUI implements PaneGUI {
     private void refreshCreditor() {
         this.centerPanel.removeAll();
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
-        this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
+        this.centerPanel.add(new JLabel(CREDITOR));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
         this.centerPanel.repaint();
         this.centerPanel.validate();
@@ -427,8 +415,7 @@ public class BalanceGUI implements PaneGUI {
                 this.centerPanelShow.add(btDeleteDebts);
 
                 btDeleteDebts.addActionListener(e -> {
-                    if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
-                            Messages.getMessages().getString("WARNING"),
+                    if (JOptionPane.showConfirmDialog(null, SURE_TO_DELETE, WARNING,
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         this.controller.removeDebt(d, creditor);
                         this.refreshPanel();

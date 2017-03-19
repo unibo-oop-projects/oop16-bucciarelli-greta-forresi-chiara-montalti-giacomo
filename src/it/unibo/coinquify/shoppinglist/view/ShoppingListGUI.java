@@ -28,6 +28,7 @@ import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.UtilsGUI;
 
 /**
  * GUI of ShoppingList.
@@ -38,7 +39,6 @@ public class ShoppingListGUI implements PaneGUI {
     private final JPanel panel;
     private final JPanel mainPanel;
     private final JPanel panelSouth;
-    private final JLabel labelTitle;
     private boolean flag;
     private Map<JCheckBox, Integer> mapShoppingList;
     private ShoppingList listShoppingItem;
@@ -48,14 +48,13 @@ public class ShoppingListGUI implements PaneGUI {
     /**
      * . New ShoppingListGUI
      * 
-     * @throws ClassNotFoundException
-     * @throws IOException
+     * @throws ClassNotFoundException 
+     * @throws IOException 
      * 
      */
     public ShoppingListGUI() throws ClassNotFoundException, IOException {
 
         this.panel = new JPanel();
-        this.labelTitle = new JLabel(Messages.getMessages().getString("SHOPPING_LIST_NAME"));
         this.panelSouth = new JPanel();
         this.mainPanel = new JPanel();
         this.mapShoppingList = new HashMap<>();
@@ -65,8 +64,6 @@ public class ShoppingListGUI implements PaneGUI {
         this.panel.setLayout(new GridLayout(this.mapShoppingList.size(), 4));
         this.panelSouth.setLayout(new FlowLayout());
         this.mainPanel.setLayout(new BorderLayout());
-        this.labelTitle.setHorizontalAlignment(JLabel.CENTER);
-        this.mainPanel.add(BorderLayout.NORTH, labelTitle);
         this.mainPanel.add(BorderLayout.CENTER, panel);
         this.mainPanel.add(BorderLayout.SOUTH, panelSouth);
         this.mainPanel.setVisible(true);
@@ -196,11 +193,8 @@ public class ShoppingListGUI implements PaneGUI {
             this.refreshbt();
             frame.dispose();
         });
-
         frame.add(mainPanel);
-        frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        frame.setVisible(true);
-        frame.pack();
+        UtilsGUI.finishFrame(frame);
 
     }
 

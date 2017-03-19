@@ -10,13 +10,6 @@ import it.unibo.coinquify.roommates.model.RoomMate;
  */
 public class BalanceControllerImpl implements BalanceController {
 
-    /** 
-     * Controller Costructor.
-     */
-    public BalanceControllerImpl() {
-
-    }
-
     @Override
     public Debt addDebt(final Debt debt, final RoomMate roomMate) {
         roomMate.addDebt(debt);
