@@ -87,10 +87,8 @@ public class BalanceGUI implements PaneGUI {
         this.southPanel.add(btShowDebts);
         this.southPanel.add(btAddLending);
         this.southPanel.add(btShowLending);
-
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
-
         this.refreshCreditor();
 
         btChange.addActionListener(e -> {
@@ -114,7 +112,6 @@ public class BalanceGUI implements PaneGUI {
             this.refreshCreditor();
             this.refreshPanel();
             this.refreshPanelLending();
-
         });
 
         btShowLending.addActionListener(e -> {
@@ -134,7 +131,6 @@ public class BalanceGUI implements PaneGUI {
      * Display for Add a new Debts.
      */
     private void addDebtDisplay() {
-
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_DEBT"));
         final JPanel panelAdd = new JPanel();
         final JPanel centerPanelAdd = new JPanel();
@@ -152,32 +148,25 @@ public class BalanceGUI implements PaneGUI {
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         southPanelAdd.add(btOk);
-
         centerPanelAdd.add(checkCommonDebt);
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel(""));
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("HOW_MUCH"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDebt);
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DESCRIPTION"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
+
             this.refreshCreditor();
-
             if (checkCommonDebt.isSelected()) {
-
                 for (final RoomMate r : this.setRoomMate) {
                     this.controller.addDebt(
                             new DebtImpl(textDescription.getText(), Messages.getMessages().getString("HOUSE_DEBT"),
                                     (Double.valueOf(textDebt.getText()) / setRoomMate.size())), r);
-
                 }
 
             } else {
@@ -193,7 +182,6 @@ public class BalanceGUI implements PaneGUI {
                         this.controller.addDebt(new DebtImpl(textDescription.getText(),
                                 (RoomMate) roomMateBoxDebitor.getSelectedItem(), Double.valueOf(textDebt.getText())),
                                 creditor);
-
                     }
                 } catch (Exception e1) {
                     JOptionPane.showMessageDialog(this.centerPanel,
@@ -247,7 +235,6 @@ public class BalanceGUI implements PaneGUI {
         btOk.addActionListener(e -> {
             frame.dispose();
         });
-
         frame.add(panelAdd);
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         frame.setVisible(true);
@@ -283,7 +270,6 @@ public class BalanceGUI implements PaneGUI {
      * Display for Add a new Lending
      */
     private void addLendingDisplay() {
-
         final JFrame frame = new JFrame(Messages.getMessages().getString("ADD_NEW_LENDING"));
         final JPanel panelAdd = new JPanel();
         final JPanel centerPanelAdd = new JPanel();
@@ -299,34 +285,26 @@ public class BalanceGUI implements PaneGUI {
         panelAdd.add(BorderLayout.CENTER, centerPanelAdd);
         panelAdd.add(BorderLayout.SOUTH, southPanelAdd);
         southPanelAdd.add(btOk);
-
         centerPanelAdd.add(checkCommonLending);
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel(""));
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("CREDITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, new JLabel((String.valueOf(creditor))));
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("DEBITOR"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, roomMateBoxDebitor);
-
         centerPanelAdd.add(new JLabel(Messages.getMessages().getString("OBJECT"), Label.RIGHT));
         centerPanelAdd.add(BorderLayout.CENTER, textDescription);
 
         btOk.addActionListener(e -> {
-
             this.refreshCreditor();
             if (checkCommonLending.isSelected()) {
-
                 this.controller.addLending(
                         new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"), textDescription.getText()),
                         creditor);
-
             } else {
                 try {
                     if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {
                         JOptionPane.showMessageDialog(panelAdd,
                                 Messages.getMessages().getString("CONTROL_FIELD_FAIL_EQUALS"));
-
                     } else {
                         this.controller.addLending(new LendingImpl((RoomMate) roomMateBoxDebitor.getSelectedItem(),
                                 textDescription.getText()), creditor);
@@ -372,7 +350,6 @@ public class BalanceGUI implements PaneGUI {
         btReset.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE"),
                     Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
-
                 this.creditor.getListLending().clear();
                 this.refreshPanelLending();
             }
@@ -392,16 +369,12 @@ public class BalanceGUI implements PaneGUI {
      * Refresh the Panel for the show of the Lending.
      */
     private void refreshPanelLending() {
-
         centerPanelShowLending.removeAll();
         this.refreshCreditor();
-
         if (this.creditor.getListLending().isEmpty()) {
             this.centerPanelShowLending.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_LENDINGS")));
         } else {
-
             for (final Lending l : this.creditor.getListLending()) {
-
                 final JButton btDeleteLending = new JButton(Messages.getMessages().getString("DELETE"));
                 this.centerPanelShowLending.add(new Label(l.getDebitor().toString()));
                 this.centerPanelShowLending.add(new Label(l.getDescription()));
@@ -416,9 +389,7 @@ public class BalanceGUI implements PaneGUI {
                     }
                 });
             }
-
         }
-
         this.centerPanelShowLending.repaint();
         this.centerPanelShowLending.validate();
     }
@@ -427,30 +398,23 @@ public class BalanceGUI implements PaneGUI {
      * Refresh the Creditor Selected.
      */
     private void refreshCreditor() {
-
         this.centerPanel.removeAll();
-
         this.creditor = (RoomMate) roomMateBoxCreditor.getSelectedItem();
         this.centerPanel.add(new JLabel(Messages.getMessages().getString("CREDITOR")));
         this.centerPanel.add(new Label(this.creditor.getName() + " " + this.creditor.getSurname()));
-
         this.centerPanel.repaint();
         this.centerPanel.validate();
-
     }
 
     /**
      * Refresh Panel for the Show of the debts.
      */
     private void refreshPanel() {
-
         centerPanelShow.removeAll();
         this.refreshCreditor();
-
         if (this.creditor.getListDebt().isEmpty()) {
             this.centerPanelShow.add(new Label(Messages.getMessages().getString("THERE_ARE_NO_DEBTS")));
         } else {
-
             for (final Debt d : this.creditor.getListDebt()) {
 
                 final JButton btDeleteDebts = new JButton(Messages.getMessages().getString("DELETE"));
@@ -468,9 +432,7 @@ public class BalanceGUI implements PaneGUI {
                     }
                 });
             }
-
         }
-
         this.centerPanelShow.repaint();
         this.centerPanelShow.validate();
     }
