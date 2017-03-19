@@ -13,7 +13,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
@@ -28,6 +27,7 @@ import it.unibo.coinquify.utils.Constants;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
+import it.unibo.coinquify.utils.UtilsGUI;
 import lu.tudor.santec.jtimechooser.JTimeChooser;
 
 import java.awt.BorderLayout;
@@ -197,12 +197,7 @@ public class CalendarGUI implements PaneGUI {
             }
             addEvent.dispose();
         });
-        panelEvent.setBorder(new EmptyBorder(10, 10, 10, 10));
-
-        addEvent.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        addEvent.pack();
-        addEvent.setLocationRelativeTo(null);
-        addEvent.setVisible(true);
+        UtilsGUI.displayFrame(addEvent, Optional.of(panelEvent));
     }
 
     private void displayEvents(final List<Event> events) {
@@ -291,10 +286,7 @@ public class CalendarGUI implements PaneGUI {
         eventPanel.add(table, BorderLayout.CENTER);
         // for columns name view
         eventPanel.add(table.getTableHeader(), BorderLayout.NORTH);
-        eventFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        eventFrame.pack();
-        eventFrame.setLocationRelativeTo(null);
-        eventFrame.setVisible(true);
+        UtilsGUI.displayFrame(eventFrame, Optional.of(eventPanel));
     }
 
     @Override

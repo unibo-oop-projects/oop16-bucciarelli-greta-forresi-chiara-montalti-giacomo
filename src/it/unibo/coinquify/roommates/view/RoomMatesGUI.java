@@ -21,7 +21,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
@@ -41,6 +40,7 @@ import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
+import it.unibo.coinquify.utils.UtilsGUI;
 
 /**
  * Room mates gui implementation.
@@ -209,11 +209,7 @@ public class RoomMatesGUI implements PaneGUI {
             }
             addRoomMateFrame.dispose();
         });
-        addRoomMateFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        addRoomMatePanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        addRoomMateFrame.pack();
-        addRoomMateFrame.setLocationRelativeTo(null);
-        addRoomMateFrame.setVisible(true);
+        UtilsGUI.displayFrame(addRoomMateFrame, Optional.of(addRoomMatePanel));
     }
 
     private void refresh() {

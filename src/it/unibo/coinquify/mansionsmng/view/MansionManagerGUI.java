@@ -8,6 +8,7 @@ import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import javax.naming.OperationNotSupportedException;
@@ -20,7 +21,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-import javax.swing.border.EmptyBorder;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.controller.MansionMangerController;
@@ -31,6 +31,7 @@ import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
+import it.unibo.coinquify.utils.UtilsGUI;
 import lu.tudor.santec.jtimechooser.JTimeChooser;
 
 /**
@@ -131,11 +132,7 @@ public class MansionManagerGUI implements PaneGUI {
         });
         addMansionFrame.add(saveBtn, BorderLayout.SOUTH);
 
-        addMansionPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        addMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        addMansionFrame.pack();
-        addMansionFrame.setLocationRelativeTo(null);
-        addMansionFrame.setVisible(true);
+        UtilsGUI.displayFrame(addMansionFrame, Optional.of(addMansionPanel));
     }
 
     private void displayTable() {
@@ -207,12 +204,7 @@ public class MansionManagerGUI implements PaneGUI {
         });
 
         displayMansionPanel.add(deleteBtn);
-        displayMansionPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-
-        displayMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        displayMansionFrame.pack();
-        displayMansionFrame.setLocationRelativeTo(null);
-        displayMansionFrame.setVisible(true);
+        UtilsGUI.displayFrame(displayMansionFrame, Optional.of(displayMansionPanel));
     }
 
     /**
