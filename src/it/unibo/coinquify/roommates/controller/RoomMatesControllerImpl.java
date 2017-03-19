@@ -89,7 +89,8 @@ public class RoomMatesControllerImpl implements RoomMatesController {
         }
 
         for (final RoomMate rm : this.home.getRoomMates()) {
-            if (rm.getPhoneNumber().equals(roomMate.getPhoneNumber()) && !rm.equals(roomMate)) {
+            if (rm.getPhoneNumber().equals(roomMate.getPhoneNumber()) && !rm.equals(roomMate)
+                    && (roomMateToUpdate.isPresent() && !rm.equals(roomMateToUpdate.get()))) {
                 throw new PhoneNumberPresentException();
             }
         }

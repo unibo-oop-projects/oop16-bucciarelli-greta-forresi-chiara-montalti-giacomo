@@ -32,7 +32,7 @@ public final class PhoneUtils {
     }
 
     public static List<String> getArrayOfFields() {
-        return new ArrayList<String>(Arrays.asList("Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
-                "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro"));
+        return new ArrayList<String>(Arrays.asList("Nome", "Cognome", "Codice Fiscale", "Numero di Telefono",
+                "Data di Nascita", "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro"));
     }
 }
