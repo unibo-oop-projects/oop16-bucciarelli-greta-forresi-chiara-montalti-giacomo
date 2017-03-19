@@ -18,14 +18,16 @@ import it.unibo.coinquify.shoppinglist.model.ShoppingList;
 import it.unibo.coinquify.shoppinglist.model.ShoppingListImpl;
 
 /**
- *
+ * Test the Shopping List model and controller.
  *
  */
 public class TestShoppingList {
 
     private static final String NO_EXCEPTION = "Shouldn't have thrown an exception";
     private static final String ITEM = "Pane";
+    private static final String ITEM1 = "Biscotti cacao";
     private static final String QUANT = "6";
+    private static final String QUANT1 = "3";
     private static final String QUANT_MINORE = "-6";
 
     /**
@@ -34,12 +36,16 @@ public class TestShoppingList {
     @Test
     public void testSingleItem() {
         try {
+
             final Item itemPane = new ItemImpl(ITEM, QUANT);
+            final Item itemBiscotti = new ItemImpl(ITEM1, QUANT1);
 
             assertTrue(itemPane.getItem().equals(ITEM));
             assertFalse(itemPane.getQuantity().equals(QUANT_MINORE));
+            assertTrue(itemBiscotti.getQuantity().equals(ITEM1));
 
             assertEquals(itemPane.getItem(), "Pane");
+            assertNotEquals(itemBiscotti.getItem(), itemPane.getItem());
             assertNotEquals(itemPane.getQuantity(), "-6");
 
         } catch (Exception e) {
