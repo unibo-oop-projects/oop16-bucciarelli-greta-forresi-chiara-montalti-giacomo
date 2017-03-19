@@ -317,10 +317,10 @@ public class BalanceGUI implements PaneGUI {
             this.refreshCreditor();
             if (checkCommonLending.isSelected()) {
 
-                for (final RoomMate r : this.setRoomMate) {
-                    this.controller.addLending(new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"),
-                            textDescription.getText()), r);
-                }
+                this.controller.addLending(
+                        new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"), textDescription.getText()),
+                        creditor);
+
             } else {
                 try {
                     if (roomMateBoxDebitor.getSelectedItem().equals(roomMateBoxCreditor.getSelectedItem())) {

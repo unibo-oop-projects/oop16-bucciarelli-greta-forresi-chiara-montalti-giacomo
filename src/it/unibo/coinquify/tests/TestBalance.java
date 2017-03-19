@@ -8,22 +8,22 @@ import static org.junit.Assert.assertTrue;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.DayOfWeek;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 
 import org.junit.Assert;
 import org.junit.Test;
 
+import it.unibo.coinquify.balance.controller.BalanceController;
+import it.unibo.coinquify.balance.controller.BalanceControllerImpl;
 import it.unibo.coinquify.balance.model.Debt;
 import it.unibo.coinquify.balance.model.DebtImpl;
 import it.unibo.coinquify.balance.model.Lending;
 import it.unibo.coinquify.balance.model.LendingImpl;
 import it.unibo.coinquify.home.Room;
-import it.unibo.coinquify.mansionsmng.model.MansionType;
 import it.unibo.coinquify.roommates.model.RoomMate;
 import it.unibo.coinquify.roommates.model.RoomMateImpl;
-import it.unibo.coinquify.utils.Messages;
-import it.unibo.coinquify.utils.TimeImpl;
 
 /**
  * Test the Balance and the Material Lending (Model e Controller).
@@ -33,7 +33,6 @@ public class TestBalance {
 
     private static final String NO_EXCEPTION = "Shouldn't have thrown an exception";
     private static final String DEBT = "Prestito per Tabacchino";
-    private static final String DEBT1 = "Bollette gennaio";
     private static final String LENDING = "Giacca";
     private static final String LENDING1 = "TostaPane";
     private static final String QUANT = "56.0";
@@ -50,15 +49,11 @@ public class TestBalance {
         final RoomMate marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332343359",
                 dateFormat.parse("01/01/1990"));
         final Debt debtPersonal = new DebtImpl(DEBT, marioRossi, Double.valueOf(QUANT));
-        final Debt debtCommon = new DebtImpl(DEBT1, Messages.getMessages().getString("HOUSE_DEBT"), Double.valueOf(QUANT1));
 
         assertTrue(debtPersonal.getDebitor().equals(marioRossi));
+        assertNotEquals(debtPersonal.getQuantity(), Double.valueOf(QUANT1));
         assertEquals(debtPersonal.getQuantity(), Double.valueOf(QUANT));
         assertFalse(debtPersonal.getDescription().equals("Comprare Riviste"));
-
-        assertFalse(debtCommon.getDebitor().equals(Messages.getMessages().getString("HOUSE_DEBT")));
-        assertNotEquals(debtCommon.getQuantity(), Double.valueOf(QUANT));
-        assertTrue(debtCommon.getDescription().equals(DEBT1));
 
         } catch (ParseException e) {
             Assert.fail(TestBalance.NO_EXCEPTION);
@@ -75,13 +70,9 @@ public class TestBalance {
         final RoomMate marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332343359",
                 dateFormat.parse("01/01/1990"));
         final Lending lendingPersonal = new LendingImpl(marioRossi, LENDING);
-        final Lending lndingCommon = new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"), LENDING1);
 
-        assertFalse(lendingPersonal.getDebitor().equals(Messages.getMessages().getString("HOUSE_LENDING")));
-        assertTrue(lendingPersonal.getDescription().equals(LENDING));
-
-        assertFalse(lndingCommon.getDebitor().equals(marioRossi));
-        assertTrue(lndingCommon.getDescription().equals(LENDING1));
+        assertTrue(lendingPersonal.getDebitor().equals(marioRossi));
+        assertNotEquals(lendingPersonal.getDescription(), LENDING1);
 
         } catch (ParseException e) {
             Assert.fail(TestBalance.NO_EXCEPTION);
@@ -93,7 +84,49 @@ public class TestBalance {
      */
     @Test
     public void testBalance() {
+        final DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.ITALIAN);
 
+        RoomMate marioRossi;
+        try {
+            marioRossi = new RoomMateImpl("Mario", "Rossi", "MRARSS00A01H501B", Room.A, "3332343359",
+                    dateFormat.parse("01/01/1990"));
+
+            assertTrue(marioRossi.getMansions().isEmpty());
+
+            final Set<RoomMate> roomMateSet = new HashSet<>();
+            roomMateSet.add(marioRossi);
+
+            final Debt debtPersonal = new DebtImpl(DEBT, marioRossi, Double.valueOf(QUANT));
+
+            final Lending lendingPersonal = new LendingImpl(marioRossi, LENDING);
+
+            final BalanceController controller = new BalanceControllerImpl();
+
+            try {
+                controller.addDebt(debtPersonal, marioRossi);
+
+            } catch (Exception e) {
+                Assert.fail(TestBalance.NO_EXCEPTION);
+            }
+
+            try {
+                controller.addLending(lendingPersonal, marioRossi);
+
+
+            } catch (Exception e) {
+                Assert.fail(TestBalance.NO_EXCEPTION);
+            }
+
+            try {
+                controller.removeDebt(debtPersonal, marioRossi);
+
+            } catch (Exception e) {
+                Assert.fail(TestBalance.NO_EXCEPTION);
+            }
+
+        } catch (ParseException e) {
+            Assert.fail(TestBalance.NO_EXCEPTION);
+        }
     }
 
 }
