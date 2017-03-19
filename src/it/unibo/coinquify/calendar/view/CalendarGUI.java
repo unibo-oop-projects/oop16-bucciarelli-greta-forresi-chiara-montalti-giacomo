@@ -105,10 +105,10 @@ public class CalendarGUI implements PaneGUI {
 
     private void displayAddEventFrame(final Optional<Event> event)
             throws FileNotFoundException, ClassNotFoundException, IOException {
-        final JFrame addEvent = new JFrame();
-        final JPanel panelEvent = new JPanel();
-        panelEvent.setLayout(new GridLayout(0, Constants.COMPONENTS_FOR_ROW, 0, 0));
-        addEvent.add(panelEvent);
+        final JFrame addEventFrame = new JFrame();
+        final JPanel eventPanel = new JPanel();
+        eventPanel.setLayout(new GridLayout(0, Constants.COMPONENTS_FOR_ROW, 0, 0));
+        addEventFrame.add(eventPanel);
 
         final JXDatePicker pickerStartDate = new JXDatePicker();
         pickerStartDate.setLocale(Messages.getMessages().getCurrentLocale());
@@ -117,8 +117,8 @@ public class CalendarGUI implements PaneGUI {
         if (event.isPresent()) {
             pickerStartDate.setDate(event.get().getStartDate());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("START_DATE")));
-        panelEvent.add(pickerStartDate);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("START_DATE")));
+        eventPanel.add(pickerStartDate);
 
         final JXDatePicker pickerEndDate = new JXDatePicker();
         pickerEndDate.setLocale(Messages.getMessages().getCurrentLocale());
@@ -127,22 +127,22 @@ public class CalendarGUI implements PaneGUI {
         if (event.isPresent()) {
             pickerEndDate.setDate(event.get().getEndDate());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("END_DATE")));
-        panelEvent.add(pickerEndDate);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("END_DATE")));
+        eventPanel.add(pickerEndDate);
 
         final JTextField titleF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             titleF.setText(event.get().getTitle());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("TITLE")));
-        panelEvent.add(titleF);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("TITLE")));
+        eventPanel.add(titleF);
 
         final JTextField descritpionF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             descritpionF.setText(event.get().getDescription());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("DESCRIPTION")));
-        panelEvent.add(descritpionF);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("DESCRIPTION")));
+        eventPanel.add(descritpionF);
 
         final JTimeChooser startTimeC = new JTimeChooser();
         startTimeC.setShowSeconds(false);
@@ -154,8 +154,8 @@ public class CalendarGUI implements PaneGUI {
             calendar.set(Calendar.SECOND, 0);
             startTimeC.setTime(calendar.getTime());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("START_TIME")));
-        panelEvent.add(startTimeC);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("START_TIME")));
+        eventPanel.add(startTimeC);
 
         final JTimeChooser endTimeC = new JTimeChooser();
         endTimeC.setShowSeconds(false);
@@ -167,37 +167,34 @@ public class CalendarGUI implements PaneGUI {
             calendar.set(Calendar.SECOND, 0);
             endTimeC.setTime(calendar.getTime());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("END_TIME")));
-        panelEvent.add(endTimeC);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("END_TIME")));
+        eventPanel.add(endTimeC);
 
         final JTextField locationF = new JTextField(FIELD_COLUMNS);
         if (event.isPresent()) {
             locationF.setText(event.get().getLocation());
         }
-        panelEvent.add(new JLabel(Messages.getMessages().getString("LOCATION")));
-        panelEvent.add(locationF);
+        eventPanel.add(new JLabel(Messages.getMessages().getString("LOCATION")));
+        eventPanel.add(locationF);
         final JButton addBtn = new JButton(Messages.getMessages().getString("SAVE"));
-        addEvent.add(addBtn, BorderLayout.SOUTH);
+        addEventFrame.add(addBtn, BorderLayout.SOUTH);
         addBtn.addActionListener(e -> {
+            final Event newEvent = new EventImpl(pickerStartDate.getDate(), pickerEndDate.getDate(),
+                    new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
+                    new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(), descritpionF.getText(),
+                    locationF.getText());
             try {
                 if (event.isPresent()) {
-                    this.controller.update(event.get(),
-                            new EventImpl(pickerStartDate.getDate(), pickerEndDate.getDate(),
-                                    new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
-                                    new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(),
-                                    descritpionF.getText(), locationF.getText()));
+                    this.controller.update(event.get(), newEvent);
                 } else {
-                    this.controller.addEvent(new EventImpl(pickerStartDate.getDate(), pickerEndDate.getDate(),
-                            new TimeImpl(startTimeC.getHours(), startTimeC.getMinutes()),
-                            new TimeImpl(endTimeC.getHours(), endTimeC.getMinutes()), titleF.getText(),
-                            descritpionF.getText(), locationF.getText()));
+                    this.controller.addEvent(newEvent);
                 }
             } catch (final IllegalArgumentException e1) {
                 JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_IN_EVENT_ARGS"));
             }
-            addEvent.dispose();
+            addEventFrame.dispose();
         });
-        UtilsGUI.displayFrame(addEvent, Optional.of(panelEvent));
+        UtilsGUI.finishFrame(addEventFrame, Optional.of(eventPanel));
     }
 
     private void displayEvents(final List<Event> events) {
@@ -286,7 +283,7 @@ public class CalendarGUI implements PaneGUI {
         eventPanel.add(table, BorderLayout.CENTER);
         // for columns name view
         eventPanel.add(table.getTableHeader(), BorderLayout.NORTH);
-        UtilsGUI.displayFrame(eventFrame, Optional.of(eventPanel));
+        UtilsGUI.finishFrame(eventFrame, Optional.of(eventPanel));
     }
 
     @Override

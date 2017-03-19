@@ -132,7 +132,7 @@ public class MansionManagerGUI implements PaneGUI {
         });
         addMansionFrame.add(saveBtn, BorderLayout.SOUTH);
 
-        UtilsGUI.displayFrame(addMansionFrame, Optional.of(addMansionPanel));
+        UtilsGUI.finishFrame(addMansionFrame, Optional.of(addMansionPanel));
     }
 
     private void displayTable() {
@@ -204,7 +204,7 @@ public class MansionManagerGUI implements PaneGUI {
         });
 
         displayMansionPanel.add(deleteBtn);
-        UtilsGUI.displayFrame(displayMansionFrame, Optional.of(displayMansionPanel));
+        UtilsGUI.finishFrame(displayMansionFrame, Optional.of(displayMansionPanel));
     }
 
     /**

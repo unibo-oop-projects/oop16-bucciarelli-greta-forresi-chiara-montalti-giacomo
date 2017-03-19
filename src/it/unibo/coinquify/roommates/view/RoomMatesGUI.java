@@ -175,41 +175,28 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMateFrame.add(addBtn, BorderLayout.SOUTH);
 
         addBtn.addActionListener(e -> {
-            if (roomMate.isPresent()) {
-                try {
-                    this.controller.update(roomMate.get(),
-                            new RoomMateImpl(nameF.getText(), surnameF.getText(), fiscalCodeF.getText().toUpperCase(),
-                                    (Room) roomCb.getSelectedItem(), phoneNumberF.getText(), picker.getDate()));
-                } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(this.panel,
-                            Messages.getMessages().getString("ERROR_IN_ROOM_MATE_ARGS"));
-                    return;
-                } catch (PhoneNumberPresentException e1) {
-                    JOptionPane.showMessageDialog(this.panel,
-                            Messages.getMessages().getString("NUMBER_ALREADY_PRESENT"));
+            final RoomMate rm = new RoomMateImpl(nameF.getText(), surnameF.getText(),
+                    fiscalCodeF.getText().toUpperCase(), (Room) roomCb.getSelectedItem(), phoneNumberF.getText(),
+                    picker.getDate());
+            try {
+                if (roomMate.isPresent()) {
+                    this.controller.update(roomMate.get(), rm);
+                    this.refresh();
+                } else {
+                    this.controller.add(rm);
+                    this.roomMates.add(this.roomMates.size(), rm);
+                    this.addRoomMateRow(rm);
+                    this.mainFrame.pack();
                 }
-                this.refresh();
-            } else {
-                final RoomMate newRoomMate = new RoomMateImpl(nameF.getText(), surnameF.getText(),
-                        fiscalCodeF.getText().toUpperCase(), (Room) roomCb.getSelectedItem(), phoneNumberF.getText(),
-                        picker.getDate());
-                try {
-                    this.controller.add(newRoomMate);
-                } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(this.panel,
-                            Messages.getMessages().getString("ERROR_IN_ROOM_MATE_ARGS"));
-                    return;
-                } catch (PhoneNumberPresentException e1) {
-                    JOptionPane.showMessageDialog(this.panel,
-                            Messages.getMessages().getString("NUMBER_ALREADY_PRESENT"));
-                }
-                this.roomMates.add(this.roomMates.size(), newRoomMate);
-                this.addRoomMateRow(newRoomMate);
-                this.mainFrame.pack();
+            } catch (IllegalArgumentException e1) {
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_IN_ROOM_MATE_ARGS"));
+                return;
+            } catch (PhoneNumberPresentException e1) {
+                JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("NUMBER_ALREADY_PRESENT"));
             }
             addRoomMateFrame.dispose();
         });
-        UtilsGUI.displayFrame(addRoomMateFrame, Optional.of(addRoomMatePanel));
+        UtilsGUI.finishFrame(addRoomMateFrame, Optional.of(addRoomMatePanel));
     }
 
     private void refresh() {

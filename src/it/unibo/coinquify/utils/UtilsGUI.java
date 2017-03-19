@@ -75,7 +75,7 @@ public class UtilsGUI implements PaneGUI {
      * @param panel
      *            optional panel to set border
      */
-    public static void displayFrame(final JFrame frame, final Optional<JPanel> panel) {
+    public static void finishFrame(final JFrame frame, final Optional<JPanel> panel) {
         if (panel.isPresent()) {
             panel.get().setBorder(new EmptyBorder(10, 10, 10, 10));
         }
