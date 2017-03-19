@@ -194,7 +194,7 @@ public class CalendarGUI implements PaneGUI {
             }
             addEventFrame.dispose();
         });
-        UtilsGUI.finishFrame(addEventFrame, Optional.of(eventPanel));
+        UtilsGUI.finishFrame(addEventFrame);
     }
 
     private void displayEvents(final List<Event> events) {
@@ -283,7 +283,7 @@ public class CalendarGUI implements PaneGUI {
         eventPanel.add(table, BorderLayout.CENTER);
         // for columns name view
         eventPanel.add(table.getTableHeader(), BorderLayout.NORTH);
-        UtilsGUI.finishFrame(eventFrame, Optional.of(eventPanel));
+        UtilsGUI.finishFrame(eventFrame);
     }
 
     @Override

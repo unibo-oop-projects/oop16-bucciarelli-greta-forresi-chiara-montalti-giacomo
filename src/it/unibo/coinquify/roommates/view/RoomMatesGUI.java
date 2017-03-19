@@ -196,7 +196,7 @@ public class RoomMatesGUI implements PaneGUI {
             }
             addRoomMateFrame.dispose();
         });
-        UtilsGUI.finishFrame(addRoomMateFrame, Optional.of(addRoomMatePanel));
+        UtilsGUI.finishFrame(addRoomMateFrame);
     }
 
     private void refresh() {

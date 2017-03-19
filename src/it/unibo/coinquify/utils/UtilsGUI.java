@@ -8,8 +8,8 @@ import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.util.Optional;
 
+import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -72,13 +72,9 @@ public class UtilsGUI implements PaneGUI {
     /**
      * @param frame
      *            to display
-     * @param panel
-     *            optional panel to set border
      */
-    public static void finishFrame(final JFrame frame, final Optional<JPanel> panel) {
-        if (panel.isPresent()) {
-            panel.get().setBorder(new EmptyBorder(10, 10, 10, 10));
-        }
+    public static void finishFrame(final JFrame frame) {
+        ((JComponent) frame.getContentPane()).setBorder(new EmptyBorder(10, 10, 10, 10));
         frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
         frame.pack();
         frame.setLocationRelativeTo(null);

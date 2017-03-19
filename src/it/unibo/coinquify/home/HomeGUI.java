@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
-import java.util.Optional;
 
 /**
  * The main GUI.
@@ -144,7 +143,7 @@ public class HomeGUI extends JFrame {
         try {
             selectLanguage();
             final HomeGUI homeGUI = new HomeGUI();
-            UtilsGUI.finishFrame(homeGUI, Optional.empty());
+            UtilsGUI.finishFrame(homeGUI);
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }

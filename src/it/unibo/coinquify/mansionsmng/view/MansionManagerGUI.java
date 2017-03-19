@@ -8,7 +8,6 @@ import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import javax.naming.OperationNotSupportedException;
@@ -132,7 +131,7 @@ public class MansionManagerGUI implements PaneGUI {
         });
         addMansionFrame.add(saveBtn, BorderLayout.SOUTH);
 
-        UtilsGUI.finishFrame(addMansionFrame, Optional.of(addMansionPanel));
+        UtilsGUI.finishFrame(addMansionFrame);
     }
 
     private void displayTable() {
@@ -204,7 +203,7 @@ public class MansionManagerGUI implements PaneGUI {
         });
 
         displayMansionPanel.add(deleteBtn);
-        UtilsGUI.finishFrame(displayMansionFrame, Optional.of(displayMansionPanel));
+        UtilsGUI.finishFrame(displayMansionFrame);
     }
 
     /**
