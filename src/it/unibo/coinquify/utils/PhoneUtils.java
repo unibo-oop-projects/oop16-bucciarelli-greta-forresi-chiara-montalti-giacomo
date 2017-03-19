@@ -24,9 +24,9 @@ public final class PhoneUtils {
      *             if there's error in parsing
      */
     public static JTextField getPhoneNumberJTextField() throws ParseException {
-        final MaskFormatter mf1 = new MaskFormatter("##########");
-        mf1.setPlaceholderCharacter('_');
-        return new JFormattedTextField(mf1);
+        final MaskFormatter maskFormatter = new MaskFormatter("##########");
+        maskFormatter.setPlaceholderCharacter('_');
+        return new JFormattedTextField(maskFormatter);
     }
 
     /**
