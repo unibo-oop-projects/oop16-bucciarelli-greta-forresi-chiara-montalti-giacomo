@@ -144,6 +144,7 @@ public class HomeGUI extends JFrame {
             selectLanguage();
             final HomeGUI homeGUI = new HomeGUI();
             homeGUI.pack();
+            homeGUI.setLocationRelativeTo(null);
             homeGUI.setVisible(true);
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();

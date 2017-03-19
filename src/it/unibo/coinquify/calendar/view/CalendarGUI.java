@@ -13,6 +13,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
@@ -44,7 +45,6 @@ public class CalendarGUI implements PaneGUI {
     private static final int FIELD_COLUMNS = 5;
     private static final int DELETE_POSITION = 8;
     private static final int MODIFY_POSITION = 7;
-    private static final int FIELDS = 7;
     private final JPanel panel;
     private final CalendarController controller;
 
@@ -91,8 +91,7 @@ public class CalendarGUI implements PaneGUI {
         final JButton deleteOldEvents = new JButton(Messages.getMessages().getString("DELETE_OLD_EVENTS"));
         deleteOldEvents.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE_OLD_EVENTS"),
-                    Messages.getMessages().getString("WARNING"),
-                    JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                    Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 this.controller.deleteOldEvents();
             }
         });
@@ -108,7 +107,7 @@ public class CalendarGUI implements PaneGUI {
             throws FileNotFoundException, ClassNotFoundException, IOException {
         final JFrame addEvent = new JFrame();
         final JPanel panelEvent = new JPanel();
-        panelEvent.setLayout(new GridLayout(FIELDS + 1, Constants.COMPONENTS_FOR_ROW, 0, 0));
+        panelEvent.setLayout(new GridLayout(0, Constants.COMPONENTS_FOR_ROW, 0, 0));
         addEvent.add(panelEvent);
 
         final JXDatePicker pickerStartDate = new JXDatePicker();
@@ -178,7 +177,7 @@ public class CalendarGUI implements PaneGUI {
         panelEvent.add(new JLabel(Messages.getMessages().getString("LOCATION")));
         panelEvent.add(locationF);
         final JButton addBtn = new JButton(Messages.getMessages().getString("SAVE"));
-        panelEvent.add(addBtn);
+        addEvent.add(addBtn, BorderLayout.SOUTH);
         addBtn.addActionListener(e -> {
             try {
                 if (event.isPresent()) {
@@ -198,9 +197,12 @@ public class CalendarGUI implements PaneGUI {
             }
             addEvent.dispose();
         });
+        panelEvent.setBorder(new EmptyBorder(10, 10, 10, 10));
+
         addEvent.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        addEvent.setVisible(true);
         addEvent.pack();
+        addEvent.setLocationRelativeTo(null);
+        addEvent.setVisible(true);
     }
 
     private void displayEvents(final List<Event> events) {
@@ -212,11 +214,11 @@ public class CalendarGUI implements PaneGUI {
         final JPanel eventPanel = new JPanel(new BorderLayout());
         eventFrame.add(eventPanel);
         eventFrame.setTitle(Messages.getMessages().getString("EVENT"));
-        final String[] col = { Messages.getMessages().getString("START_DATE"), Messages.getMessages().getString("START_TIME"),
-                Messages.getMessages().getString("END_DATE"), Messages.getMessages().getString("END_DATE"),
-                Messages.getMessages().getString("TITLE"), Messages.getMessages().getString("LOCATION"),
-                Messages.getMessages().getString("DESCRIPTION"), Messages.getMessages().getString("UPDATE"),
-                Messages.getMessages().getString("DELETE") };
+        final String[] col = { Messages.getMessages().getString("START_DATE"),
+                Messages.getMessages().getString("START_TIME"), Messages.getMessages().getString("END_DATE"),
+                Messages.getMessages().getString("END_DATE"), Messages.getMessages().getString("TITLE"),
+                Messages.getMessages().getString("LOCATION"), Messages.getMessages().getString("DESCRIPTION"),
+                Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE") };
 
         // The 0 argument is number rows.
         final DefaultTableModel tableModel = new DefaultTableModel(col, 0) {
@@ -270,8 +272,7 @@ public class CalendarGUI implements PaneGUI {
                 private static final long serialVersionUID = 1L;
 
                 public void actionPerformed(final ActionEvent e) {
-                    if (JOptionPane.showConfirmDialog(null,
-                            Messages.getMessages().getString("SURE_TO_DELETE_EVENT"),
+                    if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE_EVENT"),
                             Messages.getMessages().getString("WARNING"),
                             JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                         JTable table = (JTable) e.getSource();
@@ -291,8 +292,9 @@ public class CalendarGUI implements PaneGUI {
         // for columns name view
         eventPanel.add(table.getTableHeader(), BorderLayout.NORTH);
         eventFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        eventFrame.setVisible(true);
         eventFrame.pack();
+        eventFrame.setLocationRelativeTo(null);
+        eventFrame.setVisible(true);
     }
 
     @Override

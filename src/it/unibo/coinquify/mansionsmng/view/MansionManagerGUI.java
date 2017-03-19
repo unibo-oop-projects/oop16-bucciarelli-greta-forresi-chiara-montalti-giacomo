@@ -10,8 +10,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
+import javax.naming.OperationNotSupportedException;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
 
 import it.unibo.coinquify.mansionsmng.controller.MansionManagerControllerImpl;
 import it.unibo.coinquify.mansionsmng.controller.MansionMangerController;
@@ -23,15 +32,6 @@ import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.TimeImpl;
 import lu.tudor.santec.jtimechooser.JTimeChooser;
-
-import javax.naming.OperationNotSupportedException;
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 
 /**
  * GUI of mansion manager.
@@ -81,13 +81,14 @@ public class MansionManagerGUI implements PaneGUI {
         final JFrame addMansionFrame = new JFrame();
         final JPanel addMansionPanel = new JPanel();
         addMansionFrame.add(addMansionPanel);
-        addMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
+        addMansionPanel.setLayout(new GridLayout(0, 2, 0, 0));
 
         addMansionPanel.add(new JLabel(Messages.getMessages().getString("DAY")));
         final JComboBox<Object> dayCb = new JComboBox<>();
         for (int i = 0; i < DayOfWeek.values().length; i++) {
             // locale translation for each value
-            dayCb.addItem(DayOfWeek.values()[i].getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase());
+            dayCb.addItem(DayOfWeek.values()[i]
+                    .getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase());
         }
         dayCb.setLocale(Messages.getMessages().getCurrentLocale());
         addMansionPanel.add(dayCb);
@@ -128,17 +129,20 @@ public class MansionManagerGUI implements PaneGUI {
             }
             addMansionFrame.dispose();
         });
-        addMansionPanel.add(saveBtn);
+        addMansionFrame.add(saveBtn, BorderLayout.SOUTH);
 
+        addMansionPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         addMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        addMansionFrame.setVisible(true);
         addMansionFrame.pack();
+        addMansionFrame.setLocationRelativeTo(null);
+        addMansionFrame.setVisible(true);
     }
 
     private void displayTable() {
         for (final DayOfWeek d : DayOfWeek.values()) {
             // translate day of week in italian
-            final JLabel label = new JLabel(d.getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase(),
+            final JLabel label = new JLabel(
+                    d.getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase(),
                     SwingConstants.CENTER);
             this.centralPanel.add(label);
             label.setBorder(BorderFactory.createLineBorder(Color.BLACK));
@@ -178,27 +182,23 @@ public class MansionManagerGUI implements PaneGUI {
         displayMansionFrame.add(displayMansionPanel);
         displayMansionPanel.setLayout(new GridLayout(FIELDS, 2, 0, 0));
 
-        displayMansionPanel.add(new JLabel(
-                Messages.getMessages().getString("DAY") + EQUAL
-                        + mansion.getDayOfWeek().getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase()));
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("DAY") + EQUAL + mansion.getDayOfWeek()
+                .getDisplayName(TextStyle.FULL, Messages.getMessages().getCurrentLocale()).toUpperCase()));
 
-        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("START_TIME")
-                + EQUAL + mansion.getStartTime()));
+        displayMansionPanel
+                .add(new JLabel(Messages.getMessages().getString("START_TIME") + EQUAL + mansion.getStartTime()));
 
-        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("END_TIME")
-                + EQUAL + mansion.getEndTime()));
+        displayMansionPanel
+                .add(new JLabel(Messages.getMessages().getString("END_TIME") + EQUAL + mansion.getEndTime()));
 
-        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("MANSION")
-                + EQUAL + mansion.getName()));
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("MANSION") + EQUAL + mansion.getName()));
 
-        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("ROOM_MATE")
-                + EQUAL + rm.toString()));
+        displayMansionPanel.add(new JLabel(Messages.getMessages().getString("ROOM_MATE") + EQUAL + rm.toString()));
 
         final JButton deleteBtn = new JButton(Messages.getMessages().getString("DELETE"));
         deleteBtn.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(null, Messages.getMessages().getString("SURE_TO_DELETE_MANSION"),
-                    Messages.getMessages().getString("WARNING"),
-                    JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
+                    Messages.getMessages().getString("WARNING"), JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
                 controller.deleteMansion(mansion, rm);
                 this.panelDay.get(mansion.getDayOfWeek()).remove(sourceBtn);
                 this.mainFrame.pack();
@@ -207,10 +207,12 @@ public class MansionManagerGUI implements PaneGUI {
         });
 
         displayMansionPanel.add(deleteBtn);
+        displayMansionPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
         displayMansionFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        displayMansionFrame.setVisible(true);
         displayMansionFrame.pack();
+        displayMansionFrame.setLocationRelativeTo(null);
+        displayMansionFrame.setVisible(true);
     }
 
     /**

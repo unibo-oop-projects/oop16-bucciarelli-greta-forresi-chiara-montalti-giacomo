@@ -21,6 +21,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import org.jdesktop.swingx.JXDatePicker;
@@ -111,14 +112,15 @@ public class RoomMatesGUI implements PaneGUI {
         });
     }
 
-    private void addRoomMateFrame(final Optional<RoomMate> roomMate) throws OperationNotSupportedException, ParseException {
+    private void addRoomMateFrame(final Optional<RoomMate> roomMate)
+            throws OperationNotSupportedException, ParseException {
 
         if (this.roomMates.size() > Constants.MAX_ROOM_MATES) {
             throw new OperationNotSupportedException();
         }
         final JFrame addRoomMateFrame = new JFrame();
         final JPanel addRoomMatePanel = new JPanel();
-        addRoomMatePanel.setLayout(new GridLayout(FIELDS + 1, Constants.COMPONENTS_FOR_ROW, 0, 0));
+        addRoomMatePanel.setLayout(new GridLayout(0, Constants.COMPONENTS_FOR_ROW, 0, 0));
         addRoomMateFrame.add(addRoomMatePanel);
 
         final JTextField nameF = new JTextField(5);
@@ -170,7 +172,7 @@ public class RoomMatesGUI implements PaneGUI {
         addRoomMatePanel.add(new JLabel(Messages.getMessages().getString("BIRTHDAY")));
         addRoomMatePanel.add(picker);
         final JButton addBtn = new JButton(Messages.getMessages().getString("SAVE"));
-        addRoomMatePanel.add(addBtn);
+        addRoomMateFrame.add(addBtn, BorderLayout.SOUTH);
 
         addBtn.addActionListener(e -> {
             if (roomMate.isPresent()) {
@@ -208,9 +210,10 @@ public class RoomMatesGUI implements PaneGUI {
             addRoomMateFrame.dispose();
         });
         addRoomMateFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        addRoomMateFrame.setVisible(true);
+        addRoomMatePanel.setBorder(new EmptyBorder(10, 10, 10, 10));
         addRoomMateFrame.pack();
-
+        addRoomMateFrame.setLocationRelativeTo(null);
+        addRoomMateFrame.setVisible(true);
     }
 
     private void refresh() {
