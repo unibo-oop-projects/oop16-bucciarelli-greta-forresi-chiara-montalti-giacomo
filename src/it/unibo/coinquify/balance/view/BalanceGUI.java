@@ -16,6 +16,7 @@ import javax.swing.JTextField;
 
 import it.unibo.coinquify.balance.controller.BalanceController;
 import it.unibo.coinquify.balance.controller.BalanceControllerImpl;
+import it.unibo.coinquify.balance.model.Common;
 import it.unibo.coinquify.balance.model.Debt;
 import it.unibo.coinquify.balance.model.DebtImpl;
 import it.unibo.coinquify.balance.model.Lending;
@@ -167,7 +168,7 @@ public class BalanceGUI implements PaneGUI {
             if (checkCommonDebt.isSelected()) {
                 for (final RoomMate r : this.setRoomMate) {
                     this.controller.addDebt(
-                            new DebtImpl(textDescription.getText(), Messages.getMessages().getString("HOUSE_DEBT"),
+                            new DebtImpl(textDescription.getText(), Common.HOUSE_DEBT,
                                     (Double.valueOf(textDebt.getText()) / setRoomMate.size())), r);
                 }
 
@@ -300,7 +301,7 @@ public class BalanceGUI implements PaneGUI {
             this.refreshCreditor();
             if (checkCommonLending.isSelected()) {
                 this.controller.addLending(
-                        new LendingImpl(Messages.getMessages().getString("HOUSE_LENDING"), textDescription.getText()),
+                        new LendingImpl(Common.HOUSE_LENDING, textDescription.getText()),
                         creditor);
             } else {
                 try {

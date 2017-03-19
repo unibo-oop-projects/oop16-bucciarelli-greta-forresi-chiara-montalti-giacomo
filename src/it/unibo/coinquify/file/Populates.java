@@ -14,6 +14,9 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
+import it.unibo.coinquify.balance.model.Common;
+import it.unibo.coinquify.balance.model.DebtImpl;
+import it.unibo.coinquify.balance.model.LendingImpl;
 import it.unibo.coinquify.calendar.model.Event;
 import it.unibo.coinquify.calendar.model.EventImpl;
 import it.unibo.coinquify.home.Room;
@@ -26,6 +29,8 @@ import it.unibo.coinquify.roommates.model.RoomMateImpl;
 import it.unibo.coinquify.telephonebook.model.Contact;
 import it.unibo.coinquify.telephonebook.model.ContactImpl;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
+import it.unibo.coinquify.shoppinglist.model.Item;
+import it.unibo.coinquify.shoppinglist.model.ItemImpl;
 import it.unibo.coinquify.utils.TimeImpl;
 
 /**
@@ -73,10 +78,37 @@ public final class Populates {
         NoticeBoardFile.saveRules(rulesList);
     }
 
-    private static void balance() {
-        // TODO Auto-generated method stub
+    // CHECKSTYLE:OFF: checkstyle:magicnumber
+    private static void balance() throws IOException {
+        final Set<RoomMate> roomMates = RoomMatesFile.readRoomMates();
+
+        ((RoomMate) roomMates.toArray()[0]).addDebt(new DebtImpl("Prestito Tabacchi", roomMates.toArray()[1], 5.60));
+        ((RoomMate) roomMates.toArray()[1]).addDebt(new DebtImpl("Prestito Lavanderia", roomMates.toArray()[2], 7.80));
+        ((RoomMate) roomMates.toArray()[2]).addDebt(new DebtImpl("Biglietti concerto", roomMates.toArray()[0], 40.50));
+
+        ((RoomMate) roomMates.toArray()[0]).addDebt(new DebtImpl("pizza", roomMates.toArray()[2], 4.80));
+        ((RoomMate) roomMates.toArray()[1]).addDebt(new DebtImpl("Libri II anno", roomMates.toArray()[0], 10.40));
+        ((RoomMate) roomMates.toArray()[2]).addDebt(new DebtImpl("Crescione", roomMates.toArray()[1], 2.50));
+
+        for (final RoomMate r : roomMates) {
+            r.addDebt(new DebtImpl("Bollette Marzo", Common.HOUSE_DEBT, 108.00 / roomMates.size()));
+        }
+
+        ((RoomMate) roomMates.toArray()[0]).addLending(new LendingImpl((roomMates.toArray()[2]), "Felpa"));
+        ((RoomMate) roomMates.toArray()[1]).addLending(new LendingImpl((roomMates.toArray()[0]), "Lampada per camera"));
+        ((RoomMate) roomMates.toArray()[2]).addLending(new LendingImpl((roomMates.toArray()[1]), "Bicicletta"));
+
+        ((RoomMate) roomMates.toArray()[0]).addLending(new LendingImpl(Common.HOUSE_LENDING, "Bicchieri cucina"));
+        ((RoomMate) roomMates.toArray()[1]).addLending(new LendingImpl(Common.HOUSE_LENDING, "divano"));
+        ((RoomMate) roomMates.toArray()[2]).addLending(new LendingImpl(Common.HOUSE_LENDING, "tende sala"));
+        ((RoomMate) roomMates.toArray()[0]).addLending(new LendingImpl(Common.HOUSE_LENDING, "Tostapane"));
+        ((RoomMate) roomMates.toArray()[1]).addLending(new LendingImpl(Common.HOUSE_LENDING, "Padelle"));
+        ((RoomMate) roomMates.toArray()[2]).addLending(new LendingImpl(Common.HOUSE_LENDING, "Scarpiera"));
+
+        RoomMatesFile.writeRoomMates(roomMates);
 
     }
+    // CHECKSTYLE:ON: checkstyle:magicnumber
 
     private static void roomMates() throws IOException, ParseException {
         final Set<RoomMate> roomMates = new HashSet<>();
@@ -89,6 +121,7 @@ public final class Populates {
                 dateFormat.parse("02/09/1992")));
         RoomMatesFile.writeRoomMates(roomMates);
     }
+ 
 
     // CHECKSTYLE:OFF: checkstyle:magicnumber
     private static void events() throws IOException, ParseException {
@@ -136,8 +169,18 @@ public final class Populates {
         PhoneBookFile.saveContacts(contactList);
     }
 
-    private static void shoppingList() {
-        // TODO Auto-generated method stub
+    private static void shoppingList() throws IOException {
+        final List<Item> shoppingList = new ArrayList<>();
+
+        shoppingList.add(new ItemImpl("Pane", "4"));
+        shoppingList.add(new ItemImpl("Sale Grosso", "2"));
+        shoppingList.add(new ItemImpl("Olio Extra-Vergine", "2"));
+        shoppingList.add(new ItemImpl("Detersivo Bucato", "1"));
+        shoppingList.add(new ItemImpl("Ammorbidente", "1"));
+        shoppingList.add(new ItemImpl("Sgrassatore", "2"));
+        shoppingList.add(new ItemImpl("Pacchi di acqua", "5"));
+
+        ItemFile.write(shoppingList);
     }
 
     // CHECKSTYLE:OFF: checkstyle:magicnumber
