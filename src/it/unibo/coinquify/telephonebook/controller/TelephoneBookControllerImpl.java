@@ -31,7 +31,6 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
             }
             // TODO qui può lanciare anche illegal argument
             this.model.addContact(contact);
-            this.model.saveAll();
         }
     }
 

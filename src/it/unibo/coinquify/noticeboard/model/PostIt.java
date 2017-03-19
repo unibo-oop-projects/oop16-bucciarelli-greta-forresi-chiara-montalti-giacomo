@@ -12,7 +12,7 @@ public interface PostIt {
     String getBody();
 
     Date getDateOfCreation();
-    
+
     void editPostIt(String title, String body);
 
     boolean isValid();

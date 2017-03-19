@@ -7,7 +7,6 @@ import javax.swing.JTabbedPane;
 import it.unibo.coinquify.balance.view.BalanceGUI;
 import it.unibo.coinquify.calendar.view.CalendarGUI;
 import it.unibo.coinquify.file.MainFile;
-import it.unibo.coinquify.file.PhoneBookFile;
 import it.unibo.coinquify.file.RoomMatesFile;
 import it.unibo.coinquify.mansionsmng.view.MansionManagerGUI;
 import it.unibo.coinquify.noticeboard.view.NoticeBoardGUI;
@@ -78,7 +77,7 @@ public class HomeGUI extends JFrame {
                 try {
                     // save all room mates
                     RoomMatesFile.writeRoomMates(home.getRoomMates());
-                    PhoneBookFile.saveContacts(telephoneBook.getModel().getAllContacts());
+                    telephoneBook.saveAll();
                     noticeboard.saveToFile();
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(calendar.getPanel(),

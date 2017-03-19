@@ -3,7 +3,7 @@ package it.unibo.coinquify.noticeboard.model;
 import java.io.Serializable;
 import java.util.Date;
 
-public class PostItImpl implements PostIt,Serializable {
+public class PostItImpl implements PostIt, Serializable {
 
     /**
      * 
@@ -21,6 +21,9 @@ public class PostItImpl implements PostIt,Serializable {
 
     @Override
     public void editPostIt(final String title, final String body) {
+        if (title == null || body == null || title.isEmpty()) {
+            throw new IllegalArgumentException();
+        }
         setTitle(title);
         setBody(body);
     }

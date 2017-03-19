@@ -54,8 +54,6 @@ public final class CsvFileWriter {
                 fileWriter.append(cntct.getWorkPhoneNumber() + NEW_LINE_SEPARATOR);
             }
 
-        } catch (FileNotFoundException e) {
-            //TODO SE è già impegnato + ioexeption
         }
     }
 }

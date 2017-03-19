@@ -6,6 +6,7 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.ParseException;
 import java.util.Arrays;
@@ -32,6 +33,7 @@ import org.jdatepicker.impl.JDatePickerImpl;
 import org.jdatepicker.impl.UtilDateModel;
 import org.jdesktop.swingx.JXTable;
 
+import it.unibo.coinquify.file.PhoneBookFile;
 import it.unibo.coinquify.telephonebook.controller.TelephoneBookController;
 import it.unibo.coinquify.telephonebook.controller.TelephoneBookControllerImpl;
 import it.unibo.coinquify.telephonebook.model.Contact;
@@ -44,6 +46,10 @@ import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
 
+/**
+ * GUI manager for Phonebook.
+ *
+ */
 public class TelephoneBookGUI implements PaneGUI {
 
     private JPanel panel;
@@ -57,6 +63,11 @@ public class TelephoneBookGUI implements PaneGUI {
     private JFrame frameViewResults;
     private JFrame frameManageContact;
 
+    /**
+     * Costruct a new GUI manager for Phonebook.
+     * @throws ClassNotFoundException if class is not loaded
+     * @throws IOException if there's some problem with saving of PhoneBook
+     */
     public TelephoneBookGUI() throws ClassNotFoundException, IOException {
         this.panel = new JPanel();
         this.formatter = new DateLabelFormatter();
@@ -80,7 +91,6 @@ public class TelephoneBookGUI implements PaneGUI {
             try {
                 viewContacts(searchTxtFld.getText());
             } catch (ParseException e1) {
-                // TODO Auto-generated catch block
                 JOptionPane.showMessageDialog(panel, "Problema con la data!");
             }
         });
@@ -292,16 +302,15 @@ public class TelephoneBookGUI implements PaneGUI {
                     c.setSelectedFile(new File("contacts.csv"));
                     int rVal = c.showSaveDialog(this.frameViewResults);
                     if (rVal == JFileChooser.APPROVE_OPTION) {
-                        this.controller.saveCSV(c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
+                        this.controller.saveCSV(
+                                c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
                                 listOfArguments, list);
                         JOptionPane.showMessageDialog(this.frameViewResults, "Salvataggio Riuscito.");
                     }
                 } catch (IllegalArgumentException e1) {
                     JOptionPane.showMessageDialog(this.frameViewResults, "Argomenti invalidi!");
-                    e1.printStackTrace();
                 } catch (IOException e1) {
                     JOptionPane.showMessageDialog(this.frameViewResults, "Impossibile salvare il file!");
-                    e1.printStackTrace();
                 }
             });
             jp.add(exportCSV);
@@ -316,7 +325,7 @@ public class TelephoneBookGUI implements PaneGUI {
             this.frameViewResults.setVisible(true);
 
         }
-        
+
     }
 
     private Object[] makeRowFromContact(final Contact contact) {
@@ -410,6 +419,9 @@ public class TelephoneBookGUI implements PaneGUI {
         return this.controller;
     }
 
+    public void saveAll() throws IOException {
+        PhoneBookFile.saveContacts(this.controller.getAllContacts());
+    }
     @Override
     public JPanel getPanel() {
         return this.panel;

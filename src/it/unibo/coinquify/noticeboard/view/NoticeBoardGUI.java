@@ -7,7 +7,6 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Panel;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -30,6 +29,10 @@ import it.unibo.coinquify.noticeboard.model.PostIt;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 
+/**
+ * GUI NoticeBoard manager.
+ *
+ */
 public class NoticeBoardGUI implements PaneGUI {
 
     private JPanel panel;
@@ -44,13 +47,15 @@ public class NoticeBoardGUI implements PaneGUI {
     public NoticeBoardGUI() {
 
         this.formatter = new SimpleDateFormat(PATTERN, Messages.getMessages().getCurrentLocale());
+
         this.panel = new JPanel();
         try {
             this.controller = new NoticeBoardControllerImpl();
         } catch (ClassNotFoundException | IOException e1) {
-            // TODO Auto-generated catch block
-            e1.printStackTrace();
+            JOptionPane.showMessageDialog(panel, "Impossibile caricare da file regole & postIt!");
         }
+
+        // Get rules & postIt from files
         this.rules = this.controller.getRules();
         this.postits = this.controller.getPostIt();
 
@@ -86,7 +91,6 @@ public class NoticeBoardGUI implements PaneGUI {
 
         JButton modifyBtn = new JButton("Modifica");
         modifyBtn.addActionListener(e -> {
-            // TODO this.controller.saveRules(this.rules);
             updateRules();
         });
         mainJpRules.add(modifyBtn, BorderLayout.SOUTH);
@@ -174,7 +178,7 @@ public class NoticeBoardGUI implements PaneGUI {
             this.postItPanel.add(makeButtonFromPostIt(postIts));
         }
         this.postItPanel.updateUI();
-        this.postItPanel.repaint();// TODO
+        this.postItPanel.repaint();
     }
 
     private void updateRules() {
