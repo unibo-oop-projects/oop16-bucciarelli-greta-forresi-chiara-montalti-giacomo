@@ -15,6 +15,7 @@ import it.unibo.coinquify.shoppinglist.view.ShoppingListGUI;
 import it.unibo.coinquify.telephonebook.view.TelephoneBookGUI;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.UtilsGUI;
 
 import java.awt.BorderLayout;
 import java.io.FileNotFoundException;
@@ -60,13 +61,15 @@ public class HomeGUI extends JFrame {
         final TelephoneBookGUI telephoneBook = new TelephoneBookGUI();
         final CalendarGUI calendar = new CalendarGUI();
         final NoticeBoardGUI noticeboard = new NoticeBoardGUI();
+        final MansionManagerGUI mansionMngGUI = new MansionManagerGUI(this.home.getRoomMates(), this);
+        this.home.setMansionManagerGUI(mansionMngGUI);
 
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
         this.panels.addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getModel().getAllContacts(), this),
-                calendar, new MansionManagerGUI(this.home.getRoomMates(), this), telephoneBook, new ShoppingListGUI(),
-                new BalanceGUI(this.home.getRoomMates()), noticeboard));
+                calendar, mansionMngGUI, telephoneBook, new ShoppingListGUI(), new BalanceGUI(this.home.getRoomMates()),
+                noticeboard, new UtilsGUI()));
 
         // now add every panels a tab to home guis
         this.panels.forEach(p -> tabbedPane.addTab(p.getName(), p.getPanel()));
@@ -92,8 +95,7 @@ public class HomeGUI extends JFrame {
                     // save all events
                     calendar.saveAll();
                 } catch (final Exception e) {
-                    JOptionPane.showMessageDialog(calendar.getPanel(),
-                            Messages.getMessages().getString("ERROR_IN_CALENDAR_SAVING"));
+                    JOptionPane.showMessageDialog(null, Messages.getMessages().getString("ERROR_IN_SAVING"));
                 }
                 System.exit(0);
             }
@@ -103,6 +105,7 @@ public class HomeGUI extends JFrame {
         this.getContentPane().setLayout(new BorderLayout());
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.add(tabbedPane, BorderLayout.CENTER);
+
     }
 
     private static void selectLanguage() {

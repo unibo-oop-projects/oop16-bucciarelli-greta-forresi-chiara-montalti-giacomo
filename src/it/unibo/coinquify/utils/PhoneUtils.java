@@ -1,13 +1,13 @@
 package it.unibo.coinquify.utils;
 
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.JFormattedTextField;
 import javax.swing.JTextField;
+import javax.swing.text.MaskFormatter;
 
 /**
  * Phone util class.
@@ -17,22 +17,24 @@ public final class PhoneUtils {
     }
 
     /**
+     * * @return JTextField that accepts only numbers in ########## (where # is
+     * a digit)
      * 
-     * @return JTextField limited that accepts only numbers.
+     * @throws ParseException
+     *             if there's error in parsing
      */
-    public static JTextField getPhoneNumberJTextField() {
-        final JTextField phoneNumberF;
-        final NumberFormat numberFormat = NumberFormat.getNumberInstance(Messages.getMessages().getCurrentLocale());
-        final DecimalFormat decimalFormat = (DecimalFormat) numberFormat;
-        decimalFormat.setGroupingUsed(false);
-        phoneNumberF = new JFormattedTextField(decimalFormat);
-        phoneNumberF.setColumns(Constants.PHONENUMBER_MAX_LENGTH);
-        phoneNumberF.setDocument(new JTextFieldLimit(Constants.PHONENUMBER_MAX_LENGTH));
-        return phoneNumberF;
+    public static JTextField getPhoneNumberJTextField() throws ParseException {
+        final MaskFormatter mf1 = new MaskFormatter("##########");
+        mf1.setPlaceholderCharacter('_');
+        return new JFormattedTextField(mf1);
     }
 
+    /**
+     * 
+     * @return the list of contact fields.
+     */
     public static List<String> getArrayOfFields() {
-        return new ArrayList<String>(Arrays.asList("Nome", "Cognome", "Codice Fiscale", "Numero di Telefono", "Data di Nascita",
-                "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro"));
+        return new ArrayList<String>(Arrays.asList("Nome", "Cognome", "Codice Fiscale", "Numero di Telefono",
+                "Data di Nascita", "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro"));
     }
 }

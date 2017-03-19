@@ -4,6 +4,10 @@ import java.io.File;
 import java.io.IOException;
 import java.text.ParseException;
 
+import javax.swing.JOptionPane;
+
+import it.unibo.coinquify.utils.Messages;
+
 /**
  * Main file resurces.
  */
@@ -22,8 +26,7 @@ public final class MainFile {
             try {
                 Populates.all();
             } catch (IOException | ParseException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
+                JOptionPane.showMessageDialog(null, Messages.getMessages().getString("ERROR"));
             }
         }
     }
