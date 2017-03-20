@@ -67,6 +67,6 @@ public class NoticeBoardControllerImpl implements NoticeBoardController {
 
     @Override
     public void updateRules(final List<String> newRules) {
-        //this.model.loadRules(newRules);
+        this.model.loadRules(newRules);
     }
 }

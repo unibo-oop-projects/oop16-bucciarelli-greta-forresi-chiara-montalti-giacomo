@@ -39,9 +39,7 @@ public class TelephoneBookImpl implements TelephoneBook {
     @Override
     public List<Contact> searchContacts(final String strToSearch) {
         if (strToSearch == null) {
-            return Collections.unmodifiableList(this.database); // TODO come
-                                                                // unmodifiable
-                                                                // list?
+            return Collections.unmodifiableList(this.database);
         } else {
             final String str = strToSearch.toLowerCase(Messages.getMessages().getCurrentLocale());
             final List<Contact> temp = new ArrayList<Contact>();
