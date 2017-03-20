@@ -17,6 +17,8 @@ public interface NoticeBoardController {
 
     void modifyPostIt(PostIt postToModify, String title, String body);
 
+    void updateRules(List<String> newRules);
+
     void deletePostIt(PostIt postToDelete);
 
     void addNewPost();

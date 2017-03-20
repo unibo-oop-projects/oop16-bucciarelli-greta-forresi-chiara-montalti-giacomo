@@ -44,6 +44,7 @@ import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 import it.unibo.coinquify.utils.PhoneUtils;
+import it.unibo.coinquify.utils.UtilsGUI;
 
 /**
  * GUI manager for Phonebook.
@@ -51,16 +52,15 @@ import it.unibo.coinquify.utils.PhoneUtils;
  */
 public class TelephoneBookGUI implements PaneGUI {
 
-    private JPanel panel;
-    private TelephoneBookController controller;
-    private DateLabelFormatter formatter;
+    private final JPanel panel;
+    private final TelephoneBookController controller;
+    private final DateLabelFormatter formatter;
     private static final int NUMBEROFFIELD = 9;
     private static final int NUMBEROFCOLUMN = 2;
     private static final int WIDTHOFSEARCHBAR = 20;
     private static final int MODIFYBUTTONPOSITIONINDEX = NUMBEROFFIELD;
     private static final int DELETEBUTTONPOSITIONINDEX = MODIFYBUTTONPOSITIONINDEX + 1;
-    private JFrame frameViewResults;
-    private JFrame frameManageContact;
+    private static final int TEXTFIELDDIMENSION = 4;
 
     /**
      * Costruct a new GUI manager for Phonebook.
@@ -80,10 +80,10 @@ public class TelephoneBookGUI implements PaneGUI {
 
         // Adding searchbox
         JPanel temporaryPanel = new JPanel();
-        final JButton searchBtn = new JButton("Cerca");
+        final JButton searchBtn = new JButton(Messages.getMessages().getString("SEARCH"));
         final JTextField searchTxtFld = new JTextField(WIDTHOFSEARCHBAR);
-        final JButton clearBtn = new JButton("Resetta");
-        temporaryPanel.add(new JLabel("Omnisearch:"));
+        final JButton clearBtn = new JButton(Messages.getMessages().getString("RESET"));
+        temporaryPanel.add(new JLabel(Messages.getMessages().getString("SEARCH")));
         temporaryPanel.add(searchTxtFld);
         temporaryPanel.add(searchBtn);
         temporaryPanel.add(clearBtn);
@@ -93,7 +93,7 @@ public class TelephoneBookGUI implements PaneGUI {
             try {
                 viewContacts(searchTxtFld.getText());
             } catch (ParseException e1) {
-                JOptionPane.showMessageDialog(panel, "Problema con la data!");
+                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("DATE_ERROR"));
             }
         });
 
@@ -109,7 +109,7 @@ public class TelephoneBookGUI implements PaneGUI {
         temporaryPanel = new JPanel(new FlowLayout());
 
         // Add Button to create a new contact
-        final JButton addNew = new JButton("Aggiungi Nuovo Contatto");
+        final JButton addNew = new JButton(Messages.getMessages().getString("ADD_NEW_CONTACT"));
         addNew.addActionListener(e -> {
             try {
                 this.manageContact(Optional.empty());
@@ -121,13 +121,12 @@ public class TelephoneBookGUI implements PaneGUI {
         temporaryPanel.add(addNew);
 
         // Add button to list all contacts
-        final JButton viewAll = new JButton("Visualizza Tutti i contatti");
+        final JButton viewAll = new JButton(Messages.getMessages().getString("VIEW_ALL_CONTACT"));
         viewAll.addActionListener(e -> {
             try {
                 this.viewContacts(null);
             } catch (ParseException e1) {
-                // TODO Auto-generated catch block
-                JOptionPane.showMessageDialog(panel, "Problema con il parsing della data!");
+                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("DATE_ERROR"));
             }
         });
         temporaryPanel.add(viewAll);
@@ -136,8 +135,9 @@ public class TelephoneBookGUI implements PaneGUI {
     }
 
     private void manageContact(final Optional<Contact> contactToEdit) throws ParseException {
-        this.frameManageContact = new JFrame();
+        final JFrame frameManageContact = new JFrame();
 
+        // Setting panel for textbox
         final JPanel mainJp = new JPanel();
         mainJp.setLayout(new BorderLayout());
 
@@ -146,62 +146,64 @@ public class TelephoneBookGUI implements PaneGUI {
 
         mainJp.add(jpRowsOfTextBox, BorderLayout.CENTER);
 
-        this.frameManageContact.add(mainJp);
+        frameManageContact.add(mainJp);
 
-        jpRowsOfTextBox.add(new JLabel("Nome: "));
-        final JTextField name = new JTextField(4);
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("NAME")));
+        final JTextField name = new JTextField(TEXTFIELDDIMENSION);
         jpRowsOfTextBox.add(name);
 
-        jpRowsOfTextBox.add(new JLabel("Cognome: "));
-        final JTextField surname = new JTextField(4);
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("SURNAME")));
+        final JTextField surname = new JTextField(TEXTFIELDDIMENSION);
         jpRowsOfTextBox.add(surname);
 
-        jpRowsOfTextBox.add(new JLabel("Numero telefonico: "));
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("PHONE_NUMBER")));
         final JTextField phoneNumber = PhoneUtils.getPhoneNumberJTextField();
         jpRowsOfTextBox.add(phoneNumber);
 
-        jpRowsOfTextBox.add(new JLabel("Indirizzo: "));
-        final JTextField address = new JTextField(4);
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("ADDRESS")));
+        final JTextField address = new JTextField(TEXTFIELDDIMENSION);
         jpRowsOfTextBox.add(address);
 
         final Properties p = new Properties();
-        p.put("text.today", "Oggi");
-        p.put("text.month", "Mese");
-        p.put("text.year", "Anno");
+        p.put("text.today", Messages.getMessages().getString("TODAY"));
+        p.put("text.month", Messages.getMessages().getString("MONTH"));
+        p.put("text.year", Messages.getMessages().getString("YEAR"));
         Locale.setDefault(Messages.getMessages().getCurrentLocale());
         final UtilDateModel model = new UtilDateModel();
         final JDatePanelImpl datePanel = new JDatePanelImpl(model, p);
         final JDatePickerImpl birthday = new JDatePickerImpl(datePanel, this.formatter);
-        jpRowsOfTextBox.add(new JLabel("Data di Nascita: "));
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("BIRTHDAY")));
         jpRowsOfTextBox.add(birthday);
-        // TODO probabilmente se modificare è da fare prima
 
-        jpRowsOfTextBox.add(new JLabel("Email: "));
-        final JTextField email = new JTextField(4);
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("MAIL")));
+        final JTextField email = new JTextField(TEXTFIELDDIMENSION);
         jpRowsOfTextBox.add(email);
 
-        jpRowsOfTextBox.add(new JLabel("Codice Fiscale: "));
-        final JTextField fiscalCode = new JTextField(4);
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("FISCAL_CODE")));
+        final JTextField fiscalCode = new JTextField(TEXTFIELDDIMENSION);
         fiscalCode.setDocument(new JTextFieldLimit(16)); // To limit the number
                                                          // of characterss
         jpRowsOfTextBox.add(fiscalCode);
 
-        jpRowsOfTextBox.add(new JLabel("Numero di Casa: "));
-        final JTextField homePhoneNumber = PhoneUtils.getPhoneNumberJTextField();
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("HOME_NUMBER")));
+        final JTextField homePhoneNumber = PhoneUtils.getContactNumberJTextField();
         jpRowsOfTextBox.add(homePhoneNumber);
 
-        jpRowsOfTextBox.add(new JLabel("Numero del Lavoro: "));
-        final JTextField workPhoneNumber = PhoneUtils.getPhoneNumberJTextField();
+        jpRowsOfTextBox.add(new JLabel(Messages.getMessages().getString("WORK_NUMBER")));
+        final JTextField workPhoneNumber = PhoneUtils.getContactNumberJTextField();
         jpRowsOfTextBox.add(workPhoneNumber);
 
-        final JButton manageContact = new JButton("");
+        // Create the "Modify or "Add new" buttons
+        final JButton manageContact = new JButton("");  //setText after Contact.isPresent()
         mainJp.add(manageContact, BorderLayout.SOUTH);
 
+        // If I want to modify a contact
         if (contactToEdit.isPresent()) {
-            this.frameManageContact.setTitle("Modifica Contatto");
+            frameManageContact.setTitle(Messages.getMessages().getString("EDIT_CONTACT"));
 
             final Contact cntct = contactToEdit.get();
 
+            // Populate the frame with contact attributes
             name.setText(cntct.getName());
             surname.setText(cntct.getSurname());
             phoneNumber.setText(cntct.getPhoneNumber());
@@ -216,61 +218,66 @@ public class TelephoneBookGUI implements PaneGUI {
             homePhoneNumber.setText(contactToEdit.get().getHomePhoneNumber());
             workPhoneNumber.setText(contactToEdit.get().getWorkPhoneNumber());
 
-            manageContact.setText("Modifica");
+            manageContact.setText(Messages.getMessages().getString("UPDATE"));
             manageContact.addActionListener(e -> {
                 try {
-                    Optional<Date> birthdayDate = this.controller.makeDate(birthday.getJFormattedTextField().getText());
+                    final Optional<Date> birthdayDate = this.controller
+                            .makeDate(birthday.getJFormattedTextField().getText());
 
                     this.controller.editContact(cntct, name.getText(), surname.getText(), fiscalCode.getText(),
                             phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                             homePhoneNumber.getText(), workPhoneNumber.getText());
 
-                    JOptionPane.showMessageDialog(this.frameManageContact, "Contatto correttamente modificato!");
-                    this.frameManageContact.dispose();
+                    JOptionPane.showMessageDialog(frameManageContact,
+                            Messages.getMessages().getString("MODIFIED_CONTACT"));
+                    frameManageContact.dispose();
                 } catch (ParseException e1) {
-                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nella la data inserita!");
+                    JOptionPane.showMessageDialog(frameManageContact,
+                            Messages.getMessages().getString("ERROR_CONTACT"));
                     e1.printStackTrace();
                 } catch (IllegalArgumentException e2) {
-                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nei parametri passati in intput!");
+                    JOptionPane.showMessageDialog(frameManageContact,
+                            Messages.getMessages().getString("INPUT_ERROR_CONTACT"));
                 }
             });
         } else {
-            this.frameManageContact.setTitle("Aggiungi nuovo contatto");
-            manageContact.setText("Aggiungi");
+            // If user clicked "new contact"
+            frameManageContact.setTitle(Messages.getMessages().getString("ADD_NEW_CONTACT"));
+            manageContact.setText(Messages.getMessages().getString("ADD_NEW_CONTACT"));
             manageContact.addActionListener(e -> {
                 try {
-                    Optional<Date> birthdayDate = this.controller.makeDate(birthday.getJFormattedTextField().getText());
+                    final Optional<Date> birthdayDate = this.controller
+                            .makeDate(birthday.getJFormattedTextField().getText());
 
                     this.controller.addContact(new ContactImpl(name.getText(), surname.getText(), fiscalCode.getText(),
                             phoneNumber.getText(), birthdayDate, address.getText(), email.getText(),
                             homePhoneNumber.getText(), workPhoneNumber.getText()));
 
-                    JOptionPane.showMessageDialog(this.frameManageContact, "Contatto inserito!");
-                    this.frameManageContact.dispose();
+                    JOptionPane.showMessageDialog(frameManageContact,
+                            Messages.getMessages().getString("ADDED_CONTACT"));
+                    frameManageContact.dispose();
                 } catch (PhoneNumberPresentException e1) {
-                    JOptionPane.showMessageDialog(this.frameManageContact,
-                            "Attenzione, questo numero è già presente in rubrica!");
+                    JOptionPane.showMessageDialog(frameManageContact,
+                            Messages.getMessages().getString("PHONE_ALREADY_PRESENT"));
                 } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(this.frameManageContact,
-                            "Inserisci almeno nome, cognome e numero di telefono!");
-                } catch (IOException e1) {
-                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nell'inserimento della persona!");
+                    JOptionPane.showMessageDialog(frameManageContact,
+                            Messages.getMessages().getString("INVALID_ARGUMENT"));
                 } catch (ParseException e1) {
-                    JOptionPane.showMessageDialog(this.frameManageContact, "Errore nella la data inserita!");
+                    JOptionPane.showMessageDialog(frameManageContact, Messages.getMessages().getString("DATE_ERROR"));
                     // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
             });
         }
-        this.frameManageContact.pack();
-        this.frameManageContact.setVisible(true);
+        UtilsGUI.finishFrame(frameManageContact);
+        frameManageContact.setVisible(true);
     }
 
     private void viewContacts(final String stringToSearch) throws ParseException {
-        this.frameViewResults = new JFrame();
+        final JFrame frameViewResults = new JFrame();
         final JPanel mainJPanel = new JPanel(new BorderLayout());
         JPanel temporaryPanel = new JPanel();
-        JXTable table = null;
+        JXTable table;
         final List<Contact> list = this.controller.getContacts(stringToSearch);
 
         // List of arguments for CSV saving
@@ -281,51 +288,70 @@ public class TelephoneBookGUI implements PaneGUI {
         obj.addAll(
                 Arrays.asList(Messages.getMessages().getString("UPDATE"), Messages.getMessages().getString("DELETE")));
 
-        this.frameViewResults.setTitle("Ricerca in rubrica");
+        frameViewResults.setTitle(Messages.getMessages().getString("SEARCH"));
 
         // If there's no contact that match stringToSearch
         if (list.isEmpty()) {
-            JOptionPane.showMessageDialog(frameViewResults, "Nessun contatto trovato!");
-            this.frameViewResults.dispose();
+            JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString("NO_CONTACT"));
+            frameViewResults.dispose();
         } else {
-            mainJPanel.add(new JLabel("Corrispondenze trovate: " + list.size()), BorderLayout.NORTH);
+            // IF there almost 1 contact to view
+            mainJPanel.add(new JLabel(Messages.getMessages().getString("NUMBER_OF_CONTACT") + list.size()),
+                    BorderLayout.NORTH);
             mainJPanel.add(temporaryPanel, BorderLayout.CENTER);
-            this.frameViewResults.add(mainJPanel);
-            table = makeTableFromString(obj, list);
-            JScrollPane pane = new JScrollPane(table);
+            frameViewResults.add(mainJPanel);
+
+            // Create Table
+            table = makeTableFromString(frameViewResults, obj, list);
+            final JScrollPane pane = new JScrollPane(table);
             table.packAll();
             temporaryPanel.add(pane);
             temporaryPanel = new JPanel();
             mainJPanel.add(temporaryPanel, BorderLayout.SOUTH);
-            JButton exportCSV = new JButton("Esporta in CSV");
+
+            // Create update result button
+            final JButton refresh = new JButton(Messages.getMessages().getString("UPDATE_RESULT"));
+            refresh.addActionListener(e -> {
+                try {
+                    viewContacts(stringToSearch);
+                    frameViewResults.dispose();
+                } catch (ParseException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
+            });
+            temporaryPanel.add(refresh);
+
+            // Create CSV Button
+            final JButton exportCSV = new JButton(Messages.getMessages().getString("CSV_EXPORT"));
             exportCSV.addActionListener(e -> {
                 try {
-                    JFileChooser c = new JFileChooser();
-                    // Demonstrate "Save" dialog:
-                    c.setSelectedFile(new File("contacts.csv"));
-                    int rVal = c.showSaveDialog(this.frameViewResults);
+                    final JFileChooser fileChooser = new JFileChooser();
+                    fileChooser.setSelectedFile(new File("contacts.csv"));
+                    final int rVal = fileChooser.showSaveDialog(frameViewResults);
                     if (rVal == JFileChooser.APPROVE_OPTION) {
-                        this.controller.saveCSV(
-                                c.getCurrentDirectory() + File.separator + c.getSelectedFile().getName(),
-                                listOfArguments, list);
-                        JOptionPane.showMessageDialog(this.frameViewResults, "Salvataggio Riuscito.");
+                        this.controller.saveCSV(fileChooser.getCurrentDirectory() + File.separator
+                                + fileChooser.getSelectedFile().getName(), listOfArguments, list);
+                        JOptionPane.showMessageDialog(frameViewResults,
+                                Messages.getMessages().getString("SAVING_DONE"));
                     }
                 } catch (IllegalArgumentException e1) {
-                    JOptionPane.showMessageDialog(this.frameViewResults, "Argomenti invalidi!");
+                    JOptionPane.showMessageDialog(frameViewResults,
+                            Messages.getMessages().getString("INVALID_ARGUMENT"));
                 } catch (IOException e1) {
-                    JOptionPane.showMessageDialog(this.frameViewResults, "Impossibile salvare il file!");
+                    JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString("CAN_NOT_SAVE"));
                 }
             });
             temporaryPanel.add(exportCSV);
 
-            JButton closeWindow = new JButton("Chiudi");
+            final JButton closeWindow = new JButton(Messages.getMessages().getString("CLOSE"));
             closeWindow.addActionListener(e -> {
-                this.frameViewResults.dispose();
+                frameViewResults.dispose();
             });
             temporaryPanel.add(closeWindow);
 
-            this.frameViewResults.pack();
-            this.frameViewResults.setVisible(true);
+            UtilsGUI.finishFrame(frameViewResults);
+            frameViewResults.setVisible(true);
 
         }
 
@@ -334,19 +360,22 @@ public class TelephoneBookGUI implements PaneGUI {
     private Object[] makeRowFromContact(final Contact contact) {
         String birthday;
 
+        // Parse Date
         if (contact.getBirthday().isPresent()) {
             birthday = this.controller.makeStringFromDate(contact.getBirthday().get());
         } else {
             birthday = "";
         }
 
-        Object[] temp = { contact.getName(), contact.getSurname(), contact.getFiscalCode(), contact.getPhoneNumber(),
-                birthday, contact.getAddress(), contact.getEmail(), contact.getHomePhoneNumber(),
-                contact.getWorkPhoneNumber(), "Modifica", "Elimina" };
+        final Object[] temp = { contact.getName(), contact.getSurname(), contact.getFiscalCode(),
+                contact.getPhoneNumber(), birthday, contact.getAddress(), contact.getEmail(),
+                contact.getHomePhoneNumber(), contact.getWorkPhoneNumber(), Messages.getMessages().getString("UPDATE"),
+                Messages.getMessages().getString("DELETE") };
         return temp;
     }
 
-    private JXTable makeTableFromString(final List<String> obj, final List<Contact> list) {
+    private JXTable makeTableFromString(final JFrame frameViewResults, final List<String> obj,
+            final List<Contact> list) {
 
         // Create Model for table
         final DefaultTableModel tableModel = new DefaultTableModel(obj.toArray(), 0) {
@@ -385,7 +414,7 @@ public class TelephoneBookGUI implements PaneGUI {
                 }
             };
 
-            ButtonColumn bcModify = new ButtonColumn(table, modifyContact, MODIFYBUTTONPOSITIONINDEX);
+            final ButtonColumn bcModify = new ButtonColumn(table, modifyContact, MODIFYBUTTONPOSITIONINDEX);
             bcModify.setMnemonic(KeyEvent.VK_D);
 
             // Create Delete button and action
@@ -399,20 +428,18 @@ public class TelephoneBookGUI implements PaneGUI {
                 @Override
                 public void actionPerformed(final ActionEvent arg0) {
                     int parsedIndex = Integer.parseInt(arg0.getActionCommand());
-                    if (parsedIndex < list.size()) {
-                        if (JOptionPane.showConfirmDialog(frameViewResults, "Verrà eliminato il contatto, continuare?",
-                                "Sicuro di voler cancellare?", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
-                            controller.removeContact(list.get(parsedIndex));
-                            tableModel.removeRow(parsedIndex);
-                        }
+                    if (parsedIndex < list.size() && JOptionPane.showConfirmDialog(frameViewResults,
+                            "Sicuro di voler cancellare?") == JOptionPane.OK_OPTION) {
+                        controller.removeContact(list.get(parsedIndex));
+                        tableModel.removeRow(parsedIndex);
                     }
                 }
             };
-            ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, DELETEBUTTONPOSITIONINDEX);
+            final ButtonColumn bcRemove = new ButtonColumn(table, deleteContact, DELETEBUTTONPOSITIONINDEX);
             bcRemove.setMnemonic(KeyEvent.VK_D);
 
             // Adding row of contact
-            Object[] contactObj = makeRowFromContact(contact);
+            final Object[] contactObj = makeRowFromContact(contact);
             tableModel.addRow(contactObj);
         }
         return table; // TODO
@@ -444,7 +471,7 @@ public class TelephoneBookGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Rubrica"; // TODO Tradurre
+        return Messages.getMessages().getString("PHONEBOOK");
     }
 
 }

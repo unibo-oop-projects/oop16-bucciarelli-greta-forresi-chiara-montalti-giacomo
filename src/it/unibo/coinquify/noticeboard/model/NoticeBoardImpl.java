@@ -11,31 +11,12 @@ public class NoticeBoardImpl implements NoticeBoard {
     private List<PostIt> postIt;
 
     public NoticeBoardImpl() throws ClassNotFoundException, IOException {
-
         this.postIt = NoticeBoardFile.readPostIt();
         this.rules = NoticeBoardFile.readRules();
-        this.postIt.add(new PostItImpl("Titolo", " Corpo Bla"));
-        this.postIt.add(new PostItImpl("Titolo2", " Corpo Bla Bla"));
-        this.postIt.add(new PostItImpl("Titolo3", " Corpo Bla Bla Bla"));
-        this.postIt.add(new PostItImpl("Titolo4", " Corpo Bla Bla Bla Bla"));
-        this.postIt.add(new PostItImpl("Titol5", " Corpo Bla Bla Bla Bla Bla"));
-
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Non avrò altro Dio all'infuori di Viroli");
-        this.rules.add("Sempre sia lodato Java");
-        this.rules.add("Sono cosciente del fatto che tutto sia tracciato");
     }
 
     @Override
-    public List<PostIt> getNoticeBoard() {
+    public List<PostIt> getPostIt() {
         return this.postIt;
     }
 
