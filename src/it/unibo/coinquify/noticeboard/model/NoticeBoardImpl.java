@@ -1,6 +1,7 @@
 package it.unibo.coinquify.noticeboard.model;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import it.unibo.coinquify.file.NoticeBoardFile;
@@ -15,8 +16,11 @@ public class NoticeBoardImpl implements NoticeBoard {
 
     /**
      * Default constructor for NoticeboardController.
-     * @throws ClassNotFoundException if class is not loaded
-     * @throws IOException if occurs some problems with loading of files
+     * 
+     * @throws ClassNotFoundException
+     *             if class is not loaded
+     * @throws IOException
+     *             if occurs some problems with loading of files
      */
     public NoticeBoardImpl() throws ClassNotFoundException, IOException {
         this.postIt = NoticeBoardFile.readPostIt();
@@ -51,7 +55,13 @@ public class NoticeBoardImpl implements NoticeBoard {
 
     @Override
     public void loadRules(final List<String> readRules) {
-        this.rules = readRules;
+        final List<String> tempRules = new ArrayList<>();
+        for (final String string : readRules) {
+            if (!string.isEmpty()) {
+                tempRules.add(string);
+            }
+        }
+        this.rules = tempRules;
     }
 
     @Override
