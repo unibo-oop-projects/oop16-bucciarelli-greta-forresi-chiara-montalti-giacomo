@@ -32,7 +32,8 @@ public final class PhoneUtils {
     /**
      * 
      * @return an empty JTextField that acepts only numbers.
-     * @throws ParseException if occurs error in parsing
+     * @throws ParseException
+     *             if occurs error in parsing
      */
     public static JTextField getContactNumberJTextField() throws ParseException {
         final MaskFormatter maskFormatter = new MaskFormatter("#########");
@@ -45,8 +46,11 @@ public final class PhoneUtils {
      * @return the list of contact fields.
      */
     public static List<String> getArrayOfFields() {
-        return new ArrayList<String>(Arrays.asList("Nome", "Cognome", "Codice Fiscale", "Numero di Telefono",
-                "Data di Nascita", "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro"));
+        return new ArrayList<String>(Arrays.asList(Messages.getMessages().getString("NAME"),
+                Messages.getMessages().getString("SURNAME"), Messages.getMessages().getString("FISCAL_CODE"),
+                Messages.getMessages().getString("PHONE_NUMBER"), Messages.getMessages().getString("BIRTHDAY"),
+                Messages.getMessages().getString("ADDRESS"), Messages.getMessages().getString("MAIL"),
+                Messages.getMessages().getString("HOME_NUMBER"), Messages.getMessages().getString("WORK_NUMBER")));
     }
 
     /**
@@ -61,9 +65,9 @@ public final class PhoneUtils {
      *            of contact
      * @return if can exist a Contact with these fields
      */
-   @SuppressWarnings("all")
+    @SuppressWarnings("all")
     public static boolean isArgumentValid(final String name, final String surname, final String fiscalCode,
-            final String phoneNumber) { 
+            final String phoneNumber) {
         return !(name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()
                 || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
                 || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH));

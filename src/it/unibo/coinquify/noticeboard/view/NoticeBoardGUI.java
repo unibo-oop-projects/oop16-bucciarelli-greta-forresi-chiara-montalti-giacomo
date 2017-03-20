@@ -28,6 +28,7 @@ import it.unibo.coinquify.noticeboard.controller.NoticeBoardControllerImpl;
 import it.unibo.coinquify.noticeboard.model.PostIt;
 import it.unibo.coinquify.utils.Messages;
 import it.unibo.coinquify.utils.PaneGUI;
+import it.unibo.coinquify.utils.UtilsGUI;
 
 /**
  * GUI NoticeBoard manager.
@@ -58,12 +59,8 @@ public class NoticeBoardGUI implements PaneGUI {
         try {
             this.controller = new NoticeBoardControllerImpl();
         } catch (ClassNotFoundException | IOException e1) {
-            JOptionPane.showMessageDialog(panel, "Impossibile caricare da file regole & postIt!");
+            JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("FILE_ERROR_NOTICEBOARD"));
         }
-
-        // Get rules & postIt from files
-        // this.rules = this.controller.getRules();
-        // this.postits = this.controller.getPostIt();
 
         this.panel.setLayout(new GridBagLayout());
         final GridBagConstraints gbc = new GridBagConstraints();
@@ -75,13 +72,13 @@ public class NoticeBoardGUI implements PaneGUI {
         gbc.gridy = 0;
 
         final JPanel mainJpRules = new JPanel(new BorderLayout());
-        mainJpRules.setBorder(new TitledBorder("Regole della casa"));
+        mainJpRules.setBorder(new TitledBorder(Messages.getMessages().getString("RULES")));
         this.listOfRules = new JPanel(new GridLayout(0, 1));
         mainJpRules.add(this.listOfRules, BorderLayout.CENTER);
 
         final JPanel mainJpPostIt = new JPanel(new BorderLayout());
         this.postItPanel = new JPanel(new FlowLayout());
-        this.postItPanel.setBorder(new TitledBorder("Post It"));
+        this.postItPanel.setBorder(new TitledBorder(Messages.getMessages().getString("POSTIT")));
         mainJpPostIt.add(this.postItPanel, BorderLayout.CENTER);
 
         this.panel.add(mainJpRules, gbc);
@@ -94,7 +91,7 @@ public class NoticeBoardGUI implements PaneGUI {
             this.listOfRules.add(new JLabel(string));
         }
 
-        final JButton modifyBtn = new JButton("Modifica");
+        final JButton modifyBtn = new JButton(Messages.getMessages().getString("UPDATE"));
         modifyBtn.addActionListener(e -> {
             updateRulesWindow();
         });
@@ -105,7 +102,7 @@ public class NoticeBoardGUI implements PaneGUI {
             this.postItPanel.add(makeButtonFromPostIt(postIts));
         }
 
-        final JButton newPostIt = new JButton("Nuovo");
+        final JButton newPostIt = new JButton(Messages.getMessages().getString("NEW_POSTIT"));
         mainJpPostIt.add(newPostIt, BorderLayout.SOUTH);
         newPostIt.addActionListener(e -> {
             this.controller.addNewPost();
@@ -124,7 +121,7 @@ public class NoticeBoardGUI implements PaneGUI {
     }
 
     private void modifyPostIt(final PostIt postIt) {
-        final JFrame jf = new JFrame("Post It");
+        final JFrame jf = new JFrame(Messages.getMessages().getString("POSTIT"));
         final JPanel jp = new JPanel(new BorderLayout());
         jf.add(jp);
 
@@ -137,7 +134,8 @@ public class NoticeBoardGUI implements PaneGUI {
         title.setFont(title.getFont().deriveFont(Font.BOLD));
         titlePanel.add(title);
 
-        final JLabel dateLabel = new JLabel("Data di Creazione: " + formatter.format(postIt.getDateOfCreation()));
+        final JLabel dateLabel = new JLabel(
+                Messages.getMessages().getString("CREATION_DAY") + formatter.format(postIt.getDateOfCreation()));
         dateLabel.setBackground(Color.YELLOW);
         dateLabel.setOpaque(true);
         titlePanel.add(dateLabel);
@@ -152,7 +150,7 @@ public class NoticeBoardGUI implements PaneGUI {
         jp.add(buttonsPanel, BorderLayout.SOUTH);
 
         // Save Button
-        final JButton save = new JButton("Salva");
+        final JButton save = new JButton(Messages.getMessages().getString("SAVE"));
         buttonsPanel.add(save);
         save.addActionListener(e -> {
             try {
@@ -160,16 +158,17 @@ public class NoticeBoardGUI implements PaneGUI {
                 updateViewPostIt();
                 jf.dispose();
             } catch (IllegalArgumentException e2) {
-                JOptionPane.showMessageDialog(jf, "Il titolo non può essere vuoto!");
+                JOptionPane.showMessageDialog(jf, Messages.getMessages().getString("ERROR_TITLE_EMPTY"));
             }
 
         });
 
         // Delete Button
-        final JButton delete = new JButton("Elimina");
+        final JButton delete = new JButton(Messages.getMessages().getString("DELETE"));
         buttonsPanel.add(delete);
         delete.addActionListener(e -> {
-            if (JOptionPane.showConfirmDialog(jf, "Sicuro di voler Cancellare il post-it?", "Elimina PostIt",
+            if (JOptionPane.showConfirmDialog(jf, Messages.getMessages().getString("SURE_DELETE_POSTIT"),
+                    Messages.getMessages().getString("DELETE_POSTIT"),
                     JOptionPane.YES_NO_OPTION) == JOptionPane.OK_OPTION) {
                 this.controller.deletePostIt(postIt);
             }
@@ -191,7 +190,7 @@ public class NoticeBoardGUI implements PaneGUI {
     }
 
     private void updateRulesWindow() {
-        final JFrame updateRulesFrame = new JFrame("Modifica Regole");
+        final JFrame updateRulesFrame = new JFrame(Messages.getMessages().getString("EDIT_RULES"));
         updateRulesFrame
                 .setPreferredSize(new Dimension(PREFEREDWIDTH, this.controller.getRules().size() * PREFEREDHEIGHT));
         final JPanel mainUpdatePanel = new JPanel(new BorderLayout());
@@ -207,7 +206,7 @@ public class NoticeBoardGUI implements PaneGUI {
             rulesTxtFld.add(txtFld);
         }
 
-        final JButton saveBtn = new JButton("Salva");
+        final JButton saveBtn = new JButton(Messages.getMessages().getString("SAVE"));
         saveBtn.addActionListener(e -> {
             this.listOfRules.removeAll();
             final List<String> newListRules = new ArrayList<>();
@@ -224,16 +223,16 @@ public class NoticeBoardGUI implements PaneGUI {
         });
         mainUpdatePanel.add(saveBtn, BorderLayout.SOUTH);
 
-        final JButton addTxtfld = new JButton("Aggiungi");
+        final JButton addTxtfld = new JButton(Messages.getMessages().getString("ADD"));
         addTxtfld.addActionListener(e -> {
             final JTextField txtFld = new JTextField(10);
             rulesPanel.add(txtFld);
             rulesTxtFld.add(txtFld);
-            updateRulesFrame.pack();
+            UtilsGUI.finishFrame(updateRulesFrame);
             updateRulesFrame.setPreferredSize(new Dimension(PREFEREDWIDTH, rulesTxtFld.size() * PREFEREDHEIGHT));
         });
         mainUpdatePanel.add(addTxtfld, BorderLayout.NORTH);
-        updateRulesFrame.pack();
+        UtilsGUI.finishFrame(updateRulesFrame);
         updateRulesFrame.setVisible(true);
     }
 
@@ -244,7 +243,7 @@ public class NoticeBoardGUI implements PaneGUI {
 
     @Override
     public String getName() {
-        return "Bacheca";
+        return Messages.getMessages().getString("NOTICEBOARD");
     }
 
     /**
