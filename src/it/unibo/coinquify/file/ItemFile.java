@@ -33,11 +33,10 @@ public final class ItemFile implements Serializable {
 
         try (BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST))) {
 
-             while ((i = out.readLine()) != null) {
-             q = out.readLine();
-             res.add(new ItemImpl(i, q));
-             }
-
+            for (i = out.readLine(); i != null; i = out.readLine()) {
+                q = out.readLine();
+                res.add(new ItemImpl(i, q));
+            }
 
         } catch (FileNotFoundException e) {
             return res;

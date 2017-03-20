@@ -108,10 +108,11 @@ public class StrategyImpl implements Strategy {
         documentPDF.add(title);
         documentPDF.add(new Paragraph("\n"));
 
-        while ((l = out.readLine()) != null) {
-            final Paragraph para = new Paragraph(l + " " + out.readLine() + "\n", font1);
+        for (l = out.readLine(); l != null; l = out.readLine()) {
+           final Paragraph para = new Paragraph(l + " " + out.readLine() + "\n", font1);
             para.setAlignment(Element.ALIGN_JUSTIFIED);
             documentPDF.add(para);
+
         }
 
         final Paragraph author = new Paragraph(Messages.getMessages().getString("CREATE_COINQUIFY"), font2);
