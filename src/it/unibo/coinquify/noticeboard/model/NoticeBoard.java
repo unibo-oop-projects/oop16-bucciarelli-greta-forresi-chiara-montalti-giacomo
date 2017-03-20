@@ -10,7 +10,7 @@ public interface NoticeBoard {
      * 
      * @return the list of all postIts in NoticeBoard
      */
-    List<PostIt> getNoticeBoard();
+    List<PostIt> getPostIt();
 
     /**
      * Add a postIt to notice board.
@@ -21,9 +21,9 @@ public interface NoticeBoard {
     void addPostIt(PostIt postIt);
 
     List<String> getRules();
-    
+
     void deletePostIt(PostIt postItToDelete);
-    
+
     void editPostIt(PostIt postIt, String title, String body);
 
     void loadRules(List<String> readRules);

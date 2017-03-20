@@ -68,9 +68,10 @@ public class HomeGUI extends JFrame {
         final JTabbedPane tabbedPane = new JTabbedPane();
         tabbedPane.setTabLayoutPolicy(JTabbedPane.SCROLL_TAB_LAYOUT);
 
-        this.panels.addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getController().getAllContacts(), this),
-                calendar, mansionMngGUI, telephoneBook, new ShoppingListGUI(), new BalanceGUI(this.home.getRoomMates()),
-                noticeboard, new UtilsGUI()));
+        this.panels
+                .addAll(Arrays.asList(new RoomMatesGUI(this.home, telephoneBook.getController().getAllContacts(), this),
+                        calendar, mansionMngGUI, telephoneBook, new ShoppingListGUI(),
+                        new BalanceGUI(this.home.getRoomMates()), noticeboard, new UtilsGUI()));
 
         // now add every panels a tab to home guis
         this.panels.forEach(p -> tabbedPane.addTab(p.getName(), p.getPanel()));
@@ -85,11 +86,7 @@ public class HomeGUI extends JFrame {
                     noticeboard.saveToFile();
                 } catch (IOException e) {
                     JOptionPane.showMessageDialog(calendar.getPanel(),
-                            Messages.getMessages().getString("ERROR_IN_ROOM_MATES_SAVING")); // TODO
-                                                                                             // Cambiare
-                                                                                             // stringa
-                                                                                             // in
-                                                                                             // "salvataggio"
+                            Messages.getMessages().getString("ERROR_IN__SAVING"));
                 }
 
                 try {
@@ -138,8 +135,9 @@ public class HomeGUI extends JFrame {
      * 
      * @param args
      *            of main
-     * @throws PhoneNumberPresentException 
-     * @throws IllegalArgumentException 
+     * @throws PhoneNumberPresentException
+     *             if number is already present
+     * @throws IllegalArgumentException if some field are invalid
      */
     public static void main(final String[] args) throws IllegalArgumentException, PhoneNumberPresentException {
         MainFile.checkResources();

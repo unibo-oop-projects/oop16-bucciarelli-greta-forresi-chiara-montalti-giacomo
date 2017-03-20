@@ -20,7 +20,7 @@ public final class NoticeBoardFile {
 
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new FileOutputStream(new File(FilePathsConstants.NOTICE_BOARD_POSTIT)));) {
-            for (PostIt post : listToSave) {
+            for (final PostIt post : listToSave) {
                 out.writeObject(post);
             }
             out.writeObject(null);
@@ -29,15 +29,16 @@ public final class NoticeBoardFile {
     }
 
     public static List<PostIt> readPostIt() throws ClassNotFoundException, IOException {
-        List<PostIt> list = new ArrayList<>();
+        final List<PostIt> list = new ArrayList<>();
         PostIt post;
         try (ObjectInputStream in = new ObjectInputStream(
                 new FileInputStream(new File(FilePathsConstants.NOTICE_BOARD_POSTIT)));) {
-
-            while ((post = (PostIt) in.readObject()) != null) {
+            post = (PostIt) in.readObject();
+            while (post != null) {
                 if (post.isValid()) {
                     list.add(post);
                 }
+                post = (PostIt) in.readObject();
             }
             in.close();
             return list;
@@ -50,7 +51,7 @@ public final class NoticeBoardFile {
 
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new FileOutputStream(new File(FilePathsConstants.NOTICE_BOARD_RULES)));) {
-            for (String rule : listToSave) {
+            for (final String rule : listToSave) {
                 out.writeObject(rule);
             }
             out.writeObject(null);
@@ -59,15 +60,17 @@ public final class NoticeBoardFile {
     }
 
     public static List<String> readRules() throws ClassNotFoundException, IOException {
-        List<String> list = new ArrayList<>();
+        final List<String> list = new ArrayList<>();
         String rule;
         try (ObjectInputStream in = new ObjectInputStream(
                 new FileInputStream(new File(FilePathsConstants.NOTICE_BOARD_RULES)));) {
 
-            while ((rule = (String) in.readObject()) != null) {
+            rule = (String) in.readObject();
+            while (rule != null) {
                 if (!rule.isEmpty()) {
                     list.add(rule);
                 }
+                rule = (String) in.readObject();
             }
             in.close();
             return list;

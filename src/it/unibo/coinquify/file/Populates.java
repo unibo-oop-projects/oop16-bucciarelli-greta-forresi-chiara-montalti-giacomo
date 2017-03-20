@@ -66,7 +66,7 @@ public final class Populates {
         NoticeBoardFile.savePostIt(postItList);
 
         final List<String> rulesList = new ArrayList<>();
-        rulesList.addAll(Arrays.asList("Non si fuma in bagno", "La doccia si entro le 22",
+        rulesList.addAll(Arrays.asList("Non si fuma in bagno", "La doccia si fa entro le 22",
                 "Si pulisce sempre entro 1 ora da quando si ha sporcato", "Pulizia bagno ogni 2 giorni",
                 "Non si possono fare rave party in casa in assenza degli altri coinquilini",
                 "Mentre gli altri studiano non si può ascoltare a volume alto la musica"));

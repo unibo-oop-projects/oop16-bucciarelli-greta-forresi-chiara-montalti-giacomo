@@ -12,19 +12,28 @@ import it.unibo.coinquify.telephonebook.model.TelephoneBook;
 import it.unibo.coinquify.telephonebook.model.TelephoneBookImpl;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
 
+/**
+ * TelephoneBook Controller Implementation.
+ */
 public class TelephoneBookControllerImpl implements TelephoneBookController {
 
-    private TelephoneBook model;
-    private SimpleDateFormat formatter;
+    private final TelephoneBook model;
+    private final SimpleDateFormat formatter;
 
-    public TelephoneBookControllerImpl(SimpleDateFormat formatter) throws ClassNotFoundException, IOException {
+    /**
+     * a default constructor for Telephonebook Controller.
+     * @param formatter a default date formatter for the preferred view of any Date object
+     * @throws ClassNotFoundException if class is not loaded
+     * @throws IOException if occurs some problem with saving/loading file
+     */
+    public TelephoneBookControllerImpl(final SimpleDateFormat formatter) throws ClassNotFoundException, IOException {
         this.model = new TelephoneBookImpl();
         this.model.loadAll();
         this.formatter = formatter;
     }
 
     @Override
-    public void addContact(final Contact contact) throws IOException, PhoneNumberPresentException {
+    public void addContact(final Contact contact) throws PhoneNumberPresentException {
         if (contact != null && contact.getHomePhoneNumber() != null) {
             if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
                 throw new PhoneNumberPresentException();
@@ -77,8 +86,10 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     public void editContact(final Contact cntctToEdit, final String name, final String surname, final String fiscalCode,
             final String phoneNumber, final Optional<Date> birthdayDate, final String address, final String email,
             final String homePhoneNumber, final String workPhoneNumber) {
+        String oldNumber = cntctToEdit.getPhoneNumber();
         cntctToEdit.editContact(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
                 workPhoneNumber);
-        //TODO ROBE su quicksearch
+        this.model.updateIndexForQuickSearch(oldNumber, phoneNumber);           //After the editing of contact, 
+
     }
 }

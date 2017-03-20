@@ -31,10 +31,40 @@ public final class PhoneUtils {
 
     /**
      * 
+     * @return an empty JTextField that acepts only numbers.
+     * @throws ParseException if occurs error in parsing
+     */
+    public static JTextField getContactNumberJTextField() throws ParseException {
+        final MaskFormatter maskFormatter = new MaskFormatter("#########");
+        maskFormatter.setPlaceholderCharacter(' ');
+        return new JFormattedTextField(maskFormatter);
+    }
+
+    /**
+     * 
      * @return the list of contact fields.
      */
     public static List<String> getArrayOfFields() {
         return new ArrayList<String>(Arrays.asList("Nome", "Cognome", "Codice Fiscale", "Numero di Telefono",
                 "Data di Nascita", "Indirizzo di Casa", "Email", "Numero di Casa", "Numero di lavoro"));
+    }
+
+    /**
+     * 
+     * @param name
+     *            of contact
+     * @param surname
+     *            of contact
+     * @param fiscalCode
+     *            of contact
+     * @param phoneNumber
+     *            of contact
+     * @return if can exist a Contact with these fields
+     */
+    public static boolean isArgumentValid(final String name, final String surname, final String fiscalCode,
+            final String phoneNumber) {
+        return !(name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()
+                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
+                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH));
     }
 }

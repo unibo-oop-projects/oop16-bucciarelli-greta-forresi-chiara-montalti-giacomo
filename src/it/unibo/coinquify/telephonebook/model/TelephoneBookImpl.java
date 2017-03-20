@@ -11,23 +11,29 @@ import it.unibo.coinquify.file.PhoneBookFile;
 import it.unibo.coinquify.utils.CsvFileWriter;
 import it.unibo.coinquify.utils.Messages;
 
+/**
+ * TelephoneBook Implementation.
+ */
 public class TelephoneBookImpl implements TelephoneBook {
     private List<Contact> database;
-    private Set<String> databaseForQuickSearch;
+    private final Set<String> databaseForQuickSearch;
 
+    /**
+     * Constructor for TelephoneBook.
+     */
     public TelephoneBookImpl() {
-        this.database = new ArrayList<>();              //Just to prevent anytipe of bugs
+        this.database = new ArrayList<>(); // Just to prevent anytipe of bugs
         this.databaseForQuickSearch = new HashSet<>();
     }
 
     @Override
-    public void addContact(final Contact contact) throws IOException {
+    public void addContact(final Contact contact) {
         if (contact.isContactValid()) {
             this.database.add(contact);
             this.databaseForQuickSearch.add(contact.getPhoneNumber());
         } else {
             throw new IllegalArgumentException();
-        }
+        } // TODO e il phonealtready?
     }
 
     @Override
@@ -36,14 +42,15 @@ public class TelephoneBookImpl implements TelephoneBook {
             return Collections.unmodifiableList(this.database); // TODO come
                                                                 // unmodifiable
                                                                 // list?
-        }  else {
+        } else {
             final String str = strToSearch.toLowerCase(Messages.getMessages().getCurrentLocale());
             final List<Contact> temp = new ArrayList<Contact>();
             for (final Contact contact : this.database) {
                 if (contact.getPhoneNumber().toLowerCase().contains(str)
                         || contact.getName().toLowerCase().contains(str)
                         || contact.getSurname().toLowerCase().contains(str) || contact.getName().toLowerCase()
-                                .concat(" " + contact.getSurname().toLowerCase()).contains(str)) {
+                                .concat(" " + contact.getSurname().toLowerCase()).contains(str)
+                        || contact.getPhoneNumber().contains(str)) {
                     temp.add(contact);
                 }
             }
@@ -83,5 +90,11 @@ public class TelephoneBookImpl implements TelephoneBook {
         }
         this.databaseForQuickSearch.remove(contact.getPhoneNumber());
         this.database.remove(contact);
+    }
+
+    @Override
+    public void updateIndexForQuickSearch(final String oldNumber, final String newNumber) {
+        this.databaseForQuickSearch.remove(oldNumber);
+        this.databaseForQuickSearch.add(newNumber);
     }
 }

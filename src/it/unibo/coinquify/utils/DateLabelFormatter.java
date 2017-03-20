@@ -6,6 +6,9 @@ import java.util.Calendar;
 
 import javax.swing.JFormattedTextField.AbstractFormatter;
 
+/**
+ * Parser for Date-> String & String-> Date.
+ */
 public class DateLabelFormatter extends AbstractFormatter {
 
     /**
@@ -30,6 +33,10 @@ public class DateLabelFormatter extends AbstractFormatter {
         return "";
     }
 
+    /**
+     * 
+     * @return a parser for date with a specific PATTERN (dd-MMMM-yyyy)
+     */
     public SimpleDateFormat getDateFormatter() {
         return this.dateFormatter;
     }

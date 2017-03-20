@@ -4,9 +4,12 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Optional;
 
-import it.unibo.coinquify.utils.Constants;
 import it.unibo.coinquify.utils.PhoneNumberPresentException;
+import it.unibo.coinquify.utils.PhoneUtils;
 
+/**
+ * Contact Implementation.
+ */
 public class ContactImpl implements Contact, Serializable {
 
     private static final String DEFAULTSTRING = "";
@@ -22,6 +25,20 @@ public class ContactImpl implements Contact, Serializable {
     private String homePhoneNumber;
     private String workPhoneNumber;
 
+    /**
+     * Contact Constructor.
+     * @param name of the contact.
+     * @param surname of the contact
+     * @param fiscalCode can be a empty string or only a 16 char string
+     * @param phoneNumber can be only a 15 char string
+     * @param birthday Optional of a date that rappresent the birthday of contact
+     * @param address of contact, where he/she lives
+     * @param email of contact, internet mailbox address
+     * @param homeNumber the home phone number of contact
+     * @param workNumber the office phone number of contact
+     * @throws IllegalArgumentException if name or surname or phoneNumber are empty, or fiscalCode or phoneNumber are illegal arguments
+     * @throws PhoneNumberPresentException if the phonebook already contains the phoneNumber passed
+     */
     public ContactImpl(final String name, final String surname, final String fiscalCode, final String phoneNumber,
             final Optional<Date> birthday, final String address, final String email, final String homeNumber,
             final String workNumber) throws IllegalArgumentException, PhoneNumberPresentException {
@@ -75,13 +92,6 @@ public class ContactImpl implements Contact, Serializable {
     @Override
     public String getWorkPhoneNumber() {
         return this.workPhoneNumber;
-    }
-
-    private boolean isArgumentValid(final String name, final String surname, final String fiscalCode,
-            final String phoneNumber) {
-        return !(name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()
-                || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
-                || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH));
     }
 
     private void setName(final String name) {
@@ -158,14 +168,14 @@ public class ContactImpl implements Contact, Serializable {
 
     @Override
     public boolean isContactValid() {
-        return this.isArgumentValid(this.getName(), this.getSurname(), this.getFiscalCode(), this.getPhoneNumber());
+        return PhoneUtils.isArgumentValid(this.getName(), this.getSurname(), this.getFiscalCode(), this.getPhoneNumber());
     }
 
     @Override
     public final void editContact(final String name, final String surname, final String fiscalCode,
             final String phoneNumber, final Optional<Date> birthday, final String address, final String email,
             final String homeNumber, final String workNumber) {
-        if (!this.isArgumentValid(name, surname, fiscalCode, phoneNumber)) {
+        if (!PhoneUtils.isArgumentValid(name, surname, fiscalCode, phoneNumber)) {
             throw new IllegalArgumentException();
         }
         this.setName(name);

@@ -11,15 +11,25 @@ import java.util.List;
 
 import it.unibo.coinquify.telephonebook.model.Contact;
 
+/**
+ * Class for saving PhoneBook.
+ */
 public final class PhoneBookFile {
 
     private PhoneBookFile() {
     }
 
+    /**
+     * @param listToSave
+     *            list of contact to save
+     * @throws IOException
+     *             if some problems occurs in saving contacts
+     */
     public static void saveContacts(final List<Contact> listToSave) throws IOException {
 
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
-            for (Contact contact : listToSave) {
+        try (ObjectOutputStream out = new ObjectOutputStream(
+                new FileOutputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
+            for (final Contact contact : listToSave) {
                 out.writeObject(contact);
             }
             out.writeObject(null);
@@ -27,15 +37,24 @@ public final class PhoneBookFile {
         }
     }
 
+    /**
+     * 
+     * @return list of contacts loaded from file
+     * @throws ClassNotFoundException if class is not loaded
+     * @throws IOException if some problems occurs in saving contacts
+     */
     public static List<Contact> readContacts() throws ClassNotFoundException, IOException {
-        List<Contact> list = new ArrayList<>();
+        final List<Contact> list = new ArrayList<>();
         Contact contact;
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
+        try (ObjectInputStream in = new ObjectInputStream(
+                new FileInputStream(new File(FilePathsConstants.PHONE_BOOK)));) {
 
-            while ((contact = (Contact) in.readObject()) != null) {
+            contact = (Contact) in.readObject();
+            while (contact != null) {
                 if (contact.isContactValid()) {
                     list.add(contact);
                 }
+                contact = (Contact) in.readObject();
             }
             in.close();
             return list;

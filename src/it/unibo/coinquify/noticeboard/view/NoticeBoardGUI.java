@@ -37,7 +37,7 @@ public class NoticeBoardGUI implements PaneGUI {
 
     private JPanel panel;
     private NoticeBoardController controller;
-    private List<String> rules;
+    private List<String> rules;         //TODO Non dovremo averlo
     private List<PostIt> postits;
     private JPanel listOfRules;
     private SimpleDateFormat formatter;
@@ -91,7 +91,7 @@ public class NoticeBoardGUI implements PaneGUI {
 
         JButton modifyBtn = new JButton("Modifica");
         modifyBtn.addActionListener(e -> {
-            updateRules();
+            updateRulesWindow();
         });
         mainJpRules.add(modifyBtn, BorderLayout.SOUTH);
 
@@ -151,9 +151,14 @@ public class NoticeBoardGUI implements PaneGUI {
         JButton save = new JButton("Salva");
         buttonsPanel.add(save);
         save.addActionListener(e -> {
-            this.controller.modifyPostIt(postIt, title.getText(), body.getText());
-            updateViewPostIt();
-            jf.dispose();
+            try {
+                this.controller.modifyPostIt(postIt, title.getText(), body.getText());
+                updateViewPostIt();
+                jf.dispose();
+            } catch (IllegalArgumentException e2) {
+                JOptionPane.showMessageDialog(jf, "Il titolo non può essere vuoto!");
+            }
+
         });
 
         // Delete Button
@@ -181,7 +186,7 @@ public class NoticeBoardGUI implements PaneGUI {
         this.postItPanel.repaint();
     }
 
-    private void updateRules() {
+    private void updateRulesWindow() {
         JFrame updateRulesFrame = new JFrame("Modifica Regole");
         updateRulesFrame.setPreferredSize(new Dimension(400, rules.size() * 50));
         JPanel mainUpdatePanel = new JPanel(new BorderLayout());
@@ -200,17 +205,17 @@ public class NoticeBoardGUI implements PaneGUI {
         JButton saveBtn = new JButton("Salva");
         saveBtn.addActionListener(e -> {
             this.rules.clear();
-            this.listOfRules.removeAll();
+            this.listOfRules.removeAll(); // TODO DA RIVEDERE
             for (JTextField jTextField : rulesTxtFld) {
                 if (!jTextField.getText().isEmpty()) {
                     this.listOfRules.add(new JLabel(jTextField.getText()));
                     this.rules.add(jTextField.getText());
                 }
-                this.listOfRules.setPreferredSize(new Dimension(300, 800));
-                this.listOfRules.updateUI();
-                this.listOfRules.repaint();
-                updateRulesFrame.dispose();
             }
+            this.controller.updateRules(this.rules);
+            this.listOfRules.updateUI();
+            this.listOfRules.repaint();
+            updateRulesFrame.dispose();
         });
         mainUpdatePanel.add(saveBtn, BorderLayout.SOUTH);
 
@@ -221,7 +226,6 @@ public class NoticeBoardGUI implements PaneGUI {
             rulesTxtFld.add(txtFld);
             updateRulesFrame.pack();
             updateRulesFrame.setPreferredSize(new Dimension(400, rulesTxtFld.size() * 50));
-            System.out.println(rulesTxtFld.size());
         });
         mainUpdatePanel.add(addTxtfld, BorderLayout.NORTH);
         updateRulesFrame.pack();

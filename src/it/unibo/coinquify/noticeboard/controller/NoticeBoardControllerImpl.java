@@ -9,10 +9,21 @@ import it.unibo.coinquify.noticeboard.model.NoticeBoardImpl;
 import it.unibo.coinquify.noticeboard.model.PostIt;
 import it.unibo.coinquify.noticeboard.model.PostItImpl;
 
+/**
+ * Controller for NoticeBoard.
+ */
 public class NoticeBoardControllerImpl implements NoticeBoardController {
 
-    private NoticeBoard model;
+    private final NoticeBoard model;
 
+    /**
+     * Costructor for Controller of NoticeBoard.
+     * 
+     * @throws ClassNotFoundException
+     *             if there's no PostIt class loaded
+     * @throws IOException
+     *             if occurs some problems with saving or loading of files
+     */
     public NoticeBoardControllerImpl() throws ClassNotFoundException, IOException {
         this.model = new NoticeBoardImpl();
         this.model.loadRules(NoticeBoardFile.readRules());
@@ -31,12 +42,12 @@ public class NoticeBoardControllerImpl implements NoticeBoardController {
 
     @Override
     public List<PostIt> getPostIt() {
-        return this.model.getNoticeBoard();
+        return this.model.getPostIt();
     }
 
     @Override
     public void savePostIt() throws IOException {
-        NoticeBoardFile.savePostIt(this.model.getNoticeBoard());
+        NoticeBoardFile.savePostIt(this.model.getPostIt());
     }
 
     @Override
@@ -52,5 +63,10 @@ public class NoticeBoardControllerImpl implements NoticeBoardController {
     @Override
     public void addNewPost() {
         this.model.addPostIt(new PostItImpl("Nuovo PostIt", "Testo del PostIt"));
+    }
+
+    @Override
+    public void updateRules(final List<String> newRules) {
+        //this.model.loadRules(newRules);
     }
 }
