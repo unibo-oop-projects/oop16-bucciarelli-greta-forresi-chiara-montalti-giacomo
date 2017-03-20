@@ -32,6 +32,7 @@ import it.unibo.coinquify.utils.TimeImpl;
  * Test RoomMate mansion.
  */
 public class TestMansion {
+
     /**
      * test a single mansion.
      */
@@ -70,9 +71,8 @@ public class TestMansion {
 
             /* Try to insert mansion incorrect, illegal argument exception */
             try {
-                controller.addMansion(
-                        new MansionImpl(MansionType.SHOPPING, new TimeImpl(10, 0), new TimeImpl(1, 0), DayOfWeek.FRIDAY),
-                        marioRossi);
+                controller.addMansion(new MansionImpl(MansionType.SHOPPING, new TimeImpl(10, 0), new TimeImpl(1, 0),
+                        DayOfWeek.FRIDAY), marioRossi);
                 Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
@@ -83,17 +83,16 @@ public class TestMansion {
              * exception
              */
             try {
-                controller.addMansion(
-                        new MansionImpl(MansionType.SHOPPING, new TimeImpl(10, 0), new TimeImpl(10, 10), DayOfWeek.MONDAY),
-                        marioRossi);
+                controller.addMansion(new MansionImpl(MansionType.SHOPPING, new TimeImpl(10, 0), new TimeImpl(10, 10),
+                        DayOfWeek.MONDAY), marioRossi);
                 Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(OperationNotSupportedException.class));
             }
 
             assertEquals(marioRossi.getMansions().size(), 1);
-            assertFalse(marioRossi.getMansions().contains(new MansionImpl(MansionType.BATHROOM_CLEAN, new TimeImpl(10, 0),
-                    new TimeImpl(10, 10), DayOfWeek.SATURDAY)));
+            assertFalse(marioRossi.getMansions().contains(new MansionImpl(MansionType.BATHROOM_CLEAN,
+                    new TimeImpl(10, 0), new TimeImpl(10, 10), DayOfWeek.SATURDAY)));
             controller.deleteMansion(bollette, marioRossi);
             assertNotEquals(marioRossi.getMansions().size(), 1);
         } catch (ParseException e) {

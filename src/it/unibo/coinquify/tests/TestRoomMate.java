@@ -37,6 +37,7 @@ public class TestRoomMate {
      * exception messsage.
      */
     protected static final String EXCEPTION = "Should have thrown an exception";
+
     /**
      * no exception messsage.
      */
@@ -99,7 +100,8 @@ public class TestRoomMate {
 
             // try to insert with inconsistent data, illegal arguement exception
             try {
-                controller.add(new RoomMateImpl(MARIO, "", "A01H501B", Room.ROOM_A, "32343359", dateFormat.parse(DATE)));
+                controller
+                        .add(new RoomMateImpl(MARIO, "", "A01H501B", Room.ROOM_A, "32343359", dateFormat.parse(DATE)));
                 Assert.fail(TestRoomMate.EXCEPTION);
             } catch (Exception e) {
                 assertTrue(e.getClass().equals(IllegalArgumentException.class));
