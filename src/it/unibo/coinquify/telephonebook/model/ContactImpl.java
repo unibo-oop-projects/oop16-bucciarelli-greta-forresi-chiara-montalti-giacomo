@@ -172,6 +172,7 @@ public class ContactImpl implements Contact, Serializable {
     }
 
     @Override
+    @SuppressWarnings("all")
     public final void editContact(final String name, final String surname, final String fiscalCode,
             final String phoneNumber, final Optional<Date> birthday, final String address, final String email,
             final String homeNumber, final String workNumber) {

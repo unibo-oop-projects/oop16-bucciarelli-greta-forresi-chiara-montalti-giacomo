@@ -61,8 +61,9 @@ public final class PhoneUtils {
      *            of contact
      * @return if can exist a Contact with these fields
      */
+   @SuppressWarnings("all")
     public static boolean isArgumentValid(final String name, final String surname, final String fiscalCode,
-            final String phoneNumber) {
+            final String phoneNumber) { 
         return !(name.isEmpty() || surname.isEmpty() || phoneNumber.isEmpty()
                 || (phoneNumber.length() > Constants.PHONENUMBER_MAX_LENGTH)
                 || (fiscalCode.length() > 0 && fiscalCode.length() != Constants.FISCALCODE_LENGTH));

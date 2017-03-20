@@ -66,6 +66,7 @@ public interface TelephoneBookController {
      * @param homePhoneNumber new home phone number of contact
      * @param workPhoneNumber new work phone number of contact
      */
+    @SuppressWarnings("all")
     void editContact(Contact cntctToEdit, String name, String surname, String fiscalCode, String phoneNumber,
             Optional<Date> birthdayDate, String address, String email, String homePhoneNumber, String workPhoneNumber);
 

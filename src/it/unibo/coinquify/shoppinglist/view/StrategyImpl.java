@@ -30,7 +30,6 @@ import it.unibo.coinquify.utils.Messages;
  *
  */
 public class StrategyImpl implements Strategy {
-    private String l = " ";
     private final ShoppingListController controller;
     private static final int FONT_1 = 11;
     private static final int FONT_2 = 14;
@@ -87,6 +86,7 @@ public class StrategyImpl implements Strategy {
      */
     @Override
     public void createPDF() throws DocumentException, IOException {
+        String l = " ";
         final Document documentPDF = new Document(PageSize.A4);
         PdfWriter.getInstance(documentPDF, new FileOutputStream(
         System.getProperty("user.home") + System.getProperty("file.separator") + "shoppinglist.pdf"));

@@ -60,6 +60,7 @@ public interface Contact extends Person, Serializable {
      * @param homeNumber of contact
      * @param workNumber of contact
      */
+    @SuppressWarnings("all")
     void editContact(String name, String surname, String fiscalCode, String phoneNumber, Optional<Date> birthday,
             String address, String email, String homeNumber, String workNumber);
 }

@@ -83,10 +83,11 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
     }
 
     @Override
+    @SuppressWarnings("all")
     public void editContact(final Contact cntctToEdit, final String name, final String surname, final String fiscalCode,
             final String phoneNumber, final Optional<Date> birthdayDate, final String address, final String email,
             final String homePhoneNumber, final String workPhoneNumber) {
-        String oldNumber = cntctToEdit.getPhoneNumber();
+        final String oldNumber = cntctToEdit.getPhoneNumber();
         cntctToEdit.editContact(name, surname, fiscalCode, phoneNumber, birthdayDate, address, email, homePhoneNumber,
                 workPhoneNumber);
         this.model.updateIndexForQuickSearch(oldNumber, phoneNumber);           //After the editing of contact, 

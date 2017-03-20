@@ -35,14 +35,14 @@ import it.unibo.coinquify.utils.PaneGUI;
  */
 public class NoticeBoardGUI implements PaneGUI {
 
-    private JPanel panel;
+    private final JPanel panel;
     private NoticeBoardController controller;
     private List<String> rules;         //TODO Non dovremo averlo
     private List<PostIt> postits;
-    private JPanel listOfRules;
-    private SimpleDateFormat formatter;
+    private final JPanel listOfRules;
+    private final SimpleDateFormat formatter;
     private static final String PATTERN = "HH:mm:ss, dd MMMM y";
-    private JPanel postItPanel;
+    private final JPanel postItPanel;
 
     public NoticeBoardGUI() {
 
@@ -60,7 +60,7 @@ public class NoticeBoardGUI implements PaneGUI {
         this.postits = this.controller.getPostIt();
 
         this.panel.setLayout(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
+        final GridBagConstraints gbc = new GridBagConstraints();
         gbc.anchor = GridBagConstraints.FIRST_LINE_START;
         gbc.fill = GridBagConstraints.BOTH;
         gbc.weightx = 0.3;
@@ -68,12 +68,12 @@ public class NoticeBoardGUI implements PaneGUI {
         gbc.gridx = 0;
         gbc.gridy = 0;
 
-        JPanel mainJpRules = new JPanel(new BorderLayout());
+        final JPanel mainJpRules = new JPanel(new BorderLayout());
         mainJpRules.setBorder(new TitledBorder("Regole della casa"));
         this.listOfRules = new JPanel(new GridLayout(0, 1));
         mainJpRules.add(this.listOfRules, BorderLayout.CENTER);
 
-        JPanel mainJpPostIt = new JPanel(new BorderLayout());
+        final JPanel mainJpPostIt = new JPanel(new BorderLayout());
         this.postItPanel = new JPanel(new FlowLayout());
         this.postItPanel.setBorder(new TitledBorder("Post It"));
         mainJpPostIt.add(this.postItPanel, BorderLayout.CENTER);
@@ -85,22 +85,22 @@ public class NoticeBoardGUI implements PaneGUI {
         mainJpRules.setMinimumSize(new Dimension(400, 100));
 
         // Setting Rules on Frame
-        for (String string : rules) {
+        for (final String string : rules) {
             this.listOfRules.add(new JLabel(string));
         }
 
-        JButton modifyBtn = new JButton("Modifica");
+        final JButton modifyBtn = new JButton("Modifica");
         modifyBtn.addActionListener(e -> {
             updateRulesWindow();
         });
         mainJpRules.add(modifyBtn, BorderLayout.SOUTH);
 
         // Setting PostItFrame
-        for (PostIt postIts : this.postits) {
+        for (final PostIt postIts : this.postits) {
             this.postItPanel.add(makeButtonFromPostIt(postIts));
         }
 
-        JButton newPostIt = new JButton("Nuovo");
+        final JButton newPostIt = new JButton("Nuovo");
         mainJpPostIt.add(newPostIt, BorderLayout.SOUTH);
         newPostIt.addActionListener(e -> {
             this.controller.addNewPost();
@@ -112,7 +112,7 @@ public class NoticeBoardGUI implements PaneGUI {
     }
 
     private JButton makeButtonFromPostIt(final PostIt postIt) {
-        JButton temp = new JButton(postIt.getTitle());
+        final JButton temp = new JButton(postIt.getTitle());
         temp.addActionListener(e -> {
             modifyPostIt(postIt);
         });
@@ -120,35 +120,35 @@ public class NoticeBoardGUI implements PaneGUI {
     }
 
     private void modifyPostIt(final PostIt postIt) {
-        JFrame jf = new JFrame("Post It");
-        JPanel jp = new JPanel(new BorderLayout());
+        final JFrame jf = new JFrame("Post It");
+        final JPanel jp = new JPanel(new BorderLayout());
         jf.add(jp);
 
-        JPanel titlePanel = new JPanel(new GridLayout(1, 2));
+        final JPanel titlePanel = new JPanel(new GridLayout(1, 2));
         jp.add(titlePanel, BorderLayout.NORTH);
 
-        JTextField title = new JTextField(postIt.getTitle());
+        final JTextField title = new JTextField(postIt.getTitle());
         title.setBackground(Color.YELLOW);
         title.setHorizontalAlignment(JTextField.CENTER);
         title.setFont(title.getFont().deriveFont(Font.BOLD));
         titlePanel.add(title);
 
-        JLabel dateLabel = new JLabel("Data di Creazione: " + formatter.format(postIt.getDateOfCreation()));
+        final JLabel dateLabel = new JLabel("Data di Creazione: " + formatter.format(postIt.getDateOfCreation()));
         dateLabel.setBackground(Color.YELLOW);
         dateLabel.setOpaque(true);
         titlePanel.add(dateLabel);
 
-        JTextArea body = new JTextArea(10, 20);
+        final JTextArea body = new JTextArea(10, 20);
         body.setBackground(Color.YELLOW);
         body.setText(postIt.getBody());
         jp.add(body, BorderLayout.CENTER);
 
-        JPanel buttonsPanel = new JPanel(new FlowLayout());
+        final JPanel buttonsPanel = new JPanel(new FlowLayout());
         buttonsPanel.setBackground(Color.YELLOW);
         jp.add(buttonsPanel, BorderLayout.SOUTH);
 
         // Save Button
-        JButton save = new JButton("Salva");
+        final JButton save = new JButton("Salva");
         buttonsPanel.add(save);
         save.addActionListener(e -> {
             try {
@@ -162,7 +162,7 @@ public class NoticeBoardGUI implements PaneGUI {
         });
 
         // Delete Button
-        JButton delete = new JButton("Elimina");
+        final JButton delete = new JButton("Elimina");
         buttonsPanel.add(delete);
         delete.addActionListener(e -> {
             if (JOptionPane.showConfirmDialog(jf, "Sicuro di voler Cancellare il post-it?", "Elimina PostIt",
@@ -179,7 +179,7 @@ public class NoticeBoardGUI implements PaneGUI {
 
     private void updateViewPostIt() {
         this.postItPanel.removeAll();
-        for (PostIt postIts : this.postits) {
+        for (final PostIt postIts : this.postits) {
             this.postItPanel.add(makeButtonFromPostIt(postIts));
         }
         this.postItPanel.updateUI();
@@ -187,16 +187,16 @@ public class NoticeBoardGUI implements PaneGUI {
     }
 
     private void updateRulesWindow() {
-        JFrame updateRulesFrame = new JFrame("Modifica Regole");
+        final JFrame updateRulesFrame = new JFrame("Modifica Regole");
         updateRulesFrame.setPreferredSize(new Dimension(400, rules.size() * 50));
-        JPanel mainUpdatePanel = new JPanel(new BorderLayout());
+        final JPanel mainUpdatePanel = new JPanel(new BorderLayout());
         updateRulesFrame.add(mainUpdatePanel);
-        JPanel rulesPanel = new JPanel(new GridLayout(0, 1, 1, 1));
+        final JPanel rulesPanel = new JPanel(new GridLayout(0, 1, 1, 1));
         mainUpdatePanel.add(rulesPanel, BorderLayout.CENTER);
-        List<JTextField> rulesTxtFld = new ArrayList<>();
+        final List<JTextField> rulesTxtFld = new ArrayList<>();
 
-        for (String string : rules) {
-            JTextField txtFld = new JTextField(10);
+        for (final String string : rules) {
+            final JTextField txtFld = new JTextField(10);
             rulesPanel.add(txtFld);
             txtFld.setText(string);
             rulesTxtFld.add(txtFld);
