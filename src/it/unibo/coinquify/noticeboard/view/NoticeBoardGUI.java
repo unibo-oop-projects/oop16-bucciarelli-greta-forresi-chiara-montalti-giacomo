@@ -207,11 +207,11 @@ public class NoticeBoardGUI implements PaneGUI {
             rulesTxtFld.add(txtFld);
         }
 
-        JButton saveBtn = new JButton("Salva");
+        final JButton saveBtn = new JButton("Salva");
         saveBtn.addActionListener(e -> {
             this.listOfRules.removeAll();
-            List<String> newListRules = new ArrayList<>();
-            for (JTextField jTextField : rulesTxtFld) {
+            final List<String> newListRules = new ArrayList<>();
+            for (final JTextField jTextField : rulesTxtFld) {
                 if (!jTextField.getText().isEmpty()) {
                     this.listOfRules.add(new JLabel(jTextField.getText()));
                     newListRules.add(jTextField.getText());
@@ -224,9 +224,9 @@ public class NoticeBoardGUI implements PaneGUI {
         });
         mainUpdatePanel.add(saveBtn, BorderLayout.SOUTH);
 
-        JButton addTxtfld = new JButton("Aggiungi");
+        final JButton addTxtfld = new JButton("Aggiungi");
         addTxtfld.addActionListener(e -> {
-            JTextField txtFld = new JTextField(10);
+            final JTextField txtFld = new JTextField(10);
             rulesPanel.add(txtFld);
             rulesTxtFld.add(txtFld);
             updateRulesFrame.pack();

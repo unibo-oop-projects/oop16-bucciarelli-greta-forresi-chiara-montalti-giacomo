@@ -52,6 +52,7 @@ import it.unibo.coinquify.utils.UtilsGUI;
  */
 public class TelephoneBookGUI implements PaneGUI {
 
+    private static final String DATE_ERROR = "DATE_ERROR";
     private final JPanel panel;
     private final TelephoneBookController controller;
     private final DateLabelFormatter formatter;
@@ -93,7 +94,7 @@ public class TelephoneBookGUI implements PaneGUI {
             try {
                 viewContacts(searchTxtFld.getText());
             } catch (ParseException e1) {
-                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("DATE_ERROR"));
+                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString(DATE_ERROR));
             }
         });
 
@@ -114,7 +115,7 @@ public class TelephoneBookGUI implements PaneGUI {
             try {
                 this.manageContact(Optional.empty());
             } catch (ParseException e1) {
-                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("DATE_ERROR"));
+                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString(DATE_ERROR));
             }
         });
         temporaryPanel.add(addNew);
@@ -125,7 +126,7 @@ public class TelephoneBookGUI implements PaneGUI {
             try {
                 this.viewContacts(null);
             } catch (ParseException e1) {
-                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("DATE_ERROR"));
+                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString(DATE_ERROR));
             }
         });
         temporaryPanel.add(viewAll);
@@ -262,7 +263,7 @@ public class TelephoneBookGUI implements PaneGUI {
                     JOptionPane.showMessageDialog(frameManageContact,
                             Messages.getMessages().getString("INVALID_ARGUMENT"));
                 } catch (ParseException e1) {
-                    JOptionPane.showMessageDialog(frameManageContact, Messages.getMessages().getString("DATE_ERROR"));
+                    JOptionPane.showMessageDialog(frameManageContact, Messages.getMessages().getString(DATE_ERROR));
                 }
             });
         }
@@ -313,7 +314,7 @@ public class TelephoneBookGUI implements PaneGUI {
                     viewContacts(stringToSearch);
                     frameViewResults.dispose();
                 } catch (ParseException e1) {
-                    JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString("DATE_ERROR"));
+                    JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString(DATE_ERROR));
                 }
             });
             temporaryPanel.add(refresh);
@@ -401,7 +402,7 @@ public class TelephoneBookGUI implements PaneGUI {
                             manageContact(Optional.of(cnct));
 
                         } catch (ParseException e) {
-                            JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString("DATE_ERROR"));
+                            JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString(DATE_ERROR));
                         }
                     }
                 }
