@@ -38,7 +38,6 @@ public class TelephoneBookControllerImpl implements TelephoneBookController {
             if (this.model.isNumberAlreadyInserted(contact.getPhoneNumber())) {
                 throw new PhoneNumberPresentException();
             }
-            // TODO qui può lanciare anche illegal argument
             this.model.addContact(contact);
         }
     }

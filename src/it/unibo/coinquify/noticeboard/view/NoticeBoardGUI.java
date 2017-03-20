@@ -37,8 +37,6 @@ public class NoticeBoardGUI implements PaneGUI {
 
     private final JPanel panel;
     private NoticeBoardController controller;
-    //private List<String> rules;         //TODO Non dovremo averlo
-    //private List<PostIt> postits;
     private final JPanel listOfRules;
     private final SimpleDateFormat formatter;
     private static final String PATTERN = "HH:mm:ss, dd MMMM y";
@@ -64,8 +62,8 @@ public class NoticeBoardGUI implements PaneGUI {
         }
 
         // Get rules & postIt from files
-        //this.rules = this.controller.getRules();
-        //this.postits = this.controller.getPostIt();
+        // this.rules = this.controller.getRules();
+        // this.postits = this.controller.getPostIt();
 
         this.panel.setLayout(new GridBagLayout());
         final GridBagConstraints gbc = new GridBagConstraints();
@@ -194,7 +192,8 @@ public class NoticeBoardGUI implements PaneGUI {
 
     private void updateRulesWindow() {
         final JFrame updateRulesFrame = new JFrame("Modifica Regole");
-        updateRulesFrame.setPreferredSize(new Dimension(PREFEREDWIDTH, this.controller.getRules().size() * PREFEREDHEIGHT));
+        updateRulesFrame
+                .setPreferredSize(new Dimension(PREFEREDWIDTH, this.controller.getRules().size() * PREFEREDHEIGHT));
         final JPanel mainUpdatePanel = new JPanel(new BorderLayout());
         updateRulesFrame.add(mainUpdatePanel);
         final JPanel rulesPanel = new JPanel(new GridLayout(0, 1, 1, 1));
@@ -210,7 +209,7 @@ public class NoticeBoardGUI implements PaneGUI {
 
         JButton saveBtn = new JButton("Salva");
         saveBtn.addActionListener(e -> {
-            this.listOfRules.removeAll(); // TODO DA RIVEDERE
+            this.listOfRules.removeAll();
             List<String> newListRules = new ArrayList<>();
             for (JTextField jTextField : rulesTxtFld) {
                 if (!jTextField.getText().isEmpty()) {
@@ -256,7 +255,6 @@ public class NoticeBoardGUI implements PaneGUI {
             this.controller.saveRules();
             this.controller.savePostIt();
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
     }

@@ -33,7 +33,7 @@ public class TelephoneBookImpl implements TelephoneBook {
             this.databaseForQuickSearch.add(contact.getPhoneNumber());
         } else {
             throw new IllegalArgumentException();
-        } // TODO e il phonealtready?
+        }
     }
 
     @Override

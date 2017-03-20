@@ -114,8 +114,7 @@ public class TelephoneBookGUI implements PaneGUI {
             try {
                 this.manageContact(Optional.empty());
             } catch (ParseException e1) {
-                // TODO Perchè ci va?
-                e1.printStackTrace();
+                JOptionPane.showMessageDialog(panel, Messages.getMessages().getString("DATE_ERROR"));
             }
         });
         temporaryPanel.add(addNew);
@@ -436,7 +435,7 @@ public class TelephoneBookGUI implements PaneGUI {
             final Object[] contactObj = makeRowFromContact(contact);
             tableModel.addRow(contactObj);
         }
-        return table; // TODO
+        return table;
     }
 
     /**
