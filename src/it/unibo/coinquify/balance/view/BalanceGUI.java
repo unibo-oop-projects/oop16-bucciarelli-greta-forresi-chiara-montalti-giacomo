@@ -375,7 +375,7 @@ public class BalanceGUI implements PaneGUI {
 
                 final JButton btDeleteDebts = new JButton(Messages.getMessages().getString("DELETE"));
                 this.centerPanelShow.add(new Label(d.getDebitor().toString()));
-                this.centerPanelShow.add(new Label(String.valueOf(d.getQuantity() + "€")));
+                this.centerPanelShow.add(new Label(String.format("%.2f", d.getQuantity()) + "€"));
                 this.centerPanelShow.add(new Label(d.getDescription()));
                 this.centerPanelShow.add(btDeleteDebts);
 
