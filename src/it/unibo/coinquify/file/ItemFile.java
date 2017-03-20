@@ -30,17 +30,16 @@ public final class ItemFile implements Serializable {
     public static List<Item> read() throws IOException {
         String i = " ", q = "0";
         final List<Item> res = new ArrayList<>();
-        // Map<JCheckBox, Integer> res = new HashMap<>();
 
         try (BufferedReader out = new BufferedReader(new FileReader(FilePathsConstants.SHOPPING_LIST))) {
 
-            while ((i = out.readLine()) != null) {
-                q = out.readLine();
-                res.add(new ItemImpl(i, q));
-            }
+             while ((i = out.readLine()) != null) {
+             q = out.readLine();
+             res.add(new ItemImpl(i, q));
+             }
+
 
         } catch (FileNotFoundException e) {
-            // TODO riguarda
             return res;
         }
         return res;
