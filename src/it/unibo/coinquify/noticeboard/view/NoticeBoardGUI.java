@@ -177,7 +177,7 @@ public class NoticeBoardGUI implements PaneGUI {
         });
 
         jf.setVisible(true);
-        jf.pack();
+        UtilsGUI.finishFrame(jf);
     }
 
     private void updateViewPostIt() {

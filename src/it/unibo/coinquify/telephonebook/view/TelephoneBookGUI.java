@@ -194,7 +194,8 @@ public class TelephoneBookGUI implements PaneGUI {
         jpRowsOfTextBox.add(workPhoneNumber);
 
         // Create the "Modify or "Add new" buttons
-        final JButton manageContact = new JButton("");  //setText after Contact.isPresent()
+        final JButton manageContact = new JButton(""); // setText after
+                                                       // Contact.isPresent()
         mainJp.add(manageContact, BorderLayout.SOUTH);
 
         // If I want to modify a contact
@@ -402,7 +403,8 @@ public class TelephoneBookGUI implements PaneGUI {
                             manageContact(Optional.of(cnct));
 
                         } catch (ParseException e) {
-                            JOptionPane.showMessageDialog(frameViewResults, Messages.getMessages().getString(DATE_ERROR));
+                            JOptionPane.showMessageDialog(frameViewResults,
+                                    Messages.getMessages().getString(DATE_ERROR));
                         }
                     }
                 }
