@@ -5,11 +5,19 @@ import java.util.List;
 
 import it.unibo.coinquify.file.NoticeBoardFile;
 
+/**
+ * NoticeBoardController implementation.
+ */
 public class NoticeBoardImpl implements NoticeBoard {
 
     private List<String> rules;
     private List<PostIt> postIt;
 
+    /**
+     * Default constructor for NoticeboardController.
+     * @throws ClassNotFoundException if class is not loaded
+     * @throws IOException if occurs some problems with loading of files
+     */
     public NoticeBoardImpl() throws ClassNotFoundException, IOException {
         this.postIt = NoticeBoardFile.readPostIt();
         this.rules = NoticeBoardFile.readRules();

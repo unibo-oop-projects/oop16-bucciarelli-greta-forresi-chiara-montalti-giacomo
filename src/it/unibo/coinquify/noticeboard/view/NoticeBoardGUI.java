@@ -43,7 +43,15 @@ public class NoticeBoardGUI implements PaneGUI {
     private final SimpleDateFormat formatter;
     private static final String PATTERN = "HH:mm:ss, dd MMMM y";
     private final JPanel postItPanel;
+    private static final double GBCWEIGHTX = 0.3;
+    private static final double GBCWEIGHTY = 1.0;
+    private static final double SECONDGBCWEIGHTX = 0.7;
+    private static final int PREFEREDWIDTH = 400;
+    private static final int PREFEREDHEIGHT = 50;
 
+    /**
+     * NoticeBoard GUI manager.
+     */
     public NoticeBoardGUI() {
 
         this.formatter = new SimpleDateFormat(PATTERN, Messages.getMessages().getCurrentLocale());
@@ -63,8 +71,8 @@ public class NoticeBoardGUI implements PaneGUI {
         final GridBagConstraints gbc = new GridBagConstraints();
         gbc.anchor = GridBagConstraints.FIRST_LINE_START;
         gbc.fill = GridBagConstraints.BOTH;
-        gbc.weightx = 0.3;
-        gbc.weighty = 1.0;
+        gbc.weightx = GBCWEIGHTX;
+        gbc.weighty = GBCWEIGHTY;
         gbc.gridx = 0;
         gbc.gridy = 0;
 
@@ -79,10 +87,9 @@ public class NoticeBoardGUI implements PaneGUI {
         mainJpPostIt.add(this.postItPanel, BorderLayout.CENTER);
 
         this.panel.add(mainJpRules, gbc);
-        gbc.weightx = 0.7;
+        gbc.weightx = SECONDGBCWEIGHTX;
         gbc.gridx = 1;
         this.panel.add(mainJpPostIt, gbc);
-        mainJpRules.setMinimumSize(new Dimension(400, 100));
 
         // Setting Rules on Frame
         for (final String string : rules) {
@@ -188,7 +195,7 @@ public class NoticeBoardGUI implements PaneGUI {
 
     private void updateRulesWindow() {
         final JFrame updateRulesFrame = new JFrame("Modifica Regole");
-        updateRulesFrame.setPreferredSize(new Dimension(400, rules.size() * 50));
+        updateRulesFrame.setPreferredSize(new Dimension(PREFEREDWIDTH, rules.size() * PREFEREDHEIGHT));
         final JPanel mainUpdatePanel = new JPanel(new BorderLayout());
         updateRulesFrame.add(mainUpdatePanel);
         final JPanel rulesPanel = new JPanel(new GridLayout(0, 1, 1, 1));
@@ -225,7 +232,7 @@ public class NoticeBoardGUI implements PaneGUI {
             rulesPanel.add(txtFld);
             rulesTxtFld.add(txtFld);
             updateRulesFrame.pack();
-            updateRulesFrame.setPreferredSize(new Dimension(400, rulesTxtFld.size() * 50));
+            updateRulesFrame.setPreferredSize(new Dimension(PREFEREDWIDTH, rulesTxtFld.size() * PREFEREDHEIGHT));
         });
         mainUpdatePanel.add(addTxtfld, BorderLayout.NORTH);
         updateRulesFrame.pack();
@@ -242,6 +249,9 @@ public class NoticeBoardGUI implements PaneGUI {
         return "Bacheca";
     }
 
+    /**
+     * save all object to file.
+     */
     public void saveToFile() {
         try {
             this.controller.saveRules();

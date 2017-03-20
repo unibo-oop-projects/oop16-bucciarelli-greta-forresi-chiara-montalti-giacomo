@@ -11,11 +11,21 @@ import java.util.List;
 
 import it.unibo.coinquify.noticeboard.model.PostIt;
 
+/**
+ * Class that save and load Noticeboard files.
+ */
 public final class NoticeBoardFile {
 
     private NoticeBoardFile() {
     }
 
+    /**
+     * 
+     * @param listToSave
+     *            the list og postit to save.
+     * @throws IOException
+     *             if occurs some errors during saving.
+     */
     public static void savePostIt(final List<PostIt> listToSave) throws IOException {
 
         try (ObjectOutputStream out = new ObjectOutputStream(
@@ -28,6 +38,14 @@ public final class NoticeBoardFile {
         }
     }
 
+    /**
+     * 
+     * @return a readed list of postit from file
+     * @throws ClassNotFoundException
+     *             if class is not loaded
+     * @throws IOException
+     *             if occurs some problems during reading
+     */
     public static List<PostIt> readPostIt() throws ClassNotFoundException, IOException {
         final List<PostIt> list = new ArrayList<>();
         PostIt post;
@@ -47,6 +65,13 @@ public final class NoticeBoardFile {
         }
     }
 
+    /**
+     * 
+     * @param listToSave
+     *            the list of rules to save
+     * @throws IOException
+     *             if occurs some problems during saving
+     */
     public static void saveRules(final List<String> listToSave) throws IOException {
 
         try (ObjectOutputStream out = new ObjectOutputStream(
@@ -59,6 +84,14 @@ public final class NoticeBoardFile {
         }
     }
 
+    /**
+     * 
+     * @return a list of rules loaded from file
+     * @throws ClassNotFoundException
+     *             if class is not loaded
+     * @throws IOException
+     *             if occurs some problems during loading
+     */
     public static List<String> readRules() throws ClassNotFoundException, IOException {
         final List<String> list = new ArrayList<>();
         String rule;

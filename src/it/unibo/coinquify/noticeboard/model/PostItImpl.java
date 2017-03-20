@@ -3,6 +3,9 @@ package it.unibo.coinquify.noticeboard.model;
 import java.io.Serializable;
 import java.util.Date;
 
+/**
+ * a PostIt Implementation.
+ */
 public class PostItImpl implements PostIt, Serializable {
 
     /**
@@ -13,6 +16,11 @@ public class PostItImpl implements PostIt, Serializable {
     private String body;
     private final Date dateOfCreation;
 
+    /**
+     * Default constructor for implementation of PostIt.
+     * @param title of postit
+     * @param body of body
+     */
     public PostItImpl(final String title, final String body) {
         this.title = title;
         this.body = body;
