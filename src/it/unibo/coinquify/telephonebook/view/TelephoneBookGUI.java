@@ -425,7 +425,7 @@ public class TelephoneBookGUI implements PaneGUI {
                 public void actionPerformed(final ActionEvent arg0) {
                     int parsedIndex = Integer.parseInt(arg0.getActionCommand());
                     if (parsedIndex < list.size() && JOptionPane.showConfirmDialog(frameViewResults,
-                            "Sicuro di voler cancellare?") == JOptionPane.OK_OPTION) {
+                            Messages.getMessages().getString("SURE_DELETE")) == JOptionPane.OK_OPTION) {
                         controller.removeContact(list.get(parsedIndex));
                         tableModel.removeRow(parsedIndex);
                     }
