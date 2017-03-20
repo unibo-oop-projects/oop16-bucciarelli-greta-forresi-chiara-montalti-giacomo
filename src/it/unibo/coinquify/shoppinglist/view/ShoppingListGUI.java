@@ -172,7 +172,7 @@ public class ShoppingListGUI implements PaneGUI {
                     }
                 }
 
-                if (Integer.parseInt(textQuantity.getText()) < 0) {
+                if (Integer.parseInt(textQuantity.getText()) <= 0) {
                     JOptionPane.showMessageDialog(this.panel, Messages.getMessages().getString("ERROR_ITEM_MIN_ZERO"));
                     frame.dispose();
                 } else if (flag) {
