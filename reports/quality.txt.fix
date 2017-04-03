@@ -1,0 +1,53 @@
+Violated encapsulation: 0
+
+Poor design: 0
+
+Very bad code practices and potential bugs: 0
+
+Bad exception handling: 0
+
+Portability issues: 9
+src/it/unibo/coinquify/mansionsmng/view/MansionManagerGUI.java:90:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/mansionsmng/view/MansionManagerGUI.java:141:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/mansionsmng/view/MansionManagerGUI.java:181:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/roommates/view/RoomMatesGUI.java:179:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:47:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:48:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:49:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:49:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:50:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+
+Bad naming: 0
+
+Bad code practices: 0
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 0
+
+Potentially dangerous side effects: 0
+
+Use final: 0
+
+Complex code: 0
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 0
+
+Other errors: 2
+Starting audit...
+Audit done.
+

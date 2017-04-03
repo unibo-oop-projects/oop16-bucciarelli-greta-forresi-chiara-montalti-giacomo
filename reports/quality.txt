@@ -1,0 +1,11 @@
+src/it/unibo/coinquify/mansionsmng/view/MansionManagerGUI.java:90:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/mansionsmng/view/MansionManagerGUI.java:141:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/mansionsmng/view/MansionManagerGUI.java:181:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/roommates/view/RoomMatesGUI.java:179:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:47:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:48:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:49:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:49:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+src/it/unibo/coinquify/telephonebook/model/TelephoneBookImpl.java:50:	When doing a String.toLowerCase()/toUpperCase() call, use a Locale
+Starting audit...
+Audit done.
